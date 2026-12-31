@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectMethods {
+public extension ProjectMethods {
     /// Adds a JWKS URL to the specified project for verifying JWTs used as the authentication mechanism. The URL must
     /// be a valid HTTPS URL that returns a JSON Web Key Set. The `provider_name` field allows you to specify which
     /// authentication provider you're using (e.g., Clerk, Auth0, AWS Cognito). The `branch_id` scopes the JWKS URL to
@@ -30,7 +30,7 @@ extension ProjectMethods {
     ///     roles.
     ///   - skipRoleCreation: Deprecated. Only used with Neon RLS. If true, role
     ///     creation is skipped.
-    public static func addProjectJwks(
+    static func addProjectJwks(
         config: ClientConfig,
         projectId: String,
         jwksUrl: String,
@@ -43,11 +43,11 @@ extension ProjectMethods {
     ) async throws -> JWKSCreationOperation {
         try sdkValidatePattern("project_id", projectId, #"^[a-z0-9-]{1,60}$"#)
 
-        if let branchId = branchId {
+        if let branchId {
             try sdkValidatePattern("branch_id", branchId, #"^[a-z0-9-]{1,60}$"#)
         }
 
-        if let roleNames = roleNames {
+        if let roleNames {
             try validateItems("role_names", roleNames, min: 0, max: 10)
         }
 
@@ -84,11 +84,11 @@ struct AddProjectJwksRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.jwksUrl, forKey: SdkCodingKey("jwks_url"))
-        try keyedContainer.encode(self.providerName, forKey: SdkCodingKey("provider_name"))
-        try keyedContainer.encodeIfPresent(self.branchId, forKey: SdkCodingKey("branch_id"))
-        try keyedContainer.encodeIfPresent(self.jwtAudience, forKey: SdkCodingKey("jwt_audience"))
-        try keyedContainer.encodeIfPresent(self.roleNames, forKey: SdkCodingKey("role_names"))
-        try keyedContainer.encodeIfPresent(self.skipRoleCreation, forKey: SdkCodingKey("skip_role_creation"))
+        try keyedContainer.encode(jwksUrl, forKey: SdkCodingKey("jwks_url"))
+        try keyedContainer.encode(providerName, forKey: SdkCodingKey("provider_name"))
+        try keyedContainer.encodeIfPresent(branchId, forKey: SdkCodingKey("branch_id"))
+        try keyedContainer.encodeIfPresent(jwtAudience, forKey: SdkCodingKey("jwt_audience"))
+        try keyedContainer.encodeIfPresent(roleNames, forKey: SdkCodingKey("role_names"))
+        try keyedContainer.encodeIfPresent(skipRoleCreation, forKey: SdkCodingKey("skip_role_creation"))
     }
 }

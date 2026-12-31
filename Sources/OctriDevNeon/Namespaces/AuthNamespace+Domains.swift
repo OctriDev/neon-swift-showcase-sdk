@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthNamespace {
-/// Lists the trusted domains in the redirect URI whitelist for the specified branch. Only domains in this list are
-/// permitted as redirect targets after authentication.
-    public func listTrustedDomains(
+public extension AuthNamespace {
+    /// Lists the trusted domains in the redirect URI whitelist for the specified branch. Only domains in this list are
+    /// permitted as redirect targets after authentication.
+    func listTrustedDomains(
         projectId: String,
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthRedirectURIAllowlistResponse {
-        return try await AuthMethods.listAuthTrustedDomains(
+        try await AuthMethods.listAuthTrustedDomains(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -23,17 +23,17 @@ extension AuthNamespace {
         )
     }
 
-/// Adds a domain to the redirect URI whitelist for the specified branch. Only domains in this list are permitted as
-/// redirect targets after authentication.
+    /// Adds a domain to the redirect URI whitelist for the specified branch. Only domains in this list are permitted as
+    /// redirect targets after authentication.
     @discardableResult
-    public func addTrustedDomain(
+    func addTrustedDomain(
         projectId: String,
         branchId: String,
         domain: String,
         authProvider: NeonAuthSupportedAuthProvider,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AuthMethods.addAuthTrustedDomain(
+        try await AuthMethods.addAuthTrustedDomain(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -43,17 +43,18 @@ extension AuthNamespace {
         )
     }
 
-/// Removes a domain from the redirect URI whitelist for the specified branch. After removal, the domain can no longer
-/// be used as a redirect target after authentication.
+    /// Removes a domain from the redirect URI whitelist for the specified branch. After removal, the domain can no
+    /// longer
+    /// be used as a redirect target after authentication.
     @discardableResult
-    public func deleteTrustedDomain(
+    func deleteTrustedDomain(
         projectId: String,
         branchId: String,
         authProvider: NeonAuthSupportedAuthProvider,
         domains: [NeonAuthDeleteDomainFromRedirectURIAllowlistItem],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AuthMethods.deleteAuthTrustedDomain(
+        try await AuthMethods.deleteAuthTrustedDomain(
             config: config,
             projectId: projectId,
             branchId: branchId,

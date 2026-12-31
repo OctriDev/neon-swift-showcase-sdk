@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateAuthAllowLocalhost")
         let actual = try await client.auth.updateAllowLocalhost(
-                    projectId: "a",
-                    branchId: "a",
-                    allowLocalhost: false
-                )
+            projectId: "a",
+            branchId: "a",
+            allowLocalhost: false
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("updateAuthAllowLocalhost", "418")
         await example.expectError(418) {
-        try await client.auth.updateAllowLocalhost(
-                    projectId: "a",
-                    branchId: "a",
-                    allowLocalhost: false
-                )
+            try await client.auth.updateAllowLocalhost(
+                projectId: "a",
+                branchId: "a",
+                allowLocalhost: false
+            )
         }
     }
 }

@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createCredential")
         let actual = try await client.credentials.create(
-                    projectId: "a",
-                    branchId: "a",
-                    scopes: example.argument("scopes"),
-                    principalType: example.argument("principalType"),
-                    name: "Example Name"
-                )
+            projectId: "a",
+            branchId: "a",
+            scopes: example.argument("scopes"),
+            principalType: example.argument("principalType"),
+            name: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("createCredential", "418")
         await example.expectError(418) {
-        try await client.credentials.create(
-                    projectId: "a",
-                    branchId: "a",
-                    scopes: example.argument("scopes"),
-                    principalType: example.argument("principalType"),
-                    name: "Example Name"
-                )
+            try await client.credentials.create(
+                projectId: "a",
+                branchId: "a",
+                scopes: example.argument("scopes"),
+                principalType: example.argument("principalType"),
+                name: "Example Name"
+            )
         }
     }
 
@@ -37,9 +37,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listCredentials")
         let actual = try await client.credentials.list(
-                    projectId: "a",
-                    branchId: "a"
-                )
+            projectId: "a",
+            branchId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -47,10 +47,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("listCredentials", "418")
         await example.expectError(418) {
-        try await client.credentials.list(
-                    projectId: "a",
-                    branchId: "a"
-                )
+            try await client.credentials.list(
+                projectId: "a",
+                branchId: "a"
+            )
         }
     }
 
@@ -58,10 +58,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("revealCredential")
         let actual = try await client.credentials.reveal(
-                    projectId: "a",
-                    branchId: "a",
-                    tokenId: "token-1"
-                )
+            projectId: "a",
+            branchId: "a",
+            tokenId: "token-1"
+        )
         try example.expect(actual)
     }
 
@@ -69,32 +69,32 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("revealCredential", "404")
         await example.expectError(404) {
-        try await client.credentials.reveal(
-                    projectId: "a",
-                    branchId: "a",
-                    tokenId: "token-1"
-                )
+            try await client.credentials.reveal(
+                projectId: "a",
+                branchId: "a",
+                tokenId: "token-1"
+            )
         }
     }
 
     func testRevokeCredential() async throws {
         let client = try mockClient()
         _ = try await client.credentials.revoke(
-                    projectId: "a",
-                    branchId: "a",
-                    tokenId: "token-1"
-                )
+            projectId: "a",
+            branchId: "a",
+            tokenId: "token-1"
+        )
     }
 
     func testRevokeCredential404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("revokeCredential", "404")
         await example.expectError(404) {
-        try await client.credentials.revoke(
-                    projectId: "a",
-                    branchId: "a",
-                    tokenId: "token-1"
-                )
+            try await client.credentials.revoke(
+                projectId: "a",
+                branchId: "a",
+                tokenId: "token-1"
+            )
         }
     }
 
@@ -102,10 +102,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("rotateCredential")
         let actual = try await client.credentials.rotate(
-                    projectId: "a",
-                    branchId: "a",
-                    tokenId: "token-1"
-                )
+            projectId: "a",
+            branchId: "a",
+            tokenId: "token-1"
+        )
         try example.expect(actual)
     }
 
@@ -113,11 +113,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("rotateCredential", "418")
         await example.expectError(418) {
-        try await client.credentials.rotate(
-                    projectId: "a",
-                    branchId: "a",
-                    tokenId: "token-1"
-                )
+            try await client.credentials.rotate(
+                projectId: "a",
+                branchId: "a",
+                tokenId: "token-1"
+            )
         }
     }
 }

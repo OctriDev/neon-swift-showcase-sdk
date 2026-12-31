@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BranchMethods {
+public extension BranchMethods {
     /// Retrieves the masking rules for the specified anonymized branch. Masking rules define how sensitive data should
     /// be anonymized using PostgreSQL Anonymizer. **Note**: This endpoint is currently in Beta.
     ///
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The branch ID
-    public static func getMaskingRules(
+    static func getMaskingRules(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -31,7 +31,7 @@ extension BranchMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/masking_rules"
+                "/masking_rules",
             ].joined(),
             config: config,
             decoder: .json,
@@ -50,7 +50,7 @@ extension BranchMethods {
     ///   - branchId: The branch ID
     ///   - maskingRules: List of masking rules to apply to the branch. This will
     ///     replace all existing masking rules for the branch.
-    public static func updateMaskingRules(
+    static func updateMaskingRules(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -70,7 +70,7 @@ extension BranchMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/masking_rules"
+                "/masking_rules",
             ].joined(),
             config: config,
             body: requestBody,
@@ -88,6 +88,6 @@ struct UpdateMaskingRulesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.maskingRules, forKey: SdkCodingKey("masking_rules"))
+        try keyedContainer.encode(maskingRules, forKey: SdkCodingKey("masking_rules"))
     }
 }

@@ -53,23 +53,23 @@ public struct BranchUpdateRequestBranch: Codable {
     }
 }
 
-extension BranchUpdateRequestBranch {
-    public init(from decoder: Decoder) throws {
+public extension BranchUpdateRequestBranch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.protected = try container.sdkDecodeIfPresent(.protected)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        if let value = self.name {
+        name = try container.sdkDecodeIfPresent(.name)
+        protected = try container.sdkDecodeIfPresent(.protected)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        if let value = name {
             try validateLength("name", value, min: 1, max: 256)
         }
-        if let value = self.expiresAt {
+        if let value = expiresAt {
             try sdkValidateDateTime("expires_at", sdkWireString(value))
         }
     }
 }
 
-extension BranchUpdateRequestBranch {
-    public func encode(to encoder: Encoder) throws {
+public extension BranchUpdateRequestBranch {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(name, forKey: .name)
         try container.encodeIfPresent(protected, forKey: .protected)
@@ -92,9 +92,9 @@ public struct BranchUpdateRequest: Codable {
     }
 }
 
-extension BranchUpdateRequest {
-    public init(from decoder: Decoder) throws {
+public extension BranchUpdateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.branch = try container.sdkDecodeRequired(.branch)
+        branch = try container.sdkDecodeRequired(.branch)
     }
 }

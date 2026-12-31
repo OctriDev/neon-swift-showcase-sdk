@@ -7,15 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthNamespace {
-/// Returns the webhook configuration for the specified branch's Neon Auth integration, including the endpoint URL and
-/// the events that trigger it.
-    public func getWebhookConfig(
+public extension AuthNamespace {
+    /// Returns the webhook configuration for the specified branch's Neon Auth integration, including the endpoint URL
+    /// and
+    /// the events that trigger it.
+    func getWebhookConfig(
         projectId: String,
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthWebhookConfig {
-        return try await AuthMethods.getAuthWebhookConfig(
+        try await AuthMethods.getAuthWebhookConfig(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -23,9 +24,9 @@ extension AuthNamespace {
         )
     }
 
-/// Updates the webhook configuration for the specified branch's Neon Auth integration. Webhooks notify an external
-/// endpoint when auth events occur, such as user creation or sign-in.
-    public func updateWebhookConfig(
+    /// Updates the webhook configuration for the specified branch's Neon Auth integration. Webhooks notify an external
+    /// endpoint when auth events occur, such as user creation or sign-in.
+    func updateWebhookConfig(
         projectId: String,
         branchId: String,
         enabled: Bool,
@@ -34,7 +35,7 @@ extension AuthNamespace {
         timeoutSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthWebhookConfig {
-        return try await AuthMethods.updateAuthWebhookConfig(
+        try await AuthMethods.updateAuthWebhookConfig(
             config: config,
             projectId: projectId,
             branchId: branchId,

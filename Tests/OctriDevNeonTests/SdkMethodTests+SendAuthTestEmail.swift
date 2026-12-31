@@ -10,18 +10,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("sendAuthTestEmail")
         let actual = try await client.auth.sendTestEmail(
-                    options: AuthMethods.SendAuthTestEmailOptions(
-                        projectId: "a",
-                        branchId: "a",
-                        host: "host",
-                        port: 1,
-                        username: "Example Name",
-                        password: "password",
-                        senderEmail: "user@example.com",
-                        senderName: "Example Name",
-                        recipientEmail: "user@example.com"
-                    )
-                )
+            options: AuthMethods.SendAuthTestEmailOptions(
+                projectId: "a",
+                branchId: "a",
+                host: "host",
+                port: 1,
+                username: "Example Name",
+                password: "password",
+                senderEmail: "user@example.com",
+                senderName: "Example Name",
+                recipientEmail: "user@example.com"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -29,19 +29,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("sendAuthTestEmail", "418")
         await example.expectError(418) {
-        try await client.auth.sendTestEmail(
-                    options: AuthMethods.SendAuthTestEmailOptions(
-                        projectId: "a",
-                        branchId: "a",
-                        host: "host",
-                        port: 1,
-                        username: "Example Name",
-                        password: "password",
-                        senderEmail: "user@example.com",
-                        senderName: "Example Name",
-                        recipientEmail: "user@example.com"
-                    )
+            try await client.auth.sendTestEmail(
+                options: AuthMethods.SendAuthTestEmailOptions(
+                    projectId: "a",
+                    branchId: "a",
+                    host: "host",
+                    port: 1,
+                    username: "Example Name",
+                    password: "password",
+                    senderEmail: "user@example.com",
+                    senderName: "Example Name",
+                    recipientEmail: "user@example.com"
                 )
+            )
         }
     }
 }

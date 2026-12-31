@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthMethods {
+public extension AuthMethods {
     /// Updates the magic link plugin configuration for Neon Auth. The magic link plugin enables passwordless
     /// authentication via email magic links.
     ///
@@ -17,7 +17,7 @@ extension AuthMethods {
     ///   - enabled: Whether to enable the magic link plugin.
     ///   - expiresIn: Minutes until the magic link expires.
     ///   - disableSignUp: When true, sign-up via magic link is disabled.
-    public static func updateAuthMagicLinkPlugin(
+    static func updateAuthMagicLinkPlugin(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -30,7 +30,7 @@ extension AuthMethods {
 
         try sdkValidatePattern("branch_id", branchId, #"^[a-z0-9-]{1,60}$"#)
 
-        if let expiresIn = expiresIn {
+        if let expiresIn {
             try validateRange("expires_in", Double(expiresIn), min: 5, max: 1440)
         }
 
@@ -47,7 +47,7 @@ extension AuthMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/auth/plugins/magic-link"
+                "/auth/plugins/magic-link",
             ].joined(),
             config: config,
             body: requestBody,
@@ -65,7 +65,7 @@ extension AuthMethods {
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
-    public static func getAuthPhoneNumberPlugin(
+    static func getAuthPhoneNumberPlugin(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -82,7 +82,7 @@ extension AuthMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/auth/plugins/phone-number"
+                "/auth/plugins/phone-number",
             ].joined(),
             config: config,
             decoder: .json,
@@ -101,8 +101,8 @@ struct UpdateAuthMagicLinkPluginRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.enabled, forKey: SdkCodingKey("enabled"))
-        try keyedContainer.encodeIfPresent(self.expiresIn, forKey: SdkCodingKey("expires_in"))
-        try keyedContainer.encodeIfPresent(self.disableSignUp, forKey: SdkCodingKey("disable_sign_up"))
+        try keyedContainer.encodeIfPresent(enabled, forKey: SdkCodingKey("enabled"))
+        try keyedContainer.encodeIfPresent(expiresIn, forKey: SdkCodingKey("expires_in"))
+        try keyedContainer.encodeIfPresent(disableSignUp, forKey: SdkCodingKey("disable_sign_up"))
     }
 }

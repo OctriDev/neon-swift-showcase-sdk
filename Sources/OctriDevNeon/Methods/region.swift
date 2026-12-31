@@ -19,7 +19,7 @@ public enum RegionMethods {
         orgId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActiveRegionsResponse {
-        if let orgId = orgId {
+        if let orgId {
             try sdkValidatePattern("org_id", orgId, #"^[a-z0-9-]{1,60}$"#)
         }
 
@@ -33,7 +33,8 @@ public enum RegionMethods {
             decoder: .json,
             operationId: "getActiveRegions",
             options: requestOptions,
-            errors: ["default": GeneralError.self])
+            errors: ["default": GeneralError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CredentialsMethods {
+public extension CredentialsMethods {
     /// Returns the live `api_token` and `s3_secret_access_key` of an existing credential, so a credential whose
     /// issuance response was lost can be recovered without minting a new one. This is a POST with an explicit `/reveal`
     /// verb so the secrets never ride a GET, where they would land in access logs, browser history and proxy caches.
@@ -19,7 +19,7 @@ extension CredentialsMethods {
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
     ///   - tokenId: The opaque credential id (e.g. nak_live_<32hex>).
-    public static func revealCredential(
+    static func revealCredential(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -39,7 +39,7 @@ extension CredentialsMethods {
                 sdkPathParameter("branch_id", branchId),
                 "/credentials/",
                 sdkPathParameter("token_id", tokenId),
-                "/reveal"
+                "/reveal",
             ].joined(),
             config: config,
             decoder: .json,

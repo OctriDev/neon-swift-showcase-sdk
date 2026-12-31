@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthMethods {
+public extension AuthMethods {
     /// Returns an OAuth client registered with the branch's Neon Auth OAuth provider. The client secret is never
     /// returned.
     ///
@@ -15,7 +15,7 @@ extension AuthMethods {
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
     ///   - clientId: The OAuth client ID
-    public static func getAuthOAuthClient(
+    static func getAuthOAuthClient(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -37,7 +37,7 @@ extension AuthMethods {
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
                 "/auth/oauth-provider/clients/",
-                sdkPathParameter("client_id", clientId)
+                sdkPathParameter("client_id", clientId),
             ].joined(),
             config: config,
             decoder: .json,

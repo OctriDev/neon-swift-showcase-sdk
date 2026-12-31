@@ -9,7 +9,7 @@ import Foundation
 
 public enum SnapshotMethods {}
 
-extension SnapshotMethods {
+public extension SnapshotMethods {
     /// Creates a snapshot from the specified branch. This operation may initiate an asynchronous process.
     ///
     /// - Parameters:
@@ -22,7 +22,7 @@ extension SnapshotMethods {
     ///   - name: A name for the snapshot.
     ///   - expiresAt: The time at which the snapshot will be automatically deleted.
     ///     RFC 3339 format.
-    public static func createSnapshot(
+    static func createSnapshot(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -43,7 +43,7 @@ extension SnapshotMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/snapshot"
+                "/snapshot",
             ].joined(),
             config: config,
             query: [
@@ -55,7 +55,8 @@ extension SnapshotMethods {
             decoder: .json,
             operationId: "createSnapshot",
             options: requestOptions,
-            errors: ["default": GeneralError.self])
+            errors: ["default": GeneralError.self]
+        )
         return responseEnvelope.data
     }
 }

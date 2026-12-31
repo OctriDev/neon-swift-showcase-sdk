@@ -20,9 +20,9 @@ public struct BranchSchemaCompareResponse: Codable, SdkResource {
     }
 }
 
-extension BranchSchemaCompareResponse {
-    public init(from decoder: Decoder) throws {
+public extension BranchSchemaCompareResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.diff = try container.sdkDecodeIfPresent(.diff)
+        diff = try container.sdkDecodeIfPresent(.diff)
     }
 }

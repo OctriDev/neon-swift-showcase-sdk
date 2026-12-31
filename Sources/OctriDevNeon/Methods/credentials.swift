@@ -9,7 +9,7 @@ import Foundation
 
 public enum CredentialsMethods {}
 
-extension CredentialsMethods {
+public extension CredentialsMethods {
     /// Creates a scoped service credential for a specified project branch. Provide `scopes` and `principal_type` to
     /// define the credential's capabilities and principal. The endpoint is in beta, and returns `api_token` and
     /// `s3_secret_access_key` only once; they are not stored server-side.
@@ -27,7 +27,7 @@ extension CredentialsMethods {
     ///     platform-internal (e.g. function-serve auto-mint, presign signer) and are
     ///     never issued through the customer-facing API.
     ///   - name: Free-form customer label for the credential.
-    public static func createCredential(
+    static func createCredential(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -42,7 +42,7 @@ extension CredentialsMethods {
 
         try validateItems("scopes", scopes, min: 1, max: 16)
 
-        if let name = name {
+        if let name {
             try validateLength("name", name, max: 256)
         }
 
@@ -55,7 +55,7 @@ extension CredentialsMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/credentials"
+                "/credentials",
             ].joined(),
             config: config,
             body: requestBody,
@@ -75,8 +75,8 @@ struct CreateCredentialRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.scopes, forKey: SdkCodingKey("scopes"))
-        try keyedContainer.encode(self.principalType, forKey: SdkCodingKey("principal_type"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(scopes, forKey: SdkCodingKey("scopes"))
+        try keyedContainer.encode(principalType, forKey: SdkCodingKey("principal_type"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 }

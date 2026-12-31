@@ -13,15 +13,16 @@ public class StorageNamespace {
         self.config = config
     }
 
-/// Returns whether branchable object storage is usable for the specified branch. A 200 response means the branch is
-/// registered in the object storage service and the S3 data plane will accept requests for it. A 404 response includes
-/// a `reason` field indicating why object storage is unavailable. **Note**: This endpoint is currently in Beta.
+    /// Returns whether branchable object storage is usable for the specified branch. A 200 response means the branch is
+    /// registered in the object storage service and the S3 data plane will accept requests for it. A 404 response
+    /// includes
+    /// a `reason` field indicating why object storage is unavailable. **Note**: This endpoint is currently in Beta.
     public func get(
         projectId: String,
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BranchStorage {
-        return try await StorageMethods.getStorage(
+        try await StorageMethods.getStorage(
             config: config,
             projectId: projectId,
             branchId: branchId,

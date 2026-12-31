@@ -10,17 +10,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateAuthOAuthClient")
         let actual = try await client.auth.updateOAuthClient(
-                    options: AuthMethods.UpdateAuthOAuthClientOptions(
-                        projectId: "a",
-                        branchId: "a",
-                        clientId: "a",
-                        name: "Example Name",
-                        redirectUris: ["https://example.com"],
-                        skipConsent: false,
-                        disabled: false,
-                        resources: ["resources"]
-                    )
-                )
+            options: AuthMethods.UpdateAuthOAuthClientOptions(
+                projectId: "a",
+                branchId: "a",
+                clientId: "a",
+                name: "Example Name",
+                redirectUris: ["https://example.com"],
+                skipConsent: false,
+                disabled: false,
+                resources: ["resources"]
+            )
+        )
         try example.expect(actual)
     }
 
@@ -28,18 +28,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("updateAuthOAuthClient", "418")
         await example.expectError(418) {
-        try await client.auth.updateOAuthClient(
-                    options: AuthMethods.UpdateAuthOAuthClientOptions(
-                        projectId: "a",
-                        branchId: "a",
-                        clientId: "a",
-                        name: "Example Name",
-                        redirectUris: ["https://example.com"],
-                        skipConsent: false,
-                        disabled: false,
-                        resources: ["resources"]
-                    )
+            try await client.auth.updateOAuthClient(
+                options: AuthMethods.UpdateAuthOAuthClientOptions(
+                    projectId: "a",
+                    branchId: "a",
+                    clientId: "a",
+                    name: "Example Name",
+                    redirectUris: ["https://example.com"],
+                    skipConsent: false,
+                    disabled: false,
+                    resources: ["resources"]
                 )
+            )
         }
     }
 }

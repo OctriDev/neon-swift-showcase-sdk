@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateAuthOrganizationPlugin")
         let actual = try await client.auth.updateOrganizationPlugin(
-                    projectId: "a",
-                    branchId: "a",
-                    enabled: false,
-                    organizationLimit: 1,
-                    membershipLimit: 1,
-                    creatorRole: example.argument("creatorRole"),
-                    sendInvitationEmail: false
-                )
+            projectId: "a",
+            branchId: "a",
+            enabled: false,
+            organizationLimit: 1,
+            membershipLimit: 1,
+            creatorRole: example.argument("creatorRole"),
+            sendInvitationEmail: false
+        )
         try example.expect(actual)
     }
 
@@ -25,15 +25,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("updateAuthOrganizationPlugin", "418")
         await example.expectError(418) {
-        try await client.auth.updateOrganizationPlugin(
-                    projectId: "a",
-                    branchId: "a",
-                    enabled: false,
-                    organizationLimit: 1,
-                    membershipLimit: 1,
-                    creatorRole: example.argument("creatorRole"),
-                    sendInvitationEmail: false
-                )
+            try await client.auth.updateOrganizationPlugin(
+                projectId: "a",
+                branchId: "a",
+                enabled: false,
+                organizationLimit: 1,
+                membershipLimit: 1,
+                creatorRole: example.argument("creatorRole"),
+                sendInvitationEmail: false
+            )
         }
     }
 }

@@ -29,11 +29,11 @@ public struct BranchRestrictedAction: Codable {
     }
 }
 
-extension BranchRestrictedAction {
-    public init(from decoder: Decoder) throws {
+public extension BranchRestrictedAction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.reason = try container.sdkDecodeRequired(.reason)
+        name = try container.sdkDecodeRequired(.name)
+        reason = try container.sdkDecodeRequired(.reason)
     }
 }
 
@@ -57,11 +57,11 @@ public struct BranchCreatedBy: Codable {
     }
 }
 
-extension BranchCreatedBy {
-    public init(from decoder: Decoder) throws {
+public extension BranchCreatedBy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.image = try container.sdkDecodeIfPresent(.image)
+        name = try container.sdkDecodeIfPresent(.name)
+        image = try container.sdkDecodeIfPresent(.image)
     }
 }
 
@@ -85,10 +85,10 @@ public struct BranchResponse: Codable {
     }
 }
 
-extension BranchResponse {
-    public init(from decoder: Decoder) throws {
+public extension BranchResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.branch = try container.sdkDecodeRequired(.branch)
+        branch = try container.sdkDecodeRequired(.branch)
     }
 }
 
@@ -113,19 +113,19 @@ public struct BranchRecoveryInfo: Codable {
         self.deletedAt = deletedAt
         self.recoverableUntil = recoverableUntil
         self.deletionMethod = deletionMethod
-            try sdkValidateDateTime("deleted_at", sdkWireString(self.deletedAt))
-            try sdkValidateDateTime("recoverable_until", sdkWireString(self.recoverableUntil))
+        try sdkValidateDateTime("deleted_at", sdkWireString(self.deletedAt))
+        try sdkValidateDateTime("recoverable_until", sdkWireString(self.recoverableUntil))
     }
 }
 
-extension BranchRecoveryInfo {
-    public init(from decoder: Decoder) throws {
+public extension BranchRecoveryInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deletedAt = try container.sdkDecodeRequired(.deletedAt)
-        self.recoverableUntil = try container.sdkDecodeRequired(.recoverableUntil)
-        self.deletionMethod = try container.sdkDecodeRequired(.deletionMethod)
-            try sdkValidateDateTime("deleted_at", sdkWireString(self.deletedAt))
-            try sdkValidateDateTime("recoverable_until", sdkWireString(self.recoverableUntil))
+        deletedAt = try container.sdkDecodeRequired(.deletedAt)
+        recoverableUntil = try container.sdkDecodeRequired(.recoverableUntil)
+        deletionMethod = try container.sdkDecodeRequired(.deletionMethod)
+        try sdkValidateDateTime("deleted_at", sdkWireString(deletedAt))
+        try sdkValidateDateTime("recoverable_until", sdkWireString(recoverableUntil))
     }
 }
 
@@ -271,7 +271,7 @@ public struct Branch: Codable {
         currentState: BranchState,
         stateChangedAt: Date,
         creationSource: String,
-        `default`: Bool,
+        default: Bool,
         protected: Bool,
         cpuUsedSec: Int,
         computeTimeSeconds: Int,
@@ -303,7 +303,7 @@ public struct Branch: Codable {
         self.currentState = currentState
         self.stateChangedAt = stateChangedAt
         self.creationSource = creationSource
-        self.`default` = `default`
+        self.default = `default`
         self.protected = protected
         self.cpuUsedSec = cpuUsedSec
         self.computeTimeSeconds = computeTimeSeconds
@@ -332,61 +332,61 @@ public struct Branch: Codable {
     }
 }
 
-extension Branch {
-    public init(from decoder: Decoder) throws {
+public extension Branch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.currentState = try container.sdkDecodeRequired(.currentState)
-        self.stateChangedAt = try container.sdkDecodeRequired(.stateChangedAt)
-        self.creationSource = try container.sdkDecodeRequired(.creationSource)
-        self.`default` = try container.sdkDecodeRequired(.`default`)
-        self.protected = try container.sdkDecodeRequired(.protected)
-        self.cpuUsedSec = try container.sdkDecodeRequired(.cpuUsedSec)
-        self.computeTimeSeconds = try container.sdkDecodeRequired(.computeTimeSeconds)
-        self.activeTimeSeconds = try container.sdkDecodeRequired(.activeTimeSeconds)
-        self.writtenDataBytes = try container.sdkDecodeRequired(.writtenDataBytes)
-        self.dataTransferBytes = try container.sdkDecodeRequired(.dataTransferBytes)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.parentId = try container.sdkDecodeIfPresent(.parentId)
-        self.parentLsn = try container.sdkDecodeIfPresent(.parentLsn)
-        self.parentTimestamp = try container.sdkDecodeIfPresent(.parentTimestamp)
-        self.pendingState = try container.sdkDecodeIfPresent(.pendingState)
-        self.logicalSize = try container.sdkDecodeIfPresent(.logicalSize)
-        self.primary = try container.sdkDecodeIfPresent(.primary)
-        self.ttlIntervalSeconds = try container.sdkDecodeIfPresent(.ttlIntervalSeconds)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.lastResetAt = try container.sdkDecodeIfPresent(.lastResetAt)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-        self.initSource = try container.sdkDecodeIfPresent(.initSource)
-        self.restoreStatus = try container.sdkDecodeIfPresent(.restoreStatus)
-        self.restoredFrom = try container.sdkDecodeIfPresent(.restoredFrom)
-        self.restoredAs = try container.sdkDecodeIfPresent(.restoredAs)
-        self.restrictedActions = try container.sdkDecodeIfPresent(.restrictedActions)
-        self.recovery = try container.sdkDecodeIfPresent(.recovery)
+        id = try container.sdkDecodeRequired(.id)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        name = try container.sdkDecodeRequired(.name)
+        currentState = try container.sdkDecodeRequired(.currentState)
+        stateChangedAt = try container.sdkDecodeRequired(.stateChangedAt)
+        creationSource = try container.sdkDecodeRequired(.creationSource)
+        self.default = try container.sdkDecodeRequired(.default)
+        protected = try container.sdkDecodeRequired(.protected)
+        cpuUsedSec = try container.sdkDecodeRequired(.cpuUsedSec)
+        computeTimeSeconds = try container.sdkDecodeRequired(.computeTimeSeconds)
+        activeTimeSeconds = try container.sdkDecodeRequired(.activeTimeSeconds)
+        writtenDataBytes = try container.sdkDecodeRequired(.writtenDataBytes)
+        dataTransferBytes = try container.sdkDecodeRequired(.dataTransferBytes)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        parentId = try container.sdkDecodeIfPresent(.parentId)
+        parentLsn = try container.sdkDecodeIfPresent(.parentLsn)
+        parentTimestamp = try container.sdkDecodeIfPresent(.parentTimestamp)
+        pendingState = try container.sdkDecodeIfPresent(.pendingState)
+        logicalSize = try container.sdkDecodeIfPresent(.logicalSize)
+        primary = try container.sdkDecodeIfPresent(.primary)
+        ttlIntervalSeconds = try container.sdkDecodeIfPresent(.ttlIntervalSeconds)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        lastResetAt = try container.sdkDecodeIfPresent(.lastResetAt)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        initSource = try container.sdkDecodeIfPresent(.initSource)
+        restoreStatus = try container.sdkDecodeIfPresent(.restoreStatus)
+        restoredFrom = try container.sdkDecodeIfPresent(.restoredFrom)
+        restoredAs = try container.sdkDecodeIfPresent(.restoredAs)
+        restrictedActions = try container.sdkDecodeIfPresent(.restrictedActions)
+        recovery = try container.sdkDecodeIfPresent(.recovery)
         try sdkValidateConstraints()
     }
 }
 
 extension Branch {
     func sdkValidateConstraints() throws {
-            try sdkValidatePattern("id", self.id, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidateDateTime("state_changed_at", sdkWireString(self.stateChangedAt))
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.parentId {
+        try sdkValidatePattern("id", id, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidatePattern("project_id", projectId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidateDateTime("state_changed_at", sdkWireString(stateChangedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        if let value = parentId {
             try sdkValidatePattern("parent_id", value, #"^[a-z0-9-]{1,60}$"#)
         }
-        if let value = self.parentTimestamp {
+        if let value = parentTimestamp {
             try sdkValidateDateTime("parent_timestamp", sdkWireString(value))
         }
-        if let value = self.expiresAt {
+        if let value = expiresAt {
             try sdkValidateDateTime("expires_at", sdkWireString(value))
         }
-        if let value = self.lastResetAt {
+        if let value = lastResetAt {
             try sdkValidateDateTime("last_reset_at", sdkWireString(value))
         }
     }

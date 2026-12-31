@@ -32,12 +32,12 @@ public struct ListSharedProjectsResponse: Codable, SdkResource {
     }
 }
 
-extension ListSharedProjectsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListSharedProjectsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projects = try container.sdkDecodeRequired(.projects)
-        self.unavailableProjectIds = try container.sdkDecodeIfPresent(.unavailableProjectIds)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        projects = try container.sdkDecodeRequired(.projects)
+        unavailableProjectIds = try container.sdkDecodeIfPresent(.unavailableProjectIds)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }
 
@@ -83,13 +83,13 @@ public struct ListProjectsResponse: Codable, SdkResource {
     }
 }
 
-extension ListProjectsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListProjectsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projects = try container.sdkDecodeRequired(.projects)
-        self.applications = try container.sdkDecodeRequired(.applications)
-        self.integrations = try container.sdkDecodeRequired(.integrations)
-        self.unavailableProjectIds = try container.sdkDecodeIfPresent(.unavailableProjectIds)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        projects = try container.sdkDecodeRequired(.projects)
+        applications = try container.sdkDecodeRequired(.applications)
+        integrations = try container.sdkDecodeRequired(.integrations)
+        unavailableProjectIds = try container.sdkDecodeIfPresent(.unavailableProjectIds)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }

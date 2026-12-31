@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createAuthOAuthClient")
         let actual = try await client.auth.createOAuthClient(
-                    projectId: "a",
-                    branchId: "a",
-                    name: "Example Name",
-                    redirectUris: ["https://example.com"],
-                    type: example.argument("type"),
-                    resources: ["resources"],
-                    skipConsent: false
-                )
+            projectId: "a",
+            branchId: "a",
+            name: "Example Name",
+            redirectUris: ["https://example.com"],
+            type: example.argument("type"),
+            resources: ["resources"],
+            skipConsent: false
+        )
         try example.expect(actual)
     }
 
@@ -25,15 +25,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("createAuthOAuthClient", "418")
         await example.expectError(418) {
-        try await client.auth.createOAuthClient(
-                    projectId: "a",
-                    branchId: "a",
-                    name: "Example Name",
-                    redirectUris: ["https://example.com"],
-                    type: example.argument("type"),
-                    resources: ["resources"],
-                    skipConsent: false
-                )
+            try await client.auth.createOAuthClient(
+                projectId: "a",
+                branchId: "a",
+                name: "Example Name",
+                redirectUris: ["https://example.com"],
+                type: example.argument("type"),
+                resources: ["resources"],
+                skipConsent: false
+            )
         }
     }
 }

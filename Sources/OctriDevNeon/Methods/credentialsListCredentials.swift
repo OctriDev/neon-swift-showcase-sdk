@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CredentialsMethods {
+public extension CredentialsMethods {
     /// Returns metadata for customer-issued credentials on the branch. Secrets are never included. **Note**: This
     /// endpoint is currently in Beta.
     ///
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
-    public static func listCredentials(
+    static func listCredentials(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -31,7 +31,7 @@ extension CredentialsMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/credentials"
+                "/credentials",
             ].joined(),
             config: config,
             decoder: .json,
@@ -48,7 +48,7 @@ extension CredentialsMethods {
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
     ///   - tokenId: The opaque credential id (e.g. nak_live_<32hex>).
-    public static func revokeCredential(
+    static func revokeCredential(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -67,7 +67,7 @@ extension CredentialsMethods {
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
                 "/credentials/",
-                sdkPathParameter("token_id", tokenId)
+                sdkPathParameter("token_id", tokenId),
             ].joined(),
             config: config,
             decoder: .empty,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthMethods {
+public extension AuthMethods {
     /// Updates an OAuth provider for the specified project.
     ///
     /// - Parameters:
@@ -21,7 +21,7 @@ extension AuthMethods {
     ///   - microsoftTenantId: The tenant ID scoping the Microsoft OAuth provider.
     ///     Supply this field when the provider type is microsoft; it has no effect for
     ///     other provider types.
-    public static func updateAuthOauthProvider(
+    static func updateAuthOauthProvider(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -49,7 +49,7 @@ extension AuthMethods {
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
                 "/auth/oauth_providers/",
-                sdkPathParameter("oauth_provider_id", oauthProviderId)
+                sdkPathParameter("oauth_provider_id", oauthProviderId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -69,8 +69,8 @@ struct UpdateAuthOauthProviderRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.clientId, forKey: SdkCodingKey("client_id"))
-        try keyedContainer.encodeIfPresent(self.clientSecret, forKey: SdkCodingKey("client_secret"))
-        try keyedContainer.encodeIfPresent(self.microsoftTenantId, forKey: SdkCodingKey("microsoft_tenant_id"))
+        try keyedContainer.encodeIfPresent(clientId, forKey: SdkCodingKey("client_id"))
+        try keyedContainer.encodeIfPresent(clientSecret, forKey: SdkCodingKey("client_secret"))
+        try keyedContainer.encodeIfPresent(microsoftTenantId, forKey: SdkCodingKey("microsoft_tenant_id"))
     }
 }

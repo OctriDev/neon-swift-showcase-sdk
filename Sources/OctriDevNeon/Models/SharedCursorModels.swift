@@ -32,12 +32,12 @@ public struct CursorPagination: Codable {
     }
 }
 
-extension CursorPagination {
-    public init(from decoder: Decoder) throws {
+public extension CursorPagination {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.next = try container.sdkDecodeIfPresent(.next)
-        self.sortBy = try container.sdkDecodeIfPresent(.sortBy)
-        self.sortOrder = try container.sdkDecodeIfPresent(.sortOrder)
+        next = try container.sdkDecodeIfPresent(.next)
+        sortBy = try container.sdkDecodeIfPresent(.sortBy)
+        sortOrder = try container.sdkDecodeIfPresent(.sortOrder)
     }
 }
 
@@ -58,9 +58,9 @@ public struct CursorPaginationResponse: Codable {
     }
 }
 
-extension CursorPaginationResponse {
-    public init(from decoder: Decoder) throws {
+public extension CursorPaginationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }

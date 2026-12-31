@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthNamespace {
-/// Lists the OAuth providers configured for the specified branch's Neon Auth integration.
-    public func listOauthProviders(
+public extension AuthNamespace {
+    /// Lists the OAuth providers configured for the specified branch's Neon Auth integration.
+    func listOauthProviders(
         projectId: String,
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListNeonAuthOauthProvidersResponse {
-        return try await AuthMethods.listAuthOauthProviders(
+        try await AuthMethods.listAuthOauthProviders(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -22,9 +22,9 @@ extension AuthNamespace {
         )
     }
 
-/// Adds an OAuth provider configuration to the specified branch's Neon Auth integration. After adding, users can
-/// authenticate using the configured provider.
-    public func addOauthProvider(
+    /// Adds an OAuth provider configuration to the specified branch's Neon Auth integration. After adding, users can
+    /// authenticate using the configured provider.
+    func addOauthProvider(
         projectId: String,
         branchId: String,
         id: NeonAuthOauthProviderId,
@@ -33,7 +33,7 @@ extension AuthNamespace {
         microsoftTenantId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthOauthProvider {
-        return try await AuthMethods.addAuthOauthProvider(
+        try await AuthMethods.addAuthOauthProvider(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -45,8 +45,8 @@ extension AuthNamespace {
         )
     }
 
-/// Updates an OAuth provider for the specified project.
-    public func updateOauthProvider(
+    /// Updates an OAuth provider for the specified project.
+    func updateOauthProvider(
         projectId: String,
         branchId: String,
         oauthProviderId: NeonAuthOauthProviderId,
@@ -55,7 +55,7 @@ extension AuthNamespace {
         microsoftTenantId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthOauthProvider {
-        return try await AuthMethods.updateAuthOauthProvider(
+        try await AuthMethods.updateAuthOauthProvider(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -67,15 +67,15 @@ extension AuthNamespace {
         )
     }
 
-/// Deletes an OAuth provider from the specified project.
+    /// Deletes an OAuth provider from the specified project.
     @discardableResult
-    public func deleteOauthProvider(
+    func deleteOauthProvider(
         projectId: String,
         branchId: String,
         oauthProviderId: NeonAuthOauthProviderId,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AuthMethods.deleteAuthOauthProvider(
+        try await AuthMethods.deleteAuthOauthProvider(
             config: config,
             projectId: projectId,
             branchId: branchId,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BranchMethods {
+public extension BranchMethods {
     /// Finalizes a branch restore from a snapshot, making the restored branch function as the original branch it
     /// replaced. Use this operation only for branches created with `restoreSnapshot` and `finalize_restore` set to
     /// `false`; you can optionally provide a replacement name with `name`. The operation reassigns computes to the
@@ -24,7 +24,7 @@ extension BranchMethods {
     ///   - branchId: The branch ID
     ///   - name: Name for the replaced branch. If omitted, a unique name is
     ///     generated.
-    public static func finalizeRestoreBranch(
+    static func finalizeRestoreBranch(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -44,7 +44,7 @@ extension BranchMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/finalize_restore"
+                "/finalize_restore",
             ].joined(),
             config: config,
             body: requestBody,
@@ -62,7 +62,7 @@ extension BranchMethods {
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The branch ID
-    public static func listBranchEndpoints(
+    static func listBranchEndpoints(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -79,7 +79,7 @@ extension BranchMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/endpoints"
+                "/endpoints",
             ].joined(),
             config: config,
             decoder: .json,
@@ -96,6 +96,6 @@ struct FinalizeRestoreBranchRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 }

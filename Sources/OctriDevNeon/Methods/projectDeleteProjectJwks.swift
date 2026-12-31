@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectMethods {
+public extension ProjectMethods {
     /// Removes the specified JWKS URL from the project. JWTs signed by keys from the removed URL can no longer
     /// authenticate to the project's endpoints.
     ///
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - jwksId: The JWKS ID
-    public static func deleteProjectJwks(
+    static func deleteProjectJwks(
         config: ClientConfig,
         projectId: String,
         jwksId: String,
@@ -28,7 +28,7 @@ extension ProjectMethods {
                 "/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/jwks/",
-                sdkPathParameter("jwks_id", jwksId)
+                sdkPathParameter("jwks_id", jwksId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -52,7 +52,7 @@ extension ProjectMethods {
     ///     associated with the `branch_id` if not specified.
     ///   - pooled: Adds the `-pooler` option to the connection URI when set to
     ///     `true`, creating a pooled connection URI.
-    public static func getConnectionUri(
+    static func getConnectionUri(
         config: ClientConfig,
         projectId: String,
         databaseName: String,
@@ -64,11 +64,11 @@ extension ProjectMethods {
     ) async throws -> ConnectionURIResponse {
         try sdkValidatePattern("project_id", projectId, #"^[a-z0-9-]{1,60}$"#)
 
-        if let branchId = branchId {
+        if let branchId {
             try sdkValidatePattern("branch_id", branchId, #"^[a-z0-9-]{1,60}$"#)
         }
 
-        if let endpointId = endpointId {
+        if let endpointId {
             try sdkValidatePattern("endpoint_id", endpointId, #"^[a-z0-9-]{1,60}$"#)
         }
 
@@ -86,7 +86,8 @@ extension ProjectMethods {
             decoder: .json,
             operationId: "getConnectionURI",
             options: requestOptions,
-            errors: ["default": GeneralError.self])
+            errors: ["default": GeneralError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -78,38 +78,38 @@ public struct Operation: Codable {
     }
 }
 
-extension Operation {
-    public init(from decoder: Decoder) throws {
+public extension Operation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.failuresCount = try container.sdkDecodeRequired(.failuresCount)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.totalDurationMs = try container.sdkDecodeRequired(.totalDurationMs)
-        self.branchId = try container.sdkDecodeIfPresent(.branchId)
-        self.endpointId = try container.sdkDecodeIfPresent(.endpointId)
+        id = try container.sdkDecodeRequired(.id)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        action = try container.sdkDecodeRequired(.action)
+        status = try container.sdkDecodeRequired(.status)
+        failuresCount = try container.sdkDecodeRequired(.failuresCount)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        totalDurationMs = try container.sdkDecodeRequired(.totalDurationMs)
+        branchId = try container.sdkDecodeIfPresent(.branchId)
+        endpointId = try container.sdkDecodeIfPresent(.endpointId)
         self.error = try container.sdkDecodeIfPresent(.error)
-        self.retryAt = try container.sdkDecodeIfPresent(.retryAt)
+        retryAt = try container.sdkDecodeIfPresent(.retryAt)
         try sdkValidateConstraints()
     }
 }
 
 extension Operation {
     func sdkValidateConstraints() throws {
-            try sdkValidateUuid("id", self.id)
-            try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.branchId {
+        try sdkValidateUuid("id", id)
+        try sdkValidatePattern("project_id", projectId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        if let value = branchId {
             try sdkValidatePattern("branch_id", value, #"^[a-z0-9-]{1,60}$"#)
         }
-        if let value = self.endpointId {
+        if let value = endpointId {
             try sdkValidatePattern("endpoint_id", value, #"^[a-z0-9-]{1,60}$"#)
         }
-        if let value = self.retryAt {
+        if let value = retryAt {
             try sdkValidateDateTime("retry_at", sdkWireString(value))
         }
     }

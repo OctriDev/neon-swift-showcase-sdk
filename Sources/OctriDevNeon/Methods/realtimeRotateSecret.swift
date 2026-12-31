@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RealtimeMethods {
+public extension RealtimeMethods {
     /// Replaces the branch's Realtime shared secret. Rotation is asynchronous: once the Realtime state is no longer
     /// pending, the previous secret stops working and `GET /projects/{project_id}/branches/{branch_id}/realtime/secret`
     /// returns the new one.
@@ -15,7 +15,7 @@ extension RealtimeMethods {
     /// - Parameters:
     ///   - projectId: The project ID
     ///   - branchId: The branch ID
-    public static func rotateRealtimeSecret(
+    static func rotateRealtimeSecret(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -32,7 +32,7 @@ extension RealtimeMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/realtime/rotate_secret"
+                "/realtime/rotate_secret",
             ].joined(),
             config: config,
             decoder: .empty,

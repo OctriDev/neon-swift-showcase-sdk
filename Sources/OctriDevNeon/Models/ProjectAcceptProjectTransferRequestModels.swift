@@ -23,11 +23,11 @@ public struct AcceptProjectTransferRequestSatisfiesPlanErrorReasonsItem: Codable
     }
 }
 
-extension AcceptProjectTransferRequestSatisfiesPlanErrorReasonsItem {
-    public init(from decoder: Decoder) throws {
+public extension AcceptProjectTransferRequestSatisfiesPlanErrorReasonsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -46,9 +46,9 @@ public struct AcceptProjectTransferRequestSatisfiesPlanError: Codable {
     }
 }
 
-extension AcceptProjectTransferRequestSatisfiesPlanError {
-    public init(from decoder: Decoder) throws {
+public extension AcceptProjectTransferRequestSatisfiesPlanError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reasons = try container.sdkDecodeRequired(.reasons)
+        reasons = try container.sdkDecodeRequired(.reasons)
     }
 }

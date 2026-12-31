@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthMethods {
+public extension AuthMethods {
     /// Updates the auth configuration for the branch. Currently supports updating the application name used in auth
     /// emails.
     ///
@@ -15,7 +15,7 @@ extension AuthMethods {
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
     ///   - name: The application name used in auth emails and communications.
-    public static func updateAuthConfig(
+    static func updateAuthConfig(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -37,7 +37,7 @@ extension AuthMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/auth/config"
+                "/auth/config",
             ].joined(),
             config: config,
             body: requestBody,
@@ -55,6 +55,6 @@ struct UpdateAuthConfigRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
     }
 }

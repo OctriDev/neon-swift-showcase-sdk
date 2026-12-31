@@ -20,22 +20,22 @@ public struct CreateBranchNeonAuthNewUserRequest: Codable {
     public init(email: String, name: String? = nil) throws {
         self.email = email
         self.name = name
-            try validateLength("email", self.email, min: 1, max: 256)
-            try sdkValidateEmail("email", self.email)
+        try validateLength("email", self.email, min: 1, max: 256)
+        try sdkValidateEmail("email", self.email)
         if let value = self.name {
             try validateLength("name", value, min: 1, max: 255)
         }
     }
 }
 
-extension CreateBranchNeonAuthNewUserRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateBranchNeonAuthNewUserRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.name = try container.sdkDecodeIfPresent(.name)
-            try validateLength("email", self.email, min: 1, max: 256)
-            try sdkValidateEmail("email", self.email)
-        if let value = self.name {
+        email = try container.sdkDecodeRequired(.email)
+        name = try container.sdkDecodeIfPresent(.name)
+        try validateLength("email", email, min: 1, max: 256)
+        try sdkValidateEmail("email", email)
+        if let value = name {
             try validateLength("name", value, min: 1, max: 255)
         }
     }

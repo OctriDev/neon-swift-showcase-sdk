@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateAuthOAuthProviderPlugin")
         let actual = try await client.auth.updateOAuthProviderPlugin(
-                    projectId: "a",
-                    branchId: "a",
-                    enabled: false,
-                    loginPage: "login_page",
-                    consentPage: "consent_page",
-                    mcp: example.argument("mcp"),
-                    resources: example.argument("resources")
-                )
+            projectId: "a",
+            branchId: "a",
+            enabled: false,
+            loginPage: "login_page",
+            consentPage: "consent_page",
+            mcp: example.argument("mcp"),
+            resources: example.argument("resources")
+        )
         try example.expect(actual)
     }
 
@@ -25,15 +25,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("updateAuthOAuthProviderPlugin", "418")
         await example.expectError(418) {
-        try await client.auth.updateOAuthProviderPlugin(
-                    projectId: "a",
-                    branchId: "a",
-                    enabled: false,
-                    loginPage: "login_page",
-                    consentPage: "consent_page",
-                    mcp: example.argument("mcp"),
-                    resources: example.argument("resources")
-                )
+            try await client.auth.updateOAuthProviderPlugin(
+                projectId: "a",
+                branchId: "a",
+                enabled: false,
+                loginPage: "login_page",
+                consentPage: "consent_page",
+                mcp: example.argument("mcp"),
+                resources: example.argument("resources")
+            )
         }
     }
 }

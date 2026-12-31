@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BranchMethods {
+public extension BranchMethods {
     /// Updates the specified branch. For more information, see [Manage
     /// branches](https://neon.com/docs/manage/branches/).
     ///
@@ -16,7 +16,7 @@ extension BranchMethods {
     ///   - branchId: The branch ID
     ///   - branch: Branch attributes to update. Supply only the fields you want to
     ///     change, for example `name` or `protected`.
-    public static func updateBranch(
+    static func updateBranch(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -35,7 +35,7 @@ extension BranchMethods {
                 "/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
-                sdkPathParameter("branch_id", branchId)
+                sdkPathParameter("branch_id", branchId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -53,6 +53,6 @@ struct UpdateBranchRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.branch, forKey: SdkCodingKey("branch"))
+        try keyedContainer.encode(branch, forKey: SdkCodingKey("branch"))
     }
 }

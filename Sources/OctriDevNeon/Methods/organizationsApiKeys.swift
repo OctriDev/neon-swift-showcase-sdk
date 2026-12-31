@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationsMethods {
+public extension OrganizationsMethods {
     /// Retrieves the API keys for the specified organization. The response does not include API key tokens. A token is
     /// only provided when creating an API key. API keys can also be managed in the Neon Console. For more information,
     /// see [Manage API keys](https://neon.com/docs/manage/api-keys/).
     ///
     /// - Parameters:
     ///   - orgId: The Neon organization ID
-    public static func listOrganizationsApiKeys(
+    static func listOrganizationsApiKeys(
         config: ClientConfig,
         orgId: String,
         requestOptions: RequestOptions? = nil
@@ -40,7 +40,7 @@ extension OrganizationsMethods {
     ///
     /// - Parameters:
     ///   - orgId: The Neon organization ID
-    public static func createOrganizationsApiKey(
+    static func createOrganizationsApiKey(
         config: ClientConfig,
         orgId: String,
         body: OrgApiKeyCreateRequest,
@@ -52,7 +52,7 @@ extension OrganizationsMethods {
             "POST",
             ["/organizations/", sdkPathParameter("org_id", orgId), "/api_keys"].joined(),
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "createOrganizationsApiKey",
             options: requestOptions,
@@ -68,7 +68,7 @@ extension OrganizationsMethods {
     /// - Parameters:
     ///   - orgId: The Neon organization ID
     ///   - keyId: The API key ID
-    public static func revokeOrganizationsApiKey(
+    static func revokeOrganizationsApiKey(
         config: ClientConfig,
         orgId: String,
         keyId: Int,
@@ -82,7 +82,7 @@ extension OrganizationsMethods {
                 "/organizations/",
                 sdkPathParameter("org_id", orgId),
                 "/api_keys/",
-                sdkPathParameter("key_id", keyId)
+                sdkPathParameter("key_id", keyId),
             ].joined(),
             config: config,
             decoder: .json,

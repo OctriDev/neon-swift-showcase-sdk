@@ -20,9 +20,9 @@ public struct ListNeonAuthOAuthClientsResponse: Codable, SdkResource {
     }
 }
 
-extension ListNeonAuthOAuthClientsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListNeonAuthOAuthClientsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.clients = try container.sdkDecodeRequired(.clients)
+        clients = try container.sdkDecodeRequired(.clients)
     }
 }

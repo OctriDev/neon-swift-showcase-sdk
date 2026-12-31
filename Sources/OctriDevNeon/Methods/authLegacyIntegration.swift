@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthLegacyMethods {
+public extension AuthLegacyMethods {
     /// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth` instead. Removal scheduled for March 1, 2026.
     ///
     /// - Parameters:
@@ -16,7 +16,7 @@ extension AuthLegacyMethods {
     ///   - deleteData: If true, deletes the `neon_auth` schema from the database
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func deleteAuthLegacyIntegration(
+    static func deleteAuthLegacyIntegration(
         config: ClientConfig,
         projectId: String,
         authProvider: NeonAuthSupportedAuthProvider,
@@ -33,7 +33,7 @@ extension AuthLegacyMethods {
                 "/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/auth/integration/",
-                sdkPathParameter("auth_provider", authProvider)
+                sdkPathParameter("auth_provider", authProvider),
             ].joined(),
             config: config,
             body: requestBody,
@@ -51,6 +51,6 @@ struct DeleteAuthLegacyIntegrationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.deleteData, forKey: SdkCodingKey("delete_data"))
+        try keyedContainer.encodeIfPresent(deleteData, forKey: SdkCodingKey("delete_data"))
     }
 }

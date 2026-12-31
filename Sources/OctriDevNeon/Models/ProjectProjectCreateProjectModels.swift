@@ -40,14 +40,14 @@ public struct ProjectCreateRequestProjectBranch: Codable {
     }
 }
 
-extension ProjectCreateRequestProjectBranch {
-    public init(from decoder: Decoder) throws {
+public extension ProjectCreateRequestProjectBranch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.roleName = try container.sdkDecodeIfPresent(.roleName)
-        self.databaseName = try container.sdkDecodeIfPresent(.databaseName)
-        self.annotations = try container.sdkDecodeIfPresent(.annotations)
-        if let value = self.name {
+        name = try container.sdkDecodeIfPresent(.name)
+        roleName = try container.sdkDecodeIfPresent(.roleName)
+        databaseName = try container.sdkDecodeIfPresent(.databaseName)
+        annotations = try container.sdkDecodeIfPresent(.annotations)
+        if let value = name {
             try validateLength("name", value, min: 1, max: 256)
         }
     }
@@ -178,7 +178,7 @@ public struct ProjectCreateRequestProject: Codable {
                 "history_retention_seconds",
                 Double(value),
                 min: 0,
-                max: 2592000,
+                max: 2_592_000,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
@@ -190,26 +190,26 @@ public struct ProjectCreateRequestProject: Codable {
     }
 }
 
-extension ProjectCreateRequestProject {
-    public init(from decoder: Decoder) throws {
+public extension ProjectCreateRequestProject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.settings = try container.sdkDecodeIfPresent(.settings)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.realtime = try container.sdkDecodeIfPresent(.realtime)
-        self.branch = try container.sdkDecodeIfPresent(.branch)
-        self.autoscalingLimitMinCu = try container.sdkDecodeIfPresent(.autoscalingLimitMinCu)
-        self.autoscalingLimitMaxCu = try container.sdkDecodeIfPresent(.autoscalingLimitMaxCu)
-        self.provisioner = try container.sdkDecodeIfPresent(.provisioner)
-        self.regionId = try container.sdkDecodeIfPresent(.regionId)
-        self.defaultEndpointSettings = try container.sdkDecodeIfPresent(.defaultEndpointSettings)
-        self.pgVersion = try container.sdkDecodeIfPresent(.pgVersion)
-        self.storePasswords = try container.sdkDecodeIfPresent(.storePasswords)
-        self.historyRetentionSeconds = try container.sdkDecodeIfPresent(.historyRetentionSeconds)
-        self.orgId = try container.sdkDecodeIfPresent(.orgId)
-        if let value = self.name {
+        settings = try container.sdkDecodeIfPresent(.settings)
+        name = try container.sdkDecodeIfPresent(.name)
+        realtime = try container.sdkDecodeIfPresent(.realtime)
+        branch = try container.sdkDecodeIfPresent(.branch)
+        autoscalingLimitMinCu = try container.sdkDecodeIfPresent(.autoscalingLimitMinCu)
+        autoscalingLimitMaxCu = try container.sdkDecodeIfPresent(.autoscalingLimitMaxCu)
+        provisioner = try container.sdkDecodeIfPresent(.provisioner)
+        regionId = try container.sdkDecodeIfPresent(.regionId)
+        defaultEndpointSettings = try container.sdkDecodeIfPresent(.defaultEndpointSettings)
+        pgVersion = try container.sdkDecodeIfPresent(.pgVersion)
+        storePasswords = try container.sdkDecodeIfPresent(.storePasswords)
+        historyRetentionSeconds = try container.sdkDecodeIfPresent(.historyRetentionSeconds)
+        orgId = try container.sdkDecodeIfPresent(.orgId)
+        if let value = name {
             try validateLength("name", value, min: 1, max: 256)
         }
-        if let value = self.autoscalingLimitMinCu {
+        if let value = autoscalingLimitMinCu {
             try validateRange(
                 "autoscaling_limit_min_cu",
                 Double(value),
@@ -220,7 +220,7 @@ extension ProjectCreateRequestProject {
                 multipleOf: nil
             )
         }
-        if let value = self.autoscalingLimitMaxCu {
+        if let value = autoscalingLimitMaxCu {
             try validateRange(
                 "autoscaling_limit_max_cu",
                 Double(value),
@@ -231,7 +231,7 @@ extension ProjectCreateRequestProject {
                 multipleOf: nil
             )
         }
-        if let value = self.pgVersion {
+        if let value = pgVersion {
             try validateRange(
                 "pg_version",
                 Double(value),
@@ -242,18 +242,18 @@ extension ProjectCreateRequestProject {
                 multipleOf: nil
             )
         }
-        if let value = self.historyRetentionSeconds {
+        if let value = historyRetentionSeconds {
             try validateRange(
                 "history_retention_seconds",
                 Double(value),
                 min: 0,
-                max: 2592000,
+                max: 2_592_000,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.orgId {
+        if let value = orgId {
             try sdkValidatePattern("org_id", value, #"^[a-z0-9-]{1,60}$"#)
         }
     }
@@ -273,9 +273,9 @@ public struct ProjectCreateRequest: Codable {
     }
 }
 
-extension ProjectCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension ProjectCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.project = try container.sdkDecodeRequired(.project)
+        project = try container.sdkDecodeRequired(.project)
     }
 }

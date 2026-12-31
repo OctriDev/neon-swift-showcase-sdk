@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BucketsMethods {
+public extension BucketsMethods {
     /// Deletes the named object from the bucket on the specified branch. Served by the user's session (no customer S3
     /// credentials required). **Note**: This endpoint is currently in Beta.
     ///
@@ -17,7 +17,7 @@ extension BucketsMethods {
     ///   - bucketName: The bucket name
     ///   - objectKey: The object key. Keys may contain `/`; the `/` characters of
     ///     nested keys must be percent-encoded (`%2F`) in the path segment.
-    public static func deleteBucketsObject(
+    static func deleteBucketsObject(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -43,7 +43,7 @@ extension BucketsMethods {
                 "/buckets/",
                 sdkPathParameter("bucket_name", bucketName),
                 "/objects/",
-                sdkPathParameter("object_key", objectKey)
+                sdkPathParameter("object_key", objectKey),
             ].joined(),
             config: config,
             decoder: .empty,

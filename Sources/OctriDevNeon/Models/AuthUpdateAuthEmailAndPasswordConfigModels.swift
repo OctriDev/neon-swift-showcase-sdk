@@ -53,15 +53,15 @@ public struct NeonAuthEmailAndPasswordConfigUpdate: Codable {
     }
 }
 
-extension NeonAuthEmailAndPasswordConfigUpdate {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthEmailAndPasswordConfigUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-        self.emailVerificationMethod = try container.sdkDecodeIfPresent(.emailVerificationMethod)
-        self.requireEmailVerification = try container.sdkDecodeIfPresent(.requireEmailVerification)
-        self.autoSignInAfterVerification = try container.sdkDecodeIfPresent(.autoSignInAfterVerification)
-        self.sendVerificationEmailOnSignUp = try container.sdkDecodeIfPresent(.sendVerificationEmailOnSignUp)
-        self.sendVerificationEmailOnSignIn = try container.sdkDecodeIfPresent(.sendVerificationEmailOnSignIn)
-        self.disableSignUp = try container.sdkDecodeIfPresent(.disableSignUp)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        emailVerificationMethod = try container.sdkDecodeIfPresent(.emailVerificationMethod)
+        requireEmailVerification = try container.sdkDecodeIfPresent(.requireEmailVerification)
+        autoSignInAfterVerification = try container.sdkDecodeIfPresent(.autoSignInAfterVerification)
+        sendVerificationEmailOnSignUp = try container.sdkDecodeIfPresent(.sendVerificationEmailOnSignUp)
+        sendVerificationEmailOnSignIn = try container.sdkDecodeIfPresent(.sendVerificationEmailOnSignIn)
+        disableSignUp = try container.sdkDecodeIfPresent(.disableSignUp)
     }
 }

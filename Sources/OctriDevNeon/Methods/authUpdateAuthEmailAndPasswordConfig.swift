@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthMethods {
-    public struct UpdateAuthEmailAndPasswordConfigOptions: Codable {
+public extension AuthMethods {
+    struct UpdateAuthEmailAndPasswordConfigOptions: Codable {
         public var projectId: String
         public var branchId: String
         public var enabled: Bool?
@@ -64,7 +64,7 @@ extension AuthMethods {
     ///     user with an unverified email signs in.
     ///   - disableSignUp: Whether to disable new user sign ups. When omitted, the
     ///     current setting is not changed.
-    public static func updateAuthEmailAndPasswordConfig(
+    static func updateAuthEmailAndPasswordConfig(
         config: ClientConfig,
         options: UpdateAuthEmailAndPasswordConfigOptions,
         requestOptions: RequestOptions? = nil
@@ -82,7 +82,7 @@ extension AuthMethods {
                 sdkPathParameter("project_id", options.projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", options.branchId),
-                "/auth/email_and_password"
+                "/auth/email_and_password",
             ].joined(),
             config: config,
             body: requestBody,
@@ -106,37 +106,37 @@ struct UpdateAuthEmailAndPasswordConfigRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.enabled, forKey: SdkCodingKey("enabled"))
+        try keyedContainer.encodeIfPresent(enabled, forKey: SdkCodingKey("enabled"))
         try keyedContainer.encodeIfPresent(
-            self.emailVerificationMethod,
+            emailVerificationMethod,
             forKey: SdkCodingKey("email_verification_method")
         )
         try keyedContainer.encodeIfPresent(
-            self.requireEmailVerification,
+            requireEmailVerification,
             forKey: SdkCodingKey("require_email_verification")
         )
         try keyedContainer.encodeIfPresent(
-            self.autoSignInAfterVerification,
+            autoSignInAfterVerification,
             forKey: SdkCodingKey("auto_sign_in_after_verification")
         )
         try keyedContainer.encodeIfPresent(
-            self.sendVerificationEmailOnSignUp,
+            sendVerificationEmailOnSignUp,
             forKey: SdkCodingKey("send_verification_email_on_sign_up")
         )
         try keyedContainer.encodeIfPresent(
-            self.sendVerificationEmailOnSignIn,
+            sendVerificationEmailOnSignIn,
             forKey: SdkCodingKey("send_verification_email_on_sign_in")
         )
-        try keyedContainer.encodeIfPresent(self.disableSignUp, forKey: SdkCodingKey("disable_sign_up"))
+        try keyedContainer.encodeIfPresent(disableSignUp, forKey: SdkCodingKey("disable_sign_up"))
     }
 
     init(options: AuthMethods.UpdateAuthEmailAndPasswordConfigOptions) {
-        self.enabled = options.enabled
-        self.emailVerificationMethod = options.emailVerificationMethod
-        self.requireEmailVerification = options.requireEmailVerification
-        self.autoSignInAfterVerification = options.autoSignInAfterVerification
-        self.sendVerificationEmailOnSignUp = options.sendVerificationEmailOnSignUp
-        self.sendVerificationEmailOnSignIn = options.sendVerificationEmailOnSignIn
-        self.disableSignUp = options.disableSignUp
+        enabled = options.enabled
+        emailVerificationMethod = options.emailVerificationMethod
+        requireEmailVerification = options.requireEmailVerification
+        autoSignInAfterVerification = options.autoSignInAfterVerification
+        sendVerificationEmailOnSignUp = options.sendVerificationEmailOnSignUp
+        sendVerificationEmailOnSignIn = options.sendVerificationEmailOnSignIn
+        disableSignUp = options.disableSignUp
     }
 }

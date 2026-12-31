@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createBuckets")
         let actual = try await client.buckets.create(
-                    projectId: "a",
-                    branchId: "a",
-                    name: "Example Name",
-                    accessLevel: example.argument("accessLevel")
-                )
+            projectId: "a",
+            branchId: "a",
+            name: "Example Name",
+            accessLevel: example.argument("accessLevel")
+        )
         try example.expect(actual)
     }
 
@@ -22,56 +22,56 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 410)
         let example = try MethodExample("createBuckets", "410")
         await example.expectError(410) {
-        try await client.buckets.create(
-                    projectId: "a",
-                    branchId: "a",
-                    name: "Example Name",
-                    accessLevel: example.argument("accessLevel")
-                )
+            try await client.buckets.create(
+                projectId: "a",
+                branchId: "a",
+                name: "Example Name",
+                accessLevel: example.argument("accessLevel")
+            )
         }
     }
 
     func testDeleteBuckets() async throws {
         let client = try mockClient()
         _ = try await client.buckets.delete(
-                    projectId: "a",
-                    branchId: "a",
-                    bucketName: "Example Name"
-                )
+            projectId: "a",
+            branchId: "a",
+            bucketName: "Example Name"
+        )
     }
 
     func testDeleteBuckets404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("deleteBuckets", "404")
         await example.expectError(404) {
-        try await client.buckets.delete(
-                    projectId: "a",
-                    branchId: "a",
-                    bucketName: "Example Name"
-                )
+            try await client.buckets.delete(
+                projectId: "a",
+                branchId: "a",
+                bucketName: "Example Name"
+            )
         }
     }
 
     func testDeleteBucketsObject() async throws {
         let client = try mockClient()
         _ = try await client.buckets.deleteObject(
-                    projectId: "a",
-                    branchId: "a",
-                    bucketName: "Example Name",
-                    objectKey: "x"
-                )
+            projectId: "a",
+            branchId: "a",
+            bucketName: "Example Name",
+            objectKey: "x"
+        )
     }
 
     func testDeleteBucketsObject404() async throws {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("deleteBucketsObject", "404")
         await example.expectError(404) {
-        try await client.buckets.deleteObject(
-                    projectId: "a",
-                    branchId: "a",
-                    bucketName: "Example Name",
-                    objectKey: "x"
-                )
+            try await client.buckets.deleteObject(
+                projectId: "a",
+                branchId: "a",
+                bucketName: "Example Name",
+                objectKey: "x"
+            )
         }
     }
 
@@ -79,11 +79,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteBucketsObjectsByPrefix")
         let actual = try await client.buckets.deleteObjectsByPrefix(
-                    projectId: "a",
-                    branchId: "a",
-                    bucketName: "Example Name",
-                    prefix: "x"
-                )
+            projectId: "a",
+            branchId: "a",
+            bucketName: "Example Name",
+            prefix: "x"
+        )
         try example.expect(actual)
     }
 
@@ -91,23 +91,23 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("deleteBucketsObjectsByPrefix", "404")
         await example.expectError(404) {
-        try await client.buckets.deleteObjectsByPrefix(
-                    projectId: "a",
-                    branchId: "a",
-                    bucketName: "Example Name",
-                    prefix: "x"
-                )
+            try await client.buckets.deleteObjectsByPrefix(
+                projectId: "a",
+                branchId: "a",
+                bucketName: "Example Name",
+                prefix: "x"
+            )
         }
     }
 
     func testGetBucketsObject() async throws {
         let client = try mockClient()
         let actual = try await client.buckets.getObject(
-                    projectId: "a",
-                    branchId: "a",
-                    bucketName: "Example Name",
-                    objectKey: "x"
-                )
+            projectId: "a",
+            branchId: "a",
+            bucketName: "Example Name",
+            objectKey: "x"
+        )
         XCTAssertEqual(actual.count, 12)
     }
 
@@ -115,12 +115,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("getBucketsObject", "404")
         await example.expectError(404) {
-        try await client.buckets.getObject(
-                    projectId: "a",
-                    branchId: "a",
-                    bucketName: "Example Name",
-                    objectKey: "x"
-                )
+            try await client.buckets.getObject(
+                projectId: "a",
+                branchId: "a",
+                bucketName: "Example Name",
+                objectKey: "x"
+            )
         }
     }
 
@@ -128,9 +128,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBuckets")
         let actual = try await client.buckets.list(
-                    projectId: "a",
-                    branchId: "a"
-                )
+            projectId: "a",
+            branchId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -138,10 +138,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("listBuckets", "418")
         await example.expectError(418) {
-        try await client.buckets.list(
-                    projectId: "a",
-                    branchId: "a"
-                )
+            try await client.buckets.list(
+                projectId: "a",
+                branchId: "a"
+            )
         }
     }
 
@@ -149,14 +149,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBucketsObjects")
         let actual = try await client.buckets.listObjects(
-                    projectId: "a",
-                    branchId: "a",
-                    bucketName: "Example Name",
-                    prefix: "prefix",
-                    delimiter: "delimiter",
-                    cursor: "cursor",
-                    limit: 1000
-                )
+            projectId: "a",
+            branchId: "a",
+            bucketName: "Example Name",
+            prefix: "prefix",
+            delimiter: "delimiter",
+            cursor: "cursor",
+            limit: 1000
+        )
         try example.expect(actual)
     }
 
@@ -164,15 +164,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("listBucketsObjects", "418")
         await example.expectError(418) {
-        try await client.buckets.listObjects(
-                    projectId: "a",
-                    branchId: "a",
-                    bucketName: "Example Name",
-                    prefix: "prefix",
-                    delimiter: "delimiter",
-                    cursor: "cursor",
-                    limit: 1000
-                )
+            try await client.buckets.listObjects(
+                projectId: "a",
+                branchId: "a",
+                bucketName: "Example Name",
+                prefix: "prefix",
+                delimiter: "delimiter",
+                cursor: "cursor",
+                limit: 1000
+            )
         }
     }
 
@@ -180,14 +180,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("presignBucketsObject")
         let actual = try await client.buckets.presignObject(
-                    projectId: "a",
-                    branchId: "a",
-                    bucketName: "Example Name",
-                    objectKey: "x",
-                    operation: example.argument("operation"),
-                    contentType: "content_type",
-                    expiresInSeconds: 900
-                )
+            projectId: "a",
+            branchId: "a",
+            bucketName: "Example Name",
+            objectKey: "x",
+            operation: example.argument("operation"),
+            contentType: "content_type",
+            expiresInSeconds: 900
+        )
         try example.expect(actual)
     }
 
@@ -195,15 +195,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("presignBucketsObject", "404")
         await example.expectError(404) {
-        try await client.buckets.presignObject(
-                    projectId: "a",
-                    branchId: "a",
-                    bucketName: "Example Name",
-                    objectKey: "x",
-                    operation: example.argument("operation"),
-                    contentType: "content_type",
-                    expiresInSeconds: 900
-                )
+            try await client.buckets.presignObject(
+                projectId: "a",
+                branchId: "a",
+                bucketName: "Example Name",
+                objectKey: "x",
+                operation: example.argument("operation"),
+                contentType: "content_type",
+                expiresInSeconds: 900
+            )
         }
     }
 }

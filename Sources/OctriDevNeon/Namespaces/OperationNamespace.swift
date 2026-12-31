@@ -13,13 +13,13 @@ public class OperationNamespace {
         self.config = config
     }
 
-/// Retrieves details for the specified operation. An operation is an action performed on a Neon project resource.
+    /// Retrieves details for the specified operation. An operation is an action performed on a Neon project resource.
     public func get(
         projectId: String,
         operationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OperationResponse {
-        return try await OperationMethods.getOperation(
+        try await OperationMethods.getOperation(
             config: config,
             projectId: projectId,
             operationId: operationId,
@@ -27,17 +27,19 @@ public class OperationNamespace {
         )
     }
 
-/// Retrieves a list of operations for the specified Neon project. The number of operations returned can be large. To
-/// paginate the response, issue an initial request with a `limit` value. Then, add the `cursor` value that was returned
-/// in the response to the next request. Operations older than 6 months may be deleted from our systems. If you need
-/// more history than that, you should store your own history.
+    /// Retrieves a list of operations for the specified Neon project. The number of operations returned can be large.
+    /// To
+    /// paginate the response, issue an initial request with a `limit` value. Then, add the `cursor` value that was
+    /// returned
+    /// in the response to the next request. Operations older than 6 months may be deleted from our systems. If you need
+    /// more history than that, you should store your own history.
     public func list(
         projectId: String,
         cursor: String? = nil,
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListOperationResponse {
-        return try await OperationMethods.listOperation(
+        try await OperationMethods.listOperation(
             config: config,
             projectId: projectId,
             cursor: cursor,

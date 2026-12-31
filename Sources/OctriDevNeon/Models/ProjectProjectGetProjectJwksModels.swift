@@ -20,9 +20,9 @@ public struct ProjectJWKSResponse: Codable, SdkResource {
     }
 }
 
-extension ProjectJWKSResponse {
-    public init(from decoder: Decoder) throws {
+public extension ProjectJWKSResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.jwks = try container.sdkDecodeRequired(.jwks)
+        jwks = try container.sdkDecodeRequired(.jwks)
     }
 }

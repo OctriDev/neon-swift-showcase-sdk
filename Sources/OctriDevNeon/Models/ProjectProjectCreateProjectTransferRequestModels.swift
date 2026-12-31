@@ -29,23 +29,23 @@ public struct ProjectTransferRequestResponse: Codable, SdkResource {
         self.projectId = projectId
         self.createdAt = createdAt
         self.expiresAt = expiresAt
-            try sdkValidateUuid("id", self.id)
-            try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("expires_at", sdkWireString(self.expiresAt))
+        try sdkValidateUuid("id", self.id)
+        try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("expires_at", sdkWireString(self.expiresAt))
     }
 }
 
-extension ProjectTransferRequestResponse {
-    public init(from decoder: Decoder) throws {
+public extension ProjectTransferRequestResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
-            try sdkValidateUuid("id", self.id)
-            try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("expires_at", sdkWireString(self.expiresAt))
+        id = try container.sdkDecodeRequired(.id)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        try sdkValidateUuid("id", id)
+        try sdkValidatePattern("project_id", projectId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("expires_at", sdkWireString(expiresAt))
     }
 }

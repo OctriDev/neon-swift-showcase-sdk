@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectMethods {
+public extension ProjectMethods {
     /// Returns the JWKS URLs available for verifying JWTs used as the authentication mechanism for the specified
     /// project.
     ///
     /// - Parameters:
     ///   - projectId: The Neon project ID
-    public static func getProjectJwks(
+    static func getProjectJwks(
         config: ClientConfig,
         projectId: String,
         requestOptions: RequestOptions? = nil

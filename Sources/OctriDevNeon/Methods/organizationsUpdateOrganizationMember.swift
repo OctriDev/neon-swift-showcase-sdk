@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationsMethods {
+public extension OrganizationsMethods {
     /// Updates the role of an existing member in the specified organization. The requested role must be valid for the
     /// organization. Only organization admins can call this endpoint.
     ///
@@ -18,7 +18,7 @@ extension OrganizationsMethods {
     ///     `editor` (and its legacy alias `member`): standard access governed by
     ///     project permissions. `viewer` and `collaborator`: additional scoped project
     ///     roles. Some values may not be available for all organizations.
-    public static func updateOrganizationMember(
+    static func updateOrganizationMember(
         config: ClientConfig,
         orgId: String,
         memberId: String,
@@ -37,7 +37,7 @@ extension OrganizationsMethods {
                 "/organizations/",
                 sdkPathParameter("org_id", orgId),
                 "/members/",
-                sdkPathParameter("member_id", memberId)
+                sdkPathParameter("member_id", memberId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -55,7 +55,7 @@ extension OrganizationsMethods {
     /// - Parameters:
     ///   - orgId: The Neon organization ID
     ///   - memberId: The Neon organization member ID
-    public static func removeOrganizationMember(
+    static func removeOrganizationMember(
         config: ClientConfig,
         orgId: String,
         memberId: String,
@@ -71,7 +71,7 @@ extension OrganizationsMethods {
                 "/organizations/",
                 sdkPathParameter("org_id", orgId),
                 "/members/",
-                sdkPathParameter("member_id", memberId)
+                sdkPathParameter("member_id", memberId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -88,6 +88,6 @@ struct UpdateOrganizationMemberRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.role, forKey: SdkCodingKey("role"))
+        try keyedContainer.encode(role, forKey: SdkCodingKey("role"))
     }
 }

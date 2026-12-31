@@ -16,15 +16,15 @@ public struct NeonAuthConfigUpdate: Codable {
 
     public init(name: String) throws {
         self.name = name
-            try validateLength("name", self.name, min: 1, max: 256)
+        try validateLength("name", self.name, min: 1, max: 256)
     }
 }
 
-extension NeonAuthConfigUpdate {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthConfigUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-            try validateLength("name", self.name, min: 1, max: 256)
+        name = try container.sdkDecodeRequired(.name)
+        try validateLength("name", name, min: 1, max: 256)
     }
 }
 
@@ -43,9 +43,9 @@ public struct NeonAuthConfigResponse: Codable, SdkResource {
     }
 }
 
-extension NeonAuthConfigResponse {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthConfigResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
+        name = try container.sdkDecodeRequired(.name)
     }
 }

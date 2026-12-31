@@ -106,7 +106,7 @@ public struct EndpointUpdateRequestEndpoint: Codable {
                 "suspend_timeout_seconds",
                 Double(value),
                 min: -1,
-                max: 604800,
+                max: 604_800,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
@@ -118,24 +118,24 @@ public struct EndpointUpdateRequestEndpoint: Codable {
     }
 }
 
-extension EndpointUpdateRequestEndpoint {
-    public init(from decoder: Decoder) throws {
+public extension EndpointUpdateRequestEndpoint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.branchId = try container.sdkDecodeIfPresent(.branchId)
-        self.autoscalingLimitMinCu = try container.sdkDecodeIfPresent(.autoscalingLimitMinCu)
-        self.autoscalingLimitMaxCu = try container.sdkDecodeIfPresent(.autoscalingLimitMaxCu)
-        self.provisioner = try container.sdkDecodeIfPresent(.provisioner)
-        self.settings = try container.sdkDecodeIfPresent(.settings)
-        self.poolerEnabled = try container.sdkDecodeIfPresent(.poolerEnabled)
-        self.poolerMode = try container.sdkDecodeIfPresent(.poolerMode)
-        self.disabled = try container.sdkDecodeIfPresent(.disabled)
-        self.passwordlessAccess = try container.sdkDecodeIfPresent(.passwordlessAccess)
-        self.suspendTimeoutSeconds = try container.sdkDecodeIfPresent(.suspendTimeoutSeconds)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        if let value = self.branchId {
+        branchId = try container.sdkDecodeIfPresent(.branchId)
+        autoscalingLimitMinCu = try container.sdkDecodeIfPresent(.autoscalingLimitMinCu)
+        autoscalingLimitMaxCu = try container.sdkDecodeIfPresent(.autoscalingLimitMaxCu)
+        provisioner = try container.sdkDecodeIfPresent(.provisioner)
+        settings = try container.sdkDecodeIfPresent(.settings)
+        poolerEnabled = try container.sdkDecodeIfPresent(.poolerEnabled)
+        poolerMode = try container.sdkDecodeIfPresent(.poolerMode)
+        disabled = try container.sdkDecodeIfPresent(.disabled)
+        passwordlessAccess = try container.sdkDecodeIfPresent(.passwordlessAccess)
+        suspendTimeoutSeconds = try container.sdkDecodeIfPresent(.suspendTimeoutSeconds)
+        name = try container.sdkDecodeIfPresent(.name)
+        if let value = branchId {
             try sdkValidatePattern("branch_id", value, #"^[a-z0-9-]{1,60}$"#)
         }
-        if let value = self.autoscalingLimitMinCu {
+        if let value = autoscalingLimitMinCu {
             try validateRange(
                 "autoscaling_limit_min_cu",
                 Double(value),
@@ -146,7 +146,7 @@ extension EndpointUpdateRequestEndpoint {
                 multipleOf: nil
             )
         }
-        if let value = self.autoscalingLimitMaxCu {
+        if let value = autoscalingLimitMaxCu {
             try validateRange(
                 "autoscaling_limit_max_cu",
                 Double(value),
@@ -157,18 +157,18 @@ extension EndpointUpdateRequestEndpoint {
                 multipleOf: nil
             )
         }
-        if let value = self.suspendTimeoutSeconds {
+        if let value = suspendTimeoutSeconds {
             try validateRange(
                 "suspend_timeout_seconds",
                 Double(value),
                 min: -1,
-                max: 604800,
+                max: 604_800,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.name {
+        if let value = name {
             try validateLength("name", value, min: 1, max: 64)
         }
     }
@@ -197,10 +197,10 @@ public struct EndpointResponse: Codable, SdkResource {
     }
 }
 
-extension EndpointResponse {
-    public init(from decoder: Decoder) throws {
+public extension EndpointResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.endpoint = try container.sdkDecodeRequired(.endpoint)
+        endpoint = try container.sdkDecodeRequired(.endpoint)
     }
 }
 
@@ -231,11 +231,11 @@ public struct EndpointOperations: Codable, SdkResource {
     }
 }
 
-extension EndpointOperations {
-    public init(from decoder: Decoder) throws {
+public extension EndpointOperations {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.endpoint = try container.sdkDecodeRequired(.endpoint)
-        self.operations = try container.sdkDecodeRequired(.operations)
+        endpoint = try container.sdkDecodeRequired(.endpoint)
+        operations = try container.sdkDecodeRequired(.operations)
     }
 }
 
@@ -253,10 +253,10 @@ public struct EndpointCreateRequest: Codable {
     }
 }
 
-extension EndpointCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension EndpointCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.endpoint = try container.sdkDecodeRequired(.endpoint)
+        endpoint = try container.sdkDecodeRequired(.endpoint)
     }
 }
 
@@ -274,10 +274,10 @@ public struct EndpointUpdateRequest: Codable {
     }
 }
 
-extension EndpointUpdateRequest {
-    public init(from decoder: Decoder) throws {
+public extension EndpointUpdateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.endpoint = try container.sdkDecodeRequired(.endpoint)
+        endpoint = try container.sdkDecodeRequired(.endpoint)
     }
 }
 
@@ -363,7 +363,7 @@ public struct EndpointCreateRequestEndpoint: Codable {
         self.passwordlessAccess = passwordlessAccess
         self.suspendTimeoutSeconds = suspendTimeoutSeconds
         self.name = name
-            try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
         if let value = self.autoscalingLimitMinCu {
             try validateRange(
                 "autoscaling_limit_min_cu",
@@ -391,7 +391,7 @@ public struct EndpointCreateRequestEndpoint: Codable {
                 "suspend_timeout_seconds",
                 Double(value),
                 min: -1,
-                max: 604800,
+                max: 604_800,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
@@ -403,24 +403,24 @@ public struct EndpointCreateRequestEndpoint: Codable {
     }
 }
 
-extension EndpointCreateRequestEndpoint {
-    public init(from decoder: Decoder) throws {
+public extension EndpointCreateRequestEndpoint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.branchId = try container.sdkDecodeRequired(.branchId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.regionId = try container.sdkDecodeIfPresent(.regionId)
-        self.settings = try container.sdkDecodeIfPresent(.settings)
-        self.autoscalingLimitMinCu = try container.sdkDecodeIfPresent(.autoscalingLimitMinCu)
-        self.autoscalingLimitMaxCu = try container.sdkDecodeIfPresent(.autoscalingLimitMaxCu)
-        self.provisioner = try container.sdkDecodeIfPresent(.provisioner)
-        self.poolerEnabled = try container.sdkDecodeIfPresent(.poolerEnabled)
-        self.poolerMode = try container.sdkDecodeIfPresent(.poolerMode)
-        self.disabled = try container.sdkDecodeIfPresent(.disabled)
-        self.passwordlessAccess = try container.sdkDecodeIfPresent(.passwordlessAccess)
-        self.suspendTimeoutSeconds = try container.sdkDecodeIfPresent(.suspendTimeoutSeconds)
-        self.name = try container.sdkDecodeIfPresent(.name)
-            try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
-        if let value = self.autoscalingLimitMinCu {
+        branchId = try container.sdkDecodeRequired(.branchId)
+        type = try container.sdkDecodeRequired(.type)
+        regionId = try container.sdkDecodeIfPresent(.regionId)
+        settings = try container.sdkDecodeIfPresent(.settings)
+        autoscalingLimitMinCu = try container.sdkDecodeIfPresent(.autoscalingLimitMinCu)
+        autoscalingLimitMaxCu = try container.sdkDecodeIfPresent(.autoscalingLimitMaxCu)
+        provisioner = try container.sdkDecodeIfPresent(.provisioner)
+        poolerEnabled = try container.sdkDecodeIfPresent(.poolerEnabled)
+        poolerMode = try container.sdkDecodeIfPresent(.poolerMode)
+        disabled = try container.sdkDecodeIfPresent(.disabled)
+        passwordlessAccess = try container.sdkDecodeIfPresent(.passwordlessAccess)
+        suspendTimeoutSeconds = try container.sdkDecodeIfPresent(.suspendTimeoutSeconds)
+        name = try container.sdkDecodeIfPresent(.name)
+        try sdkValidatePattern("branch_id", branchId, #"^[a-z0-9-]{1,60}$"#)
+        if let value = autoscalingLimitMinCu {
             try validateRange(
                 "autoscaling_limit_min_cu",
                 Double(value),
@@ -431,7 +431,7 @@ extension EndpointCreateRequestEndpoint {
                 multipleOf: nil
             )
         }
-        if let value = self.autoscalingLimitMaxCu {
+        if let value = autoscalingLimitMaxCu {
             try validateRange(
                 "autoscaling_limit_max_cu",
                 Double(value),
@@ -442,18 +442,18 @@ extension EndpointCreateRequestEndpoint {
                 multipleOf: nil
             )
         }
-        if let value = self.suspendTimeoutSeconds {
+        if let value = suspendTimeoutSeconds {
             try validateRange(
                 "suspend_timeout_seconds",
                 Double(value),
                 min: -1,
-                max: 604800,
+                max: 604_800,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.name {
+        if let value = name {
             try validateLength("name", value, min: 1, max: 64)
         }
     }

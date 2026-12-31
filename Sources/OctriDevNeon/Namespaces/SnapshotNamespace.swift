@@ -13,7 +13,7 @@ public class SnapshotNamespace {
         self.config = config
     }
 
-/// Creates a snapshot from the specified branch. This operation may initiate an asynchronous process.
+    /// Creates a snapshot from the specified branch. This operation may initiate an asynchronous process.
     public func create(
         projectId: String,
         branchId: String,
@@ -23,7 +23,7 @@ public class SnapshotNamespace {
         expiresAt: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateSnapshotResponse {
-        return try await SnapshotMethods.createSnapshot(
+        try await SnapshotMethods.createSnapshot(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -35,17 +35,18 @@ public class SnapshotNamespace {
         )
     }
 
-/// Lists the snapshots for the specified project. Each snapshot represents a point-in-time backup of the project data.
+    /// Lists the snapshots for the specified project. Each snapshot represents a point-in-time backup of the project
+    /// data.
     public func list(projectId: String, requestOptions: RequestOptions? = nil) async throws -> ListSnapshotsResponse {
-        return try await SnapshotMethods.listSnapshots(
+        try await SnapshotMethods.listSnapshots(
             config: config,
             projectId: projectId,
             requestOptions: requestOptions
         )
     }
 
-/// Deletes a specified snapshot from a project. Use `project_id` and `snapshot_id` to identify the project and
-/// snapshot. Deletion is asynchronous; the response includes operation details for tracking progress.
+    /// Deletes a specified snapshot from a project. Use `project_id` and `snapshot_id` to identify the project and
+    /// snapshot. Deletion is asynchronous; the response includes operation details for tracking progress.
     ///
     /// Deletes the specified snapshot.
     public func delete(
@@ -53,7 +54,7 @@ public class SnapshotNamespace {
         snapshotId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OperationsResponse {
-        return try await SnapshotMethods.deleteSnapshot(
+        try await SnapshotMethods.deleteSnapshot(
             config: config,
             projectId: projectId,
             snapshotId: snapshotId,
@@ -61,9 +62,10 @@ public class SnapshotNamespace {
         )
     }
 
-/// Updates the name or expiration time of a project snapshot. Supply the `snapshot` object with the fields to change;
-/// omitting `expires_at` leaves the current expiration unchanged, while sending `null` clears it. A 200 response
-/// returns the updated snapshot.
+    /// Updates the name or expiration time of a project snapshot. Supply the `snapshot` object with the fields to
+    /// change;
+    /// omitting `expires_at` leaves the current expiration unchanged, while sending `null` clears it. A 200 response
+    /// returns the updated snapshot.
     ///
     /// Updates the specified snapshot.
     public func update(
@@ -72,7 +74,7 @@ public class SnapshotNamespace {
         snapshot: SnapshotUpdateRequestSnapshot,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateSnapshotResponse {
-        return try await SnapshotMethods.updateSnapshot(
+        try await SnapshotMethods.updateSnapshot(
             config: config,
             projectId: projectId,
             snapshotId: snapshotId,
@@ -81,8 +83,8 @@ public class SnapshotNamespace {
         )
     }
 
-/// Restores the specified snapshot to a new branch, and optionally finalizes the restore operation to replace the
-/// original branch.
+    /// Restores the specified snapshot to a new branch, and optionally finalizes the restore operation to replace the
+    /// original branch.
     public func restore(
         projectId: String,
         snapshotId: String,
@@ -92,7 +94,7 @@ public class SnapshotNamespace {
         finalizeRestore: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RestoreSnapshotResponse {
-        return try await SnapshotMethods.restoreSnapshot(
+        try await SnapshotMethods.restoreSnapshot(
             config: config,
             projectId: projectId,
             snapshotId: snapshotId,
@@ -104,13 +106,13 @@ public class SnapshotNamespace {
         )
     }
 
-/// Returns the backup schedule for the specified branch, including the configured snapshot frequencies.
+    /// Returns the backup schedule for the specified branch, including the configured snapshot frequencies.
     public func getSchedule(
         projectId: String,
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BackupSchedule {
-        return try await SnapshotMethods.getSnapshotSchedule(
+        try await SnapshotMethods.getSnapshotSchedule(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -118,15 +120,16 @@ public class SnapshotNamespace {
         )
     }
 
-/// Updates the backup schedule for the specified branch. The schedule defines how often automatic snapshots are created
-/// (for example, `daily` or `weekly`). Requires a paid plan.
+    /// Updates the backup schedule for the specified branch. The schedule defines how often automatic snapshots are
+    /// created
+    /// (for example, `daily` or `weekly`). Requires a paid plan.
     public func setSchedule(
         projectId: String,
         branchId: String,
         schedule: [BackupScheduleItem],
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyResponse {
-        return try await SnapshotMethods.setSnapshotSchedule(
+        try await SnapshotMethods.setSnapshotSchedule(
             config: config,
             projectId: projectId,
             branchId: branchId,

@@ -19,10 +19,10 @@ public struct JWKSResponse: Codable {
     }
 }
 
-extension JWKSResponse {
-    public init(from decoder: Decoder) throws {
+public extension JWKSResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.jwks = try container.sdkDecodeRequired(.jwks)
+        jwks = try container.sdkDecodeRequired(.jwks)
     }
 }
 
@@ -75,19 +75,19 @@ public struct AddProjectJWKSRequest: Codable {
     }
 }
 
-extension AddProjectJWKSRequest {
-    public init(from decoder: Decoder) throws {
+public extension AddProjectJWKSRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.jwksUrl = try container.sdkDecodeRequired(.jwksUrl)
-        self.providerName = try container.sdkDecodeRequired(.providerName)
-        self.branchId = try container.sdkDecodeIfPresent(.branchId)
-        self.jwtAudience = try container.sdkDecodeIfPresent(.jwtAudience)
-        self.roleNames = try container.sdkDecodeIfPresent(.roleNames)
-        self.skipRoleCreation = try container.sdkDecodeIfPresent(.skipRoleCreation)
-        if let value = self.branchId {
+        jwksUrl = try container.sdkDecodeRequired(.jwksUrl)
+        providerName = try container.sdkDecodeRequired(.providerName)
+        branchId = try container.sdkDecodeIfPresent(.branchId)
+        jwtAudience = try container.sdkDecodeIfPresent(.jwtAudience)
+        roleNames = try container.sdkDecodeIfPresent(.roleNames)
+        skipRoleCreation = try container.sdkDecodeIfPresent(.skipRoleCreation)
+        if let value = branchId {
             try sdkValidatePattern("branch_id", value, #"^[a-z0-9-]{1,60}$"#)
         }
-        if let value = self.roleNames {
+        if let value = roleNames {
             try validateItems("role_names", value, min: 0, max: 10)
         }
     }
@@ -112,10 +112,10 @@ public struct JWKSCreationOperation: Codable, SdkResource {
     }
 }
 
-extension JWKSCreationOperation {
-    public init(from decoder: Decoder) throws {
+public extension JWKSCreationOperation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.jwks = try container.sdkDecodeRequired(.jwks)
-        self.operations = try container.sdkDecodeRequired(.operations)
+        jwks = try container.sdkDecodeRequired(.jwks)
+        operations = try container.sdkDecodeRequired(.operations)
     }
 }

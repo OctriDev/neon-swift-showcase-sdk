@@ -19,10 +19,10 @@ public struct NeonAuthOAuthProviderResource: Codable {
     }
 }
 
-extension NeonAuthOAuthProviderResource {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthOAuthProviderResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.identifier = try container.sdkDecodeRequired(.identifier)
+        identifier = try container.sdkDecodeRequired(.identifier)
     }
 }
 
@@ -46,33 +46,33 @@ public struct NeonAuthMagicLinkConfig: Codable, SdkResource {
         self.enabled = enabled
         self.expiresIn = expiresIn
         self.disableSignUp = disableSignUp
-            try validateRange(
-                "expires_in",
-                Double(self.expiresIn),
-                min: 5,
-                max: 1440,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "expires_in",
+            Double(self.expiresIn),
+            min: 5,
+            max: 1440,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension NeonAuthMagicLinkConfig {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthMagicLinkConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.expiresIn = try container.sdkDecodeRequired(.expiresIn)
-        self.disableSignUp = try container.sdkDecodeRequired(.disableSignUp)
-            try validateRange(
-                "expires_in",
-                Double(self.expiresIn),
-                min: 5,
-                max: 1440,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        enabled = try container.sdkDecodeRequired(.enabled)
+        expiresIn = try container.sdkDecodeRequired(.expiresIn)
+        disableSignUp = try container.sdkDecodeRequired(.disableSignUp)
+        try validateRange(
+            "expires_in",
+            Double(expiresIn),
+            min: 5,
+            max: 1440,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -112,53 +112,53 @@ public struct NeonAuthOrganizationConfig: Codable, SdkResource {
         self.membershipLimit = membershipLimit
         self.creatorRole = creatorRole
         self.sendInvitationEmail = sendInvitationEmail
-            try validateRange(
-                "organization_limit",
-                Double(self.organizationLimit),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "membership_limit",
-                Double(self.membershipLimit),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "organization_limit",
+            Double(self.organizationLimit),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "membership_limit",
+            Double(self.membershipLimit),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension NeonAuthOrganizationConfig {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthOrganizationConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.organizationLimit = try container.sdkDecodeRequired(.organizationLimit)
-        self.membershipLimit = try container.sdkDecodeRequired(.membershipLimit)
-        self.creatorRole = try container.sdkDecodeRequired(.creatorRole)
-        self.sendInvitationEmail = try container.sdkDecodeRequired(.sendInvitationEmail)
-            try validateRange(
-                "organization_limit",
-                Double(self.organizationLimit),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "membership_limit",
-                Double(self.membershipLimit),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        enabled = try container.sdkDecodeRequired(.enabled)
+        organizationLimit = try container.sdkDecodeRequired(.organizationLimit)
+        membershipLimit = try container.sdkDecodeRequired(.membershipLimit)
+        creatorRole = try container.sdkDecodeRequired(.creatorRole)
+        sendInvitationEmail = try container.sdkDecodeRequired(.sendInvitationEmail)
+        try validateRange(
+            "organization_limit",
+            Double(organizationLimit),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "membership_limit",
+            Double(membershipLimit),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -177,10 +177,10 @@ public struct NeonAuthAllowLocalhostResponse: Codable, SdkResource {
     }
 }
 
-extension NeonAuthAllowLocalhostResponse {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthAllowLocalhostResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.allowLocalhost = try container.sdkDecodeRequired(.allowLocalhost)
+        allowLocalhost = try container.sdkDecodeRequired(.allowLocalhost)
     }
 }
 
@@ -221,14 +221,14 @@ public struct NeonAuthOAuthProviderConfig: Codable, SdkResource {
     }
 }
 
-extension NeonAuthOAuthProviderConfig {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthOAuthProviderConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.loginPage = try container.sdkDecodeIfPresent(.loginPage)
-        self.consentPage = try container.sdkDecodeIfPresent(.consentPage)
-        self.mcp = try container.sdkDecodeIfPresent(.mcp)
-        self.resources = try container.sdkDecodeIfPresent(.resources)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        loginPage = try container.sdkDecodeIfPresent(.loginPage)
+        consentPage = try container.sdkDecodeIfPresent(.consentPage)
+        mcp = try container.sdkDecodeIfPresent(.mcp)
+        resources = try container.sdkDecodeIfPresent(.resources)
     }
 }
 
@@ -251,11 +251,11 @@ public struct SendNeonAuthTestEmailResponse: Codable, SdkResource {
     }
 }
 
-extension SendNeonAuthTestEmailResponse {
-    public init(from decoder: Decoder) throws {
+public extension SendNeonAuthTestEmailResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.success = try container.sdkDecodeRequired(.success)
-        self.errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
+        success = try container.sdkDecodeRequired(.success)
+        errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
     }
 }
 
@@ -307,16 +307,16 @@ public struct NeonAuthEmailAndPasswordConfig: Codable, SdkResource {
     }
 }
 
-extension NeonAuthEmailAndPasswordConfig {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthEmailAndPasswordConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.emailVerificationMethod = try container.sdkDecodeRequired(.emailVerificationMethod)
-        self.requireEmailVerification = try container.sdkDecodeRequired(.requireEmailVerification)
-        self.autoSignInAfterVerification = try container.sdkDecodeRequired(.autoSignInAfterVerification)
-        self.sendVerificationEmailOnSignUp = try container.sdkDecodeRequired(.sendVerificationEmailOnSignUp)
-        self.sendVerificationEmailOnSignIn = try container.sdkDecodeRequired(.sendVerificationEmailOnSignIn)
-        self.disableSignUp = try container.sdkDecodeRequired(.disableSignUp)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        emailVerificationMethod = try container.sdkDecodeRequired(.emailVerificationMethod)
+        requireEmailVerification = try container.sdkDecodeRequired(.requireEmailVerification)
+        autoSignInAfterVerification = try container.sdkDecodeRequired(.autoSignInAfterVerification)
+        sendVerificationEmailOnSignUp = try container.sdkDecodeRequired(.sendVerificationEmailOnSignUp)
+        sendVerificationEmailOnSignIn = try container.sdkDecodeRequired(.sendVerificationEmailOnSignIn)
+        disableSignUp = try container.sdkDecodeRequired(.disableSignUp)
     }
 }
 
@@ -364,14 +364,14 @@ public struct NeonAuthWebhookConfig: Codable, SdkResource {
     }
 }
 
-extension NeonAuthWebhookConfig {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthWebhookConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.webhookUrl = try container.sdkDecodeIfPresent(.webhookUrl)
-        self.enabledEvents = try container.sdkDecodeIfPresent(.enabledEvents)
-        self.timeoutSeconds = try container.sdkDecodeIfPresent(.timeoutSeconds)
-        if let value = self.timeoutSeconds {
+        enabled = try container.sdkDecodeRequired(.enabled)
+        webhookUrl = try container.sdkDecodeIfPresent(.webhookUrl)
+        enabledEvents = try container.sdkDecodeIfPresent(.enabledEvents)
+        timeoutSeconds = try container.sdkDecodeIfPresent(.timeoutSeconds)
+        if let value = timeoutSeconds {
             try validateRange(
                 "timeout_seconds",
                 Double(value),
@@ -405,11 +405,11 @@ public struct NeonAuthOAuthProviderMcp: Codable {
     }
 }
 
-extension NeonAuthOAuthProviderMcp {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthOAuthProviderMcp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.resource = try container.sdkDecodeIfPresent(.resource)
-        self.dynamicRegistration = try container.sdkDecodeIfPresent(.dynamicRegistration)
+        resource = try container.sdkDecodeIfPresent(.resource)
+        dynamicRegistration = try container.sdkDecodeIfPresent(.dynamicRegistration)
     }
 }
 
@@ -468,18 +468,18 @@ public struct NeonAuthOAuthClient: Codable, SdkResource {
     }
 }
 
-extension NeonAuthOAuthClient {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthOAuthClient {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.clientId = try container.sdkDecodeRequired(.clientId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.redirectUris = try container.sdkDecodeRequired(.redirectUris)
-        self.resources = try container.sdkDecodeRequired(.resources)
-        self.skipConsent = try container.sdkDecodeRequired(.skipConsent)
-        self.disabled = try container.sdkDecodeRequired(.disabled)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        if let value = self.createdAt {
+        clientId = try container.sdkDecodeRequired(.clientId)
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        redirectUris = try container.sdkDecodeRequired(.redirectUris)
+        resources = try container.sdkDecodeRequired(.resources)
+        skipConsent = try container.sdkDecodeRequired(.skipConsent)
+        disabled = try container.sdkDecodeRequired(.disabled)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
@@ -515,12 +515,12 @@ public struct NeonAuthPhoneNumberConfig: Codable, SdkResource {
     }
 }
 
-extension NeonAuthPhoneNumberConfig {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthPhoneNumberConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.otpExpiresIn = try container.sdkDecodeIfPresent(.otpExpiresIn)
-        if let value = self.otpExpiresIn {
+        enabled = try container.sdkDecodeRequired(.enabled)
+        otpExpiresIn = try container.sdkDecodeIfPresent(.otpExpiresIn)
+        if let value = otpExpiresIn {
             try validateRange(
                 "otp_expires_in",
                 Double(value),

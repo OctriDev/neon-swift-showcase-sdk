@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationsMethods {
+public extension OrganizationsMethods {
     /// Transfers selected projects, identified by their IDs, from your organization to another specified organization.
     ///
     /// - Parameters:
@@ -16,7 +16,7 @@ extension OrganizationsMethods {
     ///   - destinationOrgId: The destination organization identifier
     ///   - projectIds: The list of projects ids to transfer. Maximum of 400 project
     ///     ids
-    public static func transferOrganizationsProjects(
+    static func transferOrganizationsProjects(
         config: ClientConfig,
         sourceOrgId: String,
         destinationOrgId: String,
@@ -45,7 +45,7 @@ extension OrganizationsMethods {
             errors: [
                 "406": LimitsUnsatisfiedResponse.self,
                 "422": ProjectsWithIntegrationResponse.self,
-                "default": GeneralError.self
+                "default": GeneralError.self,
             ]
         )
         return responseEnvelope.data
@@ -58,7 +58,7 @@ struct TransferOrganizationsProjectsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.destinationOrgId, forKey: SdkCodingKey("destination_org_id"))
-        try keyedContainer.encode(self.projectIds, forKey: SdkCodingKey("project_ids"))
+        try keyedContainer.encode(destinationOrgId, forKey: SdkCodingKey("destination_org_id"))
+        try keyedContainer.encode(projectIds, forKey: SdkCodingKey("project_ids"))
     }
 }

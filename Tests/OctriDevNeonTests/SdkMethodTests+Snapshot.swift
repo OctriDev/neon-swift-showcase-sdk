@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createSnapshot")
         let actual = try await client.snapshot.create(
-                    projectId: "a",
-                    branchId: "a",
-                    lsn: "lsn",
-                    timestamp: "2025-08-05T22:00:00Z",
-                    name: "Example Name",
-                    expiresAt: "2025-08-05T22:00:00Z"
-                )
+            projectId: "a",
+            branchId: "a",
+            lsn: "lsn",
+            timestamp: "2025-08-05T22:00:00Z",
+            name: "Example Name",
+            expiresAt: "2025-08-05T22:00:00Z"
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("createSnapshot", "418")
         await example.expectError(418) {
-        try await client.snapshot.create(
-                    projectId: "a",
-                    branchId: "a",
-                    lsn: "lsn",
-                    timestamp: "2025-08-05T22:00:00Z",
-                    name: "Example Name",
-                    expiresAt: "2025-08-05T22:00:00Z"
-                )
+            try await client.snapshot.create(
+                projectId: "a",
+                branchId: "a",
+                lsn: "lsn",
+                timestamp: "2025-08-05T22:00:00Z",
+                name: "Example Name",
+                expiresAt: "2025-08-05T22:00:00Z"
+            )
         }
     }
 
@@ -39,9 +39,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteSnapshot")
         let actual = try await client.snapshot.delete(
-                    projectId: "a",
-                    snapshotId: "a"
-                )
+            projectId: "a",
+            snapshotId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -49,10 +49,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("deleteSnapshot", "418")
         await example.expectError(418) {
-        try await client.snapshot.delete(
-                    projectId: "a",
-                    snapshotId: "a"
-                )
+            try await client.snapshot.delete(
+                projectId: "a",
+                snapshotId: "a"
+            )
         }
     }
 
@@ -60,9 +60,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getSnapshotSchedule")
         let actual = try await client.snapshot.getSchedule(
-                    projectId: "a",
-                    branchId: "a"
-                )
+            projectId: "a",
+            branchId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -70,10 +70,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("getSnapshotSchedule", "418")
         await example.expectError(418) {
-        try await client.snapshot.getSchedule(
-                    projectId: "a",
-                    branchId: "a"
-                )
+            try await client.snapshot.getSchedule(
+                projectId: "a",
+                branchId: "a"
+            )
         }
     }
 
@@ -81,8 +81,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listSnapshots")
         let actual = try await client.snapshot.list(
-                    projectId: "a"
-                )
+            projectId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -90,9 +90,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("listSnapshots", "418")
         await example.expectError(418) {
-        try await client.snapshot.list(
-                    projectId: "a"
-                )
+            try await client.snapshot.list(
+                projectId: "a"
+            )
         }
     }
 
@@ -100,13 +100,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("restoreSnapshot")
         let actual = try await client.snapshot.restore(
-                    projectId: "a",
-                    snapshotId: "a",
-                    name: "Example Name",
-                    name2: "Example Name",
-                    targetBranchId: "target_branch-1",
-                    finalizeRestore: false
-                )
+            projectId: "a",
+            snapshotId: "a",
+            name: "Example Name",
+            name2: "Example Name",
+            targetBranchId: "target_branch-1",
+            finalizeRestore: false
+        )
         try example.expect(actual)
     }
 
@@ -114,14 +114,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("restoreSnapshot", "418")
         await example.expectError(418) {
-        try await client.snapshot.restore(
-                    projectId: "a",
-                    snapshotId: "a",
-                    name: "Example Name",
-                    name2: "Example Name",
-                    targetBranchId: "target_branch-1",
-                    finalizeRestore: false
-                )
+            try await client.snapshot.restore(
+                projectId: "a",
+                snapshotId: "a",
+                name: "Example Name",
+                name2: "Example Name",
+                targetBranchId: "target_branch-1",
+                finalizeRestore: false
+            )
         }
     }
 
@@ -129,10 +129,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("setSnapshotSchedule")
         let actual = try await client.snapshot.setSchedule(
-                    projectId: "a",
-                    branchId: "a",
-                    schedule: example.argument("schedule")
-                )
+            projectId: "a",
+            branchId: "a",
+            schedule: example.argument("schedule")
+        )
         try example.expect(actual)
     }
 
@@ -140,11 +140,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("setSnapshotSchedule", "418")
         await example.expectError(418) {
-        try await client.snapshot.setSchedule(
-                    projectId: "a",
-                    branchId: "a",
-                    schedule: example.argument("schedule")
-                )
+            try await client.snapshot.setSchedule(
+                projectId: "a",
+                branchId: "a",
+                schedule: example.argument("schedule")
+            )
         }
     }
 
@@ -152,10 +152,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateSnapshot")
         let actual = try await client.snapshot.update(
-                    projectId: "a",
-                    snapshotId: "a",
-                    snapshot: example.argument("snapshot")
-                )
+            projectId: "a",
+            snapshotId: "a",
+            snapshot: example.argument("snapshot")
+        )
         try example.expect(actual)
     }
 
@@ -163,11 +163,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("updateSnapshot", "418")
         await example.expectError(418) {
-        try await client.snapshot.update(
-                    projectId: "a",
-                    snapshotId: "a",
-                    snapshot: example.argument("snapshot")
-                )
+            try await client.snapshot.update(
+                projectId: "a",
+                snapshotId: "a",
+                snapshot: example.argument("snapshot")
+            )
         }
     }
 }

@@ -20,9 +20,9 @@ public struct TriggersListResponse: Codable, SdkResource {
     }
 }
 
-extension TriggersListResponse {
-    public init(from decoder: Decoder) throws {
+public extension TriggersListResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.triggers = try container.sdkDecodeRequired(.triggers)
+        triggers = try container.sdkDecodeRequired(.triggers)
     }
 }

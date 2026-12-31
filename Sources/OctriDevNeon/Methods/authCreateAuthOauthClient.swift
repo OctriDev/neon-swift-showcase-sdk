@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthMethods {
+public extension AuthMethods {
     /// Registers an OAuth client with the branch's Neon Auth OAuth provider. For `confidential` clients the response
     /// includes the `client_secret`, which is shown only once. Every entry in `resources` must be configured on the
     /// OAuth provider plugin.
@@ -23,7 +23,7 @@ extension AuthMethods {
     ///   - resources: Identifiers of the protected resources to link the client to.
     ///     Each must be configured on the OAuth provider plugin.
     ///   - skipConsent: Whether to skip the consent prompt for this client.
-    public static func createAuthOAuthClient(
+    static func createAuthOAuthClient(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -59,7 +59,7 @@ extension AuthMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/auth/oauth-provider/clients"
+                "/auth/oauth-provider/clients",
             ].joined(),
             config: config,
             body: requestBody,
@@ -81,10 +81,10 @@ struct CreateAuthOAuthClientRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.redirectUris, forKey: SdkCodingKey("redirect_uris"))
-        try keyedContainer.encode(self.type, forKey: SdkCodingKey("type"))
-        try keyedContainer.encode(self.resources, forKey: SdkCodingKey("resources"))
-        try keyedContainer.encodeIfPresent(self.skipConsent, forKey: SdkCodingKey("skip_consent"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(redirectUris, forKey: SdkCodingKey("redirect_uris"))
+        try keyedContainer.encode(type, forKey: SdkCodingKey("type"))
+        try keyedContainer.encode(resources, forKey: SdkCodingKey("resources"))
+        try keyedContainer.encodeIfPresent(skipConsent, forKey: SdkCodingKey("skip_consent"))
     }
 }

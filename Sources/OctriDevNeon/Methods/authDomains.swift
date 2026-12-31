@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthMethods {
+public extension AuthMethods {
     /// Lists the trusted domains in the redirect URI whitelist for the specified branch. Only domains in this list are
     /// permitted as redirect targets after authentication.
     ///
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
-    public static func listAuthTrustedDomains(
+    static func listAuthTrustedDomains(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -31,7 +31,7 @@ extension AuthMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/auth/domains"
+                "/auth/domains",
             ].joined(),
             config: config,
             decoder: .json,
@@ -53,7 +53,7 @@ extension AuthMethods {
     ///     configuration. `better_auth` integrates with Better Auth (the current,
     ///     recommended provider). `stack` integrates with Stack Auth (deprecated).
     ///     `mock` is a simulated provider for local development and testing only.
-    public static func addAuthTrustedDomain(
+    static func addAuthTrustedDomain(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -76,7 +76,7 @@ extension AuthMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/auth/domains"
+                "/auth/domains",
             ].joined(),
             config: config,
             body: requestBody,
@@ -95,7 +95,7 @@ struct AddAuthTrustedDomainRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.domain, forKey: SdkCodingKey("domain"))
-        try keyedContainer.encode(self.authProvider, forKey: SdkCodingKey("auth_provider"))
+        try keyedContainer.encode(domain, forKey: SdkCodingKey("domain"))
+        try keyedContainer.encode(authProvider, forKey: SdkCodingKey("auth_provider"))
     }
 }

@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateAuthWebhookConfig")
         let actual = try await client.auth.updateWebhookConfig(
-                    projectId: "a",
-                    branchId: "a",
-                    enabled: false,
-                    webhookUrl: "https://example.com",
-                    enabledEvents: example.argument("enabledEvents"),
-                    timeoutSeconds: 5
-                )
+            projectId: "a",
+            branchId: "a",
+            enabled: false,
+            webhookUrl: "https://example.com",
+            enabledEvents: example.argument("enabledEvents"),
+            timeoutSeconds: 5
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("updateAuthWebhookConfig", "418")
         await example.expectError(418) {
-        try await client.auth.updateWebhookConfig(
-                    projectId: "a",
-                    branchId: "a",
-                    enabled: false,
-                    webhookUrl: "https://example.com",
-                    enabledEvents: example.argument("enabledEvents"),
-                    timeoutSeconds: 5
-                )
+            try await client.auth.updateWebhookConfig(
+                projectId: "a",
+                branchId: "a",
+                enabled: false,
+                webhookUrl: "https://example.com",
+                enabledEvents: example.argument("enabledEvents"),
+                timeoutSeconds: 5
+            )
         }
     }
 }

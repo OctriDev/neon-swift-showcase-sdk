@@ -30,18 +30,18 @@ public struct PresignResponse: Codable, SdkResource {
         self.method = method
         self.headers = headers
         self.expiresAt = expiresAt
-            try sdkValidateDateTime("expires_at", sdkWireString(self.expiresAt))
+        try sdkValidateDateTime("expires_at", sdkWireString(self.expiresAt))
     }
 }
 
-extension PresignResponse {
-    public init(from decoder: Decoder) throws {
+public extension PresignResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.method = try container.sdkDecodeRequired(.method)
-        self.headers = try container.sdkDecodeRequired(.headers)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
-            try sdkValidateDateTime("expires_at", sdkWireString(self.expiresAt))
+        url = try container.sdkDecodeRequired(.url)
+        method = try container.sdkDecodeRequired(.method)
+        headers = try container.sdkDecodeRequired(.headers)
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        try sdkValidateDateTime("expires_at", sdkWireString(expiresAt))
     }
 }
 
@@ -72,7 +72,7 @@ public struct PresignRequest: Codable {
                 "expires_in_seconds",
                 Double(value),
                 min: 1,
-                max: 604800,
+                max: 604_800,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
@@ -81,18 +81,18 @@ public struct PresignRequest: Codable {
     }
 }
 
-extension PresignRequest {
-    public init(from decoder: Decoder) throws {
+public extension PresignRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.operation = try container.sdkDecodeRequired(.operation)
-        self.contentType = try container.sdkDecodeIfPresent(.contentType)
-        self.expiresInSeconds = try container.sdkDecodeIfPresent(.expiresInSeconds)
-        if let value = self.expiresInSeconds {
+        operation = try container.sdkDecodeRequired(.operation)
+        contentType = try container.sdkDecodeIfPresent(.contentType)
+        expiresInSeconds = try container.sdkDecodeIfPresent(.expiresInSeconds)
+        if let value = expiresInSeconds {
             try validateRange(
                 "expires_in_seconds",
                 Double(value),
                 min: 1,
-                max: 604800,
+                max: 604_800,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
@@ -139,14 +139,14 @@ public struct BucketObjectsListResponse: Codable, SdkResource {
     }
 }
 
-extension BucketObjectsListResponse {
-    public init(from decoder: Decoder) throws {
+public extension BucketObjectsListResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.folders = try container.sdkDecodeRequired(.folders)
-        self.objects = try container.sdkDecodeRequired(.objects)
-        self.prefix = try container.sdkDecodeRequired(.prefix)
-        self.isTruncated = try container.sdkDecodeRequired(.isTruncated)
-        self.nextCursor = try container.sdkDecodeIfPresent(.nextCursor)
+        folders = try container.sdkDecodeRequired(.folders)
+        objects = try container.sdkDecodeRequired(.objects)
+        prefix = try container.sdkDecodeRequired(.prefix)
+        isTruncated = try container.sdkDecodeRequired(.isTruncated)
+        nextCursor = try container.sdkDecodeIfPresent(.nextCursor)
     }
 }
 
@@ -166,10 +166,10 @@ public struct BucketObjectsDeletePrefixResponse: Codable, SdkResource {
     }
 }
 
-extension BucketObjectsDeletePrefixResponse {
-    public init(from decoder: Decoder) throws {
+public extension BucketObjectsDeletePrefixResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deleted = try container.sdkDecodeRequired(.deleted)
+        deleted = try container.sdkDecodeRequired(.deleted)
     }
 }
 
@@ -196,18 +196,18 @@ public struct BucketObject: Codable {
         self.size = size
         self.lastModified = lastModified
         self.etag = etag
-            try sdkValidateDateTime("last_modified", sdkWireString(self.lastModified))
+        try sdkValidateDateTime("last_modified", sdkWireString(self.lastModified))
     }
 }
 
-extension BucketObject {
-    public init(from decoder: Decoder) throws {
+public extension BucketObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.size = try container.sdkDecodeRequired(.size)
-        self.lastModified = try container.sdkDecodeRequired(.lastModified)
-        self.etag = try container.sdkDecodeRequired(.etag)
-            try sdkValidateDateTime("last_modified", sdkWireString(self.lastModified))
+        key = try container.sdkDecodeRequired(.key)
+        size = try container.sdkDecodeRequired(.size)
+        lastModified = try container.sdkDecodeRequired(.lastModified)
+        etag = try container.sdkDecodeRequired(.etag)
+        try sdkValidateDateTime("last_modified", sdkWireString(lastModified))
     }
 }
 
@@ -226,10 +226,10 @@ public struct BucketResponse: Codable, SdkResource {
     }
 }
 
-extension BucketResponse {
-    public init(from decoder: Decoder) throws {
+public extension BucketResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.bucket = try container.sdkDecodeRequired(.bucket)
+        bucket = try container.sdkDecodeRequired(.bucket)
     }
 }
 
@@ -248,10 +248,10 @@ public struct BucketsListResponse: Codable, SdkResource {
     }
 }
 
-extension BucketsListResponse {
-    public init(from decoder: Decoder) throws {
+public extension BucketsListResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.buckets = try container.sdkDecodeRequired(.buckets)
+        buckets = try container.sdkDecodeRequired(.buckets)
     }
 }
 
@@ -271,16 +271,16 @@ public struct BucketCreateRequest: Codable {
     public init(name: String, accessLevel: BucketCreateRequestAccessLevel? = nil) throws {
         self.name = name
         self.accessLevel = accessLevel
-            try validateLength("name", self.name, min: 1, max: 255)
+        try validateLength("name", self.name, min: 1, max: 255)
     }
 }
 
-extension BucketCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension BucketCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.accessLevel = try container.sdkDecodeIfPresent(.accessLevel)
-            try validateLength("name", self.name, min: 1, max: 255)
+        name = try container.sdkDecodeRequired(.name)
+        accessLevel = try container.sdkDecodeIfPresent(.accessLevel)
+        try validateLength("name", name, min: 1, max: 255)
     }
 }
 
@@ -306,17 +306,17 @@ public struct Bucket: Codable {
         self.name = name
         self.accessLevel = accessLevel
         self.createdAt = createdAt
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension Bucket {
-    public init(from decoder: Decoder) throws {
+public extension Bucket {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.accessLevel = try container.sdkDecodeRequired(.accessLevel)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        name = try container.sdkDecodeRequired(.name)
+        accessLevel = try container.sdkDecodeRequired(.accessLevel)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 

@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationsMethods {
+public extension OrganizationsMethods {
     /// Retrieves pending and accepted invitations for the specified organization.
     ///
     /// - Parameters:
     ///   - orgId: The Neon organization ID
-    public static func listOrganizationsInvitations(
+    static func listOrganizationsInvitations(
         config: ClientConfig,
         orgId: String,
         requestOptions: RequestOptions? = nil
@@ -38,7 +38,7 @@ extension OrganizationsMethods {
     /// - Parameters:
     ///   - orgId: The Neon organization ID
     ///   - invitations: Invitations to create for the organization.
-    public static func createOrganizationInvitations(
+    static func createOrganizationInvitations(
         config: ClientConfig,
         orgId: String,
         invitations: [OrganizationInviteCreateRequest],
@@ -67,6 +67,6 @@ struct CreateOrganizationInvitationsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.invitations, forKey: SdkCodingKey("invitations"))
+        try keyedContainer.encode(invitations, forKey: SdkCodingKey("invitations"))
     }
 }

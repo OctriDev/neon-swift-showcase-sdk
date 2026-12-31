@@ -19,10 +19,10 @@ public struct DataAPIUpdateRequest: Codable {
     }
 }
 
-extension DataAPIUpdateRequest {
-    public init(from decoder: Decoder) throws {
+public extension DataAPIUpdateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.settings = try container.sdkDecodeIfPresent(.settings)
+        settings = try container.sdkDecodeIfPresent(.settings)
     }
 }
 
@@ -80,17 +80,17 @@ public struct DataAPICreateRequest: Codable {
     }
 }
 
-extension DataAPICreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension DataAPICreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.authProvider = try container.sdkDecodeIfPresent(.authProvider)
-        self.jwksUrl = try container.sdkDecodeIfPresent(.jwksUrl)
-        self.providerName = try container.sdkDecodeIfPresent(.providerName)
-        self.jwtAudience = try container.sdkDecodeIfPresent(.jwtAudience)
-        self.addDefaultGrants = try container.sdkDecodeIfPresent(.addDefaultGrants)
-        self.skipAuthSchema = try container.sdkDecodeIfPresent(.skipAuthSchema)
-        self.settings = try container.sdkDecodeIfPresent(.settings)
-        if let value = self.jwksUrl {
+        authProvider = try container.sdkDecodeIfPresent(.authProvider)
+        jwksUrl = try container.sdkDecodeIfPresent(.jwksUrl)
+        providerName = try container.sdkDecodeIfPresent(.providerName)
+        jwtAudience = try container.sdkDecodeIfPresent(.jwtAudience)
+        addDefaultGrants = try container.sdkDecodeIfPresent(.addDefaultGrants)
+        skipAuthSchema = try container.sdkDecodeIfPresent(.skipAuthSchema)
+        settings = try container.sdkDecodeIfPresent(.settings)
+        if let value = jwksUrl {
             try sdkValidateUri("jwks_url", value)
         }
     }
@@ -108,15 +108,15 @@ public struct DataAPICreateResponse: Codable, SdkResource {
 
     public init(url: String) throws {
         self.url = url
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension DataAPICreateResponse {
-    public init(from decoder: Decoder) throws {
+public extension DataAPICreateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-            try sdkValidateUri("url", self.url)
+        url = try container.sdkDecodeRequired(.url)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -156,23 +156,23 @@ public struct DataAPIReponse: Codable, SdkResource {
         self.settings = settings
         self.availableSchemas = availableSchemas
         self.observedAt = observedAt
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
         if let value = self.observedAt {
             try sdkValidateDateTime("observed_at", sdkWireString(value))
         }
     }
 }
 
-extension DataAPIReponse {
-    public init(from decoder: Decoder) throws {
+public extension DataAPIReponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.settings = try container.sdkDecodeIfPresent(.settings)
-        self.availableSchemas = try container.sdkDecodeIfPresent(.availableSchemas)
-        self.observedAt = try container.sdkDecodeIfPresent(.observedAt)
-            try sdkValidateUri("url", self.url)
-        if let value = self.observedAt {
+        url = try container.sdkDecodeRequired(.url)
+        status = try container.sdkDecodeRequired(.status)
+        settings = try container.sdkDecodeIfPresent(.settings)
+        availableSchemas = try container.sdkDecodeIfPresent(.availableSchemas)
+        observedAt = try container.sdkDecodeIfPresent(.observedAt)
+        try sdkValidateUri("url", url)
+        if let value = observedAt {
             try sdkValidateDateTime("observed_at", sdkWireString(value))
         }
     }
@@ -240,19 +240,19 @@ public struct DataAPISettings: Codable {
     }
 }
 
-extension DataAPISettings {
-    public init(from decoder: Decoder) throws {
+public extension DataAPISettings {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.dbAggregatesEnabled = try container.sdkDecodeIfPresent(.dbAggregatesEnabled)
-        self.dbAnonRole = try container.sdkDecodeIfPresent(.dbAnonRole)
-        self.dbExtraSearchPath = try container.sdkDecodeIfPresent(.dbExtraSearchPath)
-        self.dbMaxRows = try container.sdkDecodeIfPresent(.dbMaxRows)
-        self.dbSchemas = try container.sdkDecodeIfPresent(.dbSchemas)
-        self.jwtRoleClaimKey = try container.sdkDecodeIfPresent(.jwtRoleClaimKey)
-        self.jwtCacheMaxLifetime = try container.sdkDecodeIfPresent(.jwtCacheMaxLifetime)
-        self.openapiMode = try container.sdkDecodeIfPresent(.openapiMode)
-        self.serverCorsAllowedOrigins = try container.sdkDecodeIfPresent(.serverCorsAllowedOrigins)
-        self.serverTimingEnabled = try container.sdkDecodeIfPresent(.serverTimingEnabled)
+        dbAggregatesEnabled = try container.sdkDecodeIfPresent(.dbAggregatesEnabled)
+        dbAnonRole = try container.sdkDecodeIfPresent(.dbAnonRole)
+        dbExtraSearchPath = try container.sdkDecodeIfPresent(.dbExtraSearchPath)
+        dbMaxRows = try container.sdkDecodeIfPresent(.dbMaxRows)
+        dbSchemas = try container.sdkDecodeIfPresent(.dbSchemas)
+        jwtRoleClaimKey = try container.sdkDecodeIfPresent(.jwtRoleClaimKey)
+        jwtCacheMaxLifetime = try container.sdkDecodeIfPresent(.jwtCacheMaxLifetime)
+        openapiMode = try container.sdkDecodeIfPresent(.openapiMode)
+        serverCorsAllowedOrigins = try container.sdkDecodeIfPresent(.serverCorsAllowedOrigins)
+        serverTimingEnabled = try container.sdkDecodeIfPresent(.serverTimingEnabled)
     }
 }
 

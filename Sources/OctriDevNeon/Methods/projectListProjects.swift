@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectMethods {
+public extension ProjectMethods {
     /// Retrieves a list of projects for the specified organization. If using a personal API key, include the `org_id`
     /// parameter to specify which organization to work with. If using an org API key, `org_id` is automatically
     /// inferred from the key. For more information, see [Manage organizations using the Neon
@@ -28,7 +28,7 @@ extension ProjectMethods {
     ///     implicit implementation defined timeout is chosen with the same behaviour as
     ///     above
     ///   - recoverable: Show only deleted projects within the recovery window.
-    public static func listProjects(
+    static func listProjects(
         config: ClientConfig,
         cursor: String? = nil,
         limit: Int? = nil,
@@ -38,15 +38,15 @@ extension ProjectMethods {
         recoverable: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListProjectsResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 400)
         }
 
-        if let orgId = orgId {
+        if let orgId {
             try sdkValidatePattern("org_id", orgId, #"^[a-z0-9-]{1,60}$"#)
         }
 
-        if let timeout = timeout {
+        if let timeout {
             try validateRange("timeout", Double(timeout), min: 100, max: 30000)
         }
 
@@ -65,7 +65,8 @@ extension ProjectMethods {
             decoder: .json,
             operationId: "listProjects",
             options: requestOptions,
-            errors: ["default": GeneralError.self])
+            errors: ["default": GeneralError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

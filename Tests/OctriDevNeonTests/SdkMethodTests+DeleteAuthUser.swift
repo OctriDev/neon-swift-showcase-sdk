@@ -9,21 +9,21 @@ extension SdkMethodTests {
     func testDeleteAuthUser() async throws {
         let client = try mockClient()
         _ = try await client.auth.deleteUser(
-                    projectId: "a",
-                    branchId: "a",
-                    authUserId: "auth_user-1"
-                )
+            projectId: "a",
+            branchId: "a",
+            authUserId: "auth_user-1"
+        )
     }
 
     func testDeleteAuthUser418() async throws {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("deleteAuthUser", "418")
         await example.expectError(418) {
-        try await client.auth.deleteUser(
-                    projectId: "a",
-                    branchId: "a",
-                    authUserId: "auth_user-1"
-                )
+            try await client.auth.deleteUser(
+                projectId: "a",
+                branchId: "a",
+                authUserId: "auth_user-1"
+            )
         }
     }
 }

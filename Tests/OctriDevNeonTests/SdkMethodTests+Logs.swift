@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listLogsFields")
         let actual = try await client.logs.listFields(
-                    projectId: "a",
-                    branchId: "a"
-                )
+            projectId: "a",
+            branchId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("listLogsFields", "404")
         await example.expectError(404) {
-        try await client.logs.listFields(
-                    projectId: "a",
-                    branchId: "a"
-                )
+            try await client.logs.listFields(
+                projectId: "a",
+                branchId: "a"
+            )
         }
     }
 
@@ -31,17 +31,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listLogsFieldValues")
         let actual = try await client.logs.listFieldValues(
-                    options: LogsMethods.ListLogsFieldValuesOptions(
-                        projectId: "a",
-                        branchId: "a",
-                        fieldName: "Example Name",
-                        since: example.argument("since"),
-                        startTime: example.argument("startTime"),
-                        endTime: example.argument("startTime"),
-                        source: example.argument("source"),
-                        limit: 100
-                    )
-                )
+            options: LogsMethods.ListLogsFieldValuesOptions(
+                projectId: "a",
+                branchId: "a",
+                fieldName: "Example Name",
+                since: example.argument("since"),
+                startTime: example.argument("startTime"),
+                endTime: example.argument("startTime"),
+                source: example.argument("source"),
+                limit: 100
+            )
+        )
         try example.expect(actual)
     }
 
@@ -49,18 +49,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("listLogsFieldValues", "400")
         await example.expectError(400) {
-        try await client.logs.listFieldValues(
-                    options: LogsMethods.ListLogsFieldValuesOptions(
-                        projectId: "a",
-                        branchId: "a",
-                        fieldName: "Example Name",
-                        since: example.argument("since"),
-                        startTime: example.argument("startTime"),
-                        endTime: example.argument("startTime"),
-                        source: example.argument("source"),
-                        limit: 100
-                    )
+            try await client.logs.listFieldValues(
+                options: LogsMethods.ListLogsFieldValuesOptions(
+                    projectId: "a",
+                    branchId: "a",
+                    fieldName: "Example Name",
+                    since: example.argument("since"),
+                    startTime: example.argument("startTime"),
+                    endTime: example.argument("startTime"),
+                    source: example.argument("source"),
+                    limit: 100
                 )
+            )
         }
     }
 
@@ -68,25 +68,25 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("queryLogs")
         let actual = try await client.logs.query(
-                    options: LogsMethods.QueryLogsOptions(
-                        projectId: "a",
-                        branchId: "a",
-                        since: example.argument("since"),
-                        startTime: example.argument("startTime"),
-                        endTime: example.argument("startTime"),
-                        limit: 100,
-                        cursor: "cursor",
-                        sortOrder: example.argument("sortOrder"),
-                        source: example.argument("source"),
-                        serviceName: "Example Name",
-                        scopeName: "Example Name",
-                        minimumSeverity: example.argument("minimumSeverity"),
-                        severityText: "x",
-                        bodyContains: "x",
-                        traceId: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        logql: "{entity_type=\"function\"} |~ \"(?i)timeout\""
-                    )
-                )
+            options: LogsMethods.QueryLogsOptions(
+                projectId: "a",
+                branchId: "a",
+                since: example.argument("since"),
+                startTime: example.argument("startTime"),
+                endTime: example.argument("startTime"),
+                limit: 100,
+                cursor: "cursor",
+                sortOrder: example.argument("sortOrder"),
+                source: example.argument("source"),
+                serviceName: "Example Name",
+                scopeName: "Example Name",
+                minimumSeverity: example.argument("minimumSeverity"),
+                severityText: "x",
+                bodyContains: "x",
+                traceId: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                logql: "{entity_type=\"function\"} |~ \"(?i)timeout\""
+            )
+        )
         try example.expect(actual)
     }
 
@@ -94,26 +94,26 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("queryLogs", "400")
         await example.expectError(400) {
-        try await client.logs.query(
-                    options: LogsMethods.QueryLogsOptions(
-                        projectId: "a",
-                        branchId: "a",
-                        since: example.argument("since"),
-                        startTime: example.argument("startTime"),
-                        endTime: example.argument("startTime"),
-                        limit: 100,
-                        cursor: "cursor",
-                        sortOrder: example.argument("sortOrder"),
-                        source: example.argument("source"),
-                        serviceName: "Example Name",
-                        scopeName: "Example Name",
-                        minimumSeverity: example.argument("minimumSeverity"),
-                        severityText: "x",
-                        bodyContains: "x",
-                        traceId: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                        logql: "{entity_type=\"function\"} |~ \"(?i)timeout\""
-                    )
+            try await client.logs.query(
+                options: LogsMethods.QueryLogsOptions(
+                    projectId: "a",
+                    branchId: "a",
+                    since: example.argument("since"),
+                    startTime: example.argument("startTime"),
+                    endTime: example.argument("startTime"),
+                    limit: 100,
+                    cursor: "cursor",
+                    sortOrder: example.argument("sortOrder"),
+                    source: example.argument("source"),
+                    serviceName: "Example Name",
+                    scopeName: "Example Name",
+                    minimumSeverity: example.argument("minimumSeverity"),
+                    severityText: "x",
+                    bodyContains: "x",
+                    traceId: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    logql: "{entity_type=\"function\"} |~ \"(?i)timeout\""
                 )
+            )
         }
     }
 }

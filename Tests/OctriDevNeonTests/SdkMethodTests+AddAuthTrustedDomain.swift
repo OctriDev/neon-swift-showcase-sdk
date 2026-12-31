@@ -10,23 +10,23 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("addAuthTrustedDomain")
         _ = try await client.auth.addTrustedDomain(
-                    projectId: "a",
-                    branchId: "a",
-                    domain: "https://example.com",
-                    authProvider: example.argument("authProvider")
-                )
+            projectId: "a",
+            branchId: "a",
+            domain: "https://example.com",
+            authProvider: example.argument("authProvider")
+        )
     }
 
     func testAddAuthTrustedDomain418() async throws {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("addAuthTrustedDomain", "418")
         await example.expectError(418) {
-        try await client.auth.addTrustedDomain(
-                    projectId: "a",
-                    branchId: "a",
-                    domain: "https://example.com",
-                    authProvider: example.argument("authProvider")
-                )
+            try await client.auth.addTrustedDomain(
+                projectId: "a",
+                branchId: "a",
+                domain: "https://example.com",
+                authProvider: example.argument("authProvider")
+            )
         }
     }
 }

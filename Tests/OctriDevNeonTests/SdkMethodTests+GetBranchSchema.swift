@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getBranchSchema")
         let actual = try await client.branch.getSchema(
-                    projectId: "a",
-                    branchId: "a",
-                    dbName: "Example Name",
-                    lsn: "lsn",
-                    timestamp: example.argument("timestamp"),
-                    format: "2024-01-01T00:00:00Z"
-                )
+            projectId: "a",
+            branchId: "a",
+            dbName: "Example Name",
+            lsn: "lsn",
+            timestamp: example.argument("timestamp"),
+            format: "2024-01-01T00:00:00Z"
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("getBranchSchema", "418")
         await example.expectError(418) {
-        try await client.branch.getSchema(
-                    projectId: "a",
-                    branchId: "a",
-                    dbName: "Example Name",
-                    lsn: "lsn",
-                    timestamp: example.argument("timestamp"),
-                    format: "2024-01-01T00:00:00Z"
-                )
+            try await client.branch.getSchema(
+                projectId: "a",
+                branchId: "a",
+                dbName: "Example Name",
+                lsn: "lsn",
+                timestamp: example.argument("timestamp"),
+                format: "2024-01-01T00:00:00Z"
+            )
         }
     }
 }

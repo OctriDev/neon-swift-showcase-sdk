@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectMethods {
+public extension ProjectMethods {
     /// Lists VPC endpoint restrictions for the specified Neon project.
     ///
     /// - Parameters:
     ///   - projectId: The Neon project ID
-    public static func listProjectVpcEndpoints(
+    static func listProjectVpcEndpoints(
         config: ClientConfig,
         projectId: String,
         requestOptions: RequestOptions? = nil
@@ -40,7 +40,7 @@ extension ProjectMethods {
     ///   - vpcEndpointId: The VPC endpoint ID
     ///   - label: Human-readable name for the VPC endpoint assignment, used to
     ///     identify it within the organization.
-    public static func assignProjectVpcEndpoint(
+    static func assignProjectVpcEndpoint(
         config: ClientConfig,
         projectId: String,
         vpcEndpointId: String,
@@ -57,7 +57,7 @@ extension ProjectMethods {
                 "/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/vpc_endpoints/",
-                sdkPathParameter("vpc_endpoint_id", vpcEndpointId)
+                sdkPathParameter("vpc_endpoint_id", vpcEndpointId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -74,7 +74,7 @@ extension ProjectMethods {
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - vpcEndpointId: The VPC endpoint ID
-    public static func deleteProjectVpcEndpoint(
+    static func deleteProjectVpcEndpoint(
         config: ClientConfig,
         projectId: String,
         vpcEndpointId: String,
@@ -88,7 +88,7 @@ extension ProjectMethods {
                 "/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/vpc_endpoints/",
-                sdkPathParameter("vpc_endpoint_id", vpcEndpointId)
+                sdkPathParameter("vpc_endpoint_id", vpcEndpointId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -105,6 +105,6 @@ struct AssignProjectVpcEndpointRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.label, forKey: SdkCodingKey("label"))
+        try keyedContainer.encode(label, forKey: SdkCodingKey("label"))
     }
 }

@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RealtimeMethods {
+public extension RealtimeMethods {
     /// Disables Realtime for the branch and discards its shared secret. Deprovisioning is asynchronous.
     ///
     /// - Parameters:
     ///   - projectId: The project ID
     ///   - branchId: The branch ID
-    public static func disableRealtime(
+    static func disableRealtime(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -30,7 +30,7 @@ extension RealtimeMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/realtime"
+                "/realtime",
             ].joined(),
             config: config,
             decoder: .empty,

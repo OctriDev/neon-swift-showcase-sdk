@@ -23,11 +23,11 @@ public struct DatabaseUpdateRequestDatabase: Codable {
     }
 }
 
-extension DatabaseUpdateRequestDatabase {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseUpdateRequestDatabase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.ownerName = try container.sdkDecodeIfPresent(.ownerName)
+        name = try container.sdkDecodeIfPresent(.name)
+        ownerName = try container.sdkDecodeIfPresent(.ownerName)
     }
 }
 
@@ -45,9 +45,9 @@ public struct DatabaseUpdateRequest: Codable {
     }
 }
 
-extension DatabaseUpdateRequest {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseUpdateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.database = try container.sdkDecodeRequired(.database)
+        database = try container.sdkDecodeRequired(.database)
     }
 }

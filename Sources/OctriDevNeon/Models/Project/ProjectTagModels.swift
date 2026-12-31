@@ -20,10 +20,10 @@ public struct ProjectsApplicationsMapResponse: Codable {
     }
 }
 
-extension ProjectsApplicationsMapResponse {
-    public init(from decoder: Decoder) throws {
+public extension ProjectsApplicationsMapResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.applications = try container.sdkDecodeRequired(.applications)
+        applications = try container.sdkDecodeRequired(.applications)
     }
 }
 
@@ -41,9 +41,9 @@ public struct ProjectsIntegrationsMapResponse: Codable {
     }
 }
 
-extension ProjectsIntegrationsMapResponse {
-    public init(from decoder: Decoder) throws {
+public extension ProjectsIntegrationsMapResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.integrations = try container.sdkDecodeRequired(.integrations)
+        integrations = try container.sdkDecodeRequired(.integrations)
     }
 }

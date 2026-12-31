@@ -10,18 +10,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getConsumptionHistoryPerBranchV2")
         let actual = try await client.consumption.getHistoryPerBranchV2(
-                    options: ConsumptionMethods.GetConsumptionHistoryPerBranchV2Options(
-                        projectIds: [""],
-                        from: example.argument("from"),
-                        to: example.argument("from"),
-                        granularity: example.argument("granularity"),
-                        orgId: "a",
-                        metrics: example.argument("metrics"),
-                        cursor: "cursor",
-                        limit: 100,
-                        branchIds: [""]
-                    )
-                )
+            options: ConsumptionMethods.GetConsumptionHistoryPerBranchV2Options(
+                projectIds: [""],
+                from: example.argument("from"),
+                to: example.argument("from"),
+                granularity: example.argument("granularity"),
+                orgId: "a",
+                metrics: example.argument("metrics"),
+                cursor: "cursor",
+                limit: 100,
+                branchIds: [""]
+            )
+        )
         try example.expect(actual)
     }
 
@@ -29,19 +29,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("getConsumptionHistoryPerBranchV2", "403")
         await example.expectError(403) {
-        try await client.consumption.getHistoryPerBranchV2(
-                    options: ConsumptionMethods.GetConsumptionHistoryPerBranchV2Options(
-                        projectIds: [""],
-                        from: example.argument("from"),
-                        to: example.argument("from"),
-                        granularity: example.argument("granularity"),
-                        orgId: "a",
-                        metrics: example.argument("metrics"),
-                        cursor: "cursor",
-                        limit: 100,
-                        branchIds: [""]
-                    )
+            try await client.consumption.getHistoryPerBranchV2(
+                options: ConsumptionMethods.GetConsumptionHistoryPerBranchV2Options(
+                    projectIds: [""],
+                    from: example.argument("from"),
+                    to: example.argument("from"),
+                    granularity: example.argument("granularity"),
+                    orgId: "a",
+                    metrics: example.argument("metrics"),
+                    cursor: "cursor",
+                    limit: 100,
+                    branchIds: [""]
                 )
+            )
         }
     }
 
@@ -49,18 +49,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getConsumptionHistoryPerProject")
         let actual = try await client.consumption.getHistoryPerProject(
-                    options: ConsumptionMethods.GetConsumptionHistoryPerProjectOptions(
-                        from: example.argument("from"),
-                        to: example.argument("from"),
-                        granularity: example.argument("granularity"),
-                        cursor: "cursor",
-                        limit: 10,
-                        projectIds: [""],
-                        orgId: "a",
-                        includeV1Metrics: false,
-                        metrics: example.argument("metrics")
-                    )
-                )
+            options: ConsumptionMethods.GetConsumptionHistoryPerProjectOptions(
+                from: example.argument("from"),
+                to: example.argument("from"),
+                granularity: example.argument("granularity"),
+                cursor: "cursor",
+                limit: 10,
+                projectIds: [""],
+                orgId: "a",
+                includeV1Metrics: false,
+                metrics: example.argument("metrics")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -68,19 +68,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("getConsumptionHistoryPerProject", "403")
         await example.expectError(403) {
-        try await client.consumption.getHistoryPerProject(
-                    options: ConsumptionMethods.GetConsumptionHistoryPerProjectOptions(
-                        from: example.argument("from"),
-                        to: example.argument("from"),
-                        granularity: example.argument("granularity"),
-                        cursor: "cursor",
-                        limit: 10,
-                        projectIds: [""],
-                        orgId: "a",
-                        includeV1Metrics: false,
-                        metrics: example.argument("metrics")
-                    )
+            try await client.consumption.getHistoryPerProject(
+                options: ConsumptionMethods.GetConsumptionHistoryPerProjectOptions(
+                    from: example.argument("from"),
+                    to: example.argument("from"),
+                    granularity: example.argument("granularity"),
+                    cursor: "cursor",
+                    limit: 10,
+                    projectIds: [""],
+                    orgId: "a",
+                    includeV1Metrics: false,
+                    metrics: example.argument("metrics")
                 )
+            )
         }
     }
 
@@ -88,17 +88,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getConsumptionHistoryPerProjectV2")
         let actual = try await client.consumption.getHistoryPerProjectV2(
-                    options: ConsumptionMethods.GetConsumptionHistoryPerProjectV2Options(
-                        from: example.argument("from"),
-                        to: example.argument("from"),
-                        granularity: example.argument("granularity"),
-                        orgId: "a",
-                        metrics: example.argument("metrics"),
-                        cursor: "cursor",
-                        limit: 10,
-                        projectIds: [""]
-                    )
-                )
+            options: ConsumptionMethods.GetConsumptionHistoryPerProjectV2Options(
+                from: example.argument("from"),
+                to: example.argument("from"),
+                granularity: example.argument("granularity"),
+                orgId: "a",
+                metrics: example.argument("metrics"),
+                cursor: "cursor",
+                limit: 10,
+                projectIds: [""]
+            )
+        )
         try example.expect(actual)
     }
 
@@ -106,18 +106,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 403)
         let example = try MethodExample("getConsumptionHistoryPerProjectV2", "403")
         await example.expectError(403) {
-        try await client.consumption.getHistoryPerProjectV2(
-                    options: ConsumptionMethods.GetConsumptionHistoryPerProjectV2Options(
-                        from: example.argument("from"),
-                        to: example.argument("from"),
-                        granularity: example.argument("granularity"),
-                        orgId: "a",
-                        metrics: example.argument("metrics"),
-                        cursor: "cursor",
-                        limit: 10,
-                        projectIds: [""]
-                    )
+            try await client.consumption.getHistoryPerProjectV2(
+                options: ConsumptionMethods.GetConsumptionHistoryPerProjectV2Options(
+                    from: example.argument("from"),
+                    to: example.argument("from"),
+                    granularity: example.argument("granularity"),
+                    orgId: "a",
+                    metrics: example.argument("metrics"),
+                    cursor: "cursor",
+                    limit: 10,
+                    projectIds: [""]
                 )
+            )
         }
     }
 }

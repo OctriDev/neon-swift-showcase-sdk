@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BranchMethods {
+public extension BranchMethods {
     /// Creates a Postgres role in the specified branch. For related information, see [Manage
     /// roles](https://neon.com/docs/manage/roles/). Connections established to the active compute endpoint will be
     /// dropped. If the compute endpoint is idle, the endpoint becomes active for a short period of time and is
@@ -17,7 +17,7 @@ extension BranchMethods {
     ///   - projectId: The Neon project ID
     ///   - branchId: The branch ID
     ///   - role: Properties of the role to create.
-    public static func createBranchRole(
+    static func createBranchRole(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -37,7 +37,7 @@ extension BranchMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/roles"
+                "/roles",
             ].joined(),
             config: config,
             body: requestBody,
@@ -56,7 +56,7 @@ extension BranchMethods {
     ///   - projectId: The Neon project ID
     ///   - branchId: The branch ID
     ///   - roleName: The role name
-    public static func getBranchRole(
+    static func getBranchRole(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -75,7 +75,7 @@ extension BranchMethods {
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
                 "/roles/",
-                sdkPathParameter("role_name", roleName)
+                sdkPathParameter("role_name", roleName),
             ].joined(),
             config: config,
             decoder: .json,
@@ -92,6 +92,6 @@ struct CreateBranchRoleRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.role, forKey: SdkCodingKey("role"))
+        try keyedContainer.encode(role, forKey: SdkCodingKey("role"))
     }
 }

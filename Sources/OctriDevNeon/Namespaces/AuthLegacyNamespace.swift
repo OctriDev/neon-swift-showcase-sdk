@@ -13,8 +13,9 @@ public class AuthLegacyNamespace {
         self.config = config
     }
 
-/// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth` instead. Removal scheduled for March 1, 2026. Use
-/// this endpoint if the frontend integration flow can't be used.
+    /// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth` instead. Removal scheduled for March 1, 2026.
+    /// Use
+    /// this endpoint if the frontend integration flow can't be used.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     public func createIntegration(
@@ -25,7 +26,7 @@ public class AuthLegacyNamespace {
         roleName: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthCreateIntegrationResponse {
-        return try await AuthLegacyMethods.createAuthLegacyIntegration(
+        try await AuthLegacyMethods.createAuthLegacyIntegration(
             config: config,
             authProvider: authProvider,
             projectId: projectId,
@@ -36,21 +37,23 @@ public class AuthLegacyNamespace {
         )
     }
 
-/// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/domains` instead. Removal scheduled for March 1, 2026.
+    /// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/domains` instead. Removal scheduled for March
+    /// 1, 2026.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     public func listRedirectUriAllowlistDomains(
         projectId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthRedirectURIAllowlistResponse {
-        return try await AuthLegacyMethods.listAuthLegacyRedirectUriAllowlistDomains(
+        try await AuthLegacyMethods.listAuthLegacyRedirectUriAllowlistDomains(
             config: config,
             projectId: projectId,
             requestOptions: requestOptions
         )
     }
 
-/// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/domains` instead. Removal scheduled for March 1, 2026.
+    /// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/domains` instead. Removal scheduled for March
+    /// 1, 2026.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @discardableResult
@@ -60,7 +63,7 @@ public class AuthLegacyNamespace {
         authProvider: NeonAuthSupportedAuthProvider,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AuthLegacyMethods.addAuthLegacyDomainToRedirectUriAllowlist(
+        try await AuthLegacyMethods.addAuthLegacyDomainToRedirectUriAllowlist(
             config: config,
             projectId: projectId,
             domain: domain,
@@ -69,7 +72,8 @@ public class AuthLegacyNamespace {
         )
     }
 
-/// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/domains` instead. Removal scheduled for March 1, 2026.
+    /// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/domains` instead. Removal scheduled for March
+    /// 1, 2026.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @discardableResult
@@ -79,7 +83,7 @@ public class AuthLegacyNamespace {
         domains: [NeonAuthDeleteDomainFromRedirectURIAllowlistItem],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AuthLegacyMethods.deleteAuthLegacyDomainFromRedirectUriAllowlist(
+        try await AuthLegacyMethods.deleteAuthLegacyDomainFromRedirectUriAllowlist(
             config: config,
             projectId: projectId,
             authProvider: authProvider,
@@ -88,14 +92,14 @@ public class AuthLegacyNamespace {
         )
     }
 
-/// Generates SDK or API Keys for the auth provider. These might be called different things depending on the auth
-/// provider you're using, but are generally used for setting up the frontend and backend SDKs.
+    /// Generates SDK or API Keys for the auth provider. These might be called different things depending on the auth
+    /// provider you're using, but are generally used for setting up the frontend and backend SDKs.
     public func createProviderSdkKeys(
         projectId: String,
         authProvider: NeonAuthSupportedAuthProvider,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthCreateIntegrationResponse {
-        return try await AuthLegacyMethods.createAuthLegacyProviderSdkKeys(
+        try await AuthLegacyMethods.createAuthLegacyProviderSdkKeys(
             config: config,
             projectId: projectId,
             authProvider: authProvider,
@@ -103,9 +107,10 @@ public class AuthLegacyNamespace {
         )
     }
 
-/// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/users` instead. Removal scheduled for March 1, 2026.
-/// The user will be created in your neon_auth.users_sync table and automatically propagated to your auth project,
-/// whether Neon-managed or provider-owned.
+    /// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/users` instead. Removal scheduled for March 1,
+    /// 2026.
+    /// The user will be created in your neon_auth.users_sync table and automatically propagated to your auth project,
+    /// whether Neon-managed or provider-owned.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     public func createUser(
@@ -115,7 +120,7 @@ public class AuthLegacyNamespace {
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthCreateNewUserResponse {
-        return try await AuthLegacyMethods.createAuthLegacyUser(
+        try await AuthLegacyMethods.createAuthLegacyUser(
             config: config,
             projectId: projectId,
             authProvider: authProvider,
@@ -125,8 +130,9 @@ public class AuthLegacyNamespace {
         )
     }
 
-/// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/users/{auth_user_id}` instead. Removal scheduled
-/// for March 1, 2026.
+    /// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/users/{auth_user_id}` instead. Removal
+    /// scheduled
+    /// for March 1, 2026.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @discardableResult
@@ -135,7 +141,7 @@ public class AuthLegacyNamespace {
         authUserId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AuthLegacyMethods.deleteAuthLegacyUser(
+        try await AuthLegacyMethods.deleteAuthLegacyUser(
             config: config,
             projectId: projectId,
             authUserId: authUserId,
@@ -143,13 +149,13 @@ public class AuthLegacyNamespace {
         )
     }
 
-/// Transfers ownership of your Neon-managed auth project to your own auth provider account.
+    /// Transfers ownership of your Neon-managed auth project to your own auth provider account.
     public func transferProvider(
         projectId: String,
         authProvider: NeonAuthSupportedAuthProvider,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthTransferAuthProviderProjectResponse {
-        return try await AuthLegacyMethods.transferAuthLegacyProvider(
+        try await AuthLegacyMethods.transferAuthLegacyProvider(
             config: config,
             projectId: projectId,
             authProvider: authProvider,
@@ -158,41 +164,43 @@ public class AuthLegacyNamespace {
     }
 }
 
-extension AuthLegacyNamespace {
-/// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth` instead. Removal scheduled for March 1, 2026.
+public extension AuthLegacyNamespace {
+    /// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth` instead. Removal scheduled for March 1, 2026.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public func listIntegrations(
+    func listIntegrations(
         projectId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListNeonAuthIntegrationsResponse {
-        return try await AuthLegacyMethods.listAuthLegacyIntegrations(
+        try await AuthLegacyMethods.listAuthLegacyIntegrations(
             config: config,
             projectId: projectId,
             requestOptions: requestOptions
         )
     }
 
-/// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers` instead. Removal scheduled for
-/// March 1, 2026.
+    /// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers` instead. Removal scheduled
+    /// for
+    /// March 1, 2026.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public func listOauthProviders(
+    func listOauthProviders(
         projectId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListNeonAuthOauthProvidersResponse {
-        return try await AuthLegacyMethods.listAuthLegacyOauthProviders(
+        try await AuthLegacyMethods.listAuthLegacyOauthProviders(
             config: config,
             projectId: projectId,
             requestOptions: requestOptions
         )
     }
 
-/// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers` instead. Removal scheduled for
-/// March 1, 2026.
+    /// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers` instead. Removal scheduled
+    /// for
+    /// March 1, 2026.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public func addOauthProvider(
+    func addOauthProvider(
         projectId: String,
         id: NeonAuthOauthProviderId,
         clientId: String? = nil,
@@ -200,7 +208,7 @@ extension AuthLegacyNamespace {
         microsoftTenantId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthOauthProvider {
-        return try await AuthLegacyMethods.addAuthLegacyOauthProvider(
+        try await AuthLegacyMethods.addAuthLegacyOauthProvider(
             config: config,
             projectId: projectId,
             id: id,
@@ -211,11 +219,11 @@ extension AuthLegacyNamespace {
         )
     }
 
-/// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers/{oauth_provider_id}` instead.
-/// Removal scheduled for March 1, 2026.
+    /// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers/{oauth_provider_id}` instead.
+    /// Removal scheduled for March 1, 2026.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public func updateOauthProvider(
+    func updateOauthProvider(
         projectId: String,
         oauthProviderId: NeonAuthOauthProviderId,
         clientId: String? = nil,
@@ -223,7 +231,7 @@ extension AuthLegacyNamespace {
         microsoftTenantId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthOauthProvider {
-        return try await AuthLegacyMethods.updateAuthLegacyOauthProvider(
+        try await AuthLegacyMethods.updateAuthLegacyOauthProvider(
             config: config,
             projectId: projectId,
             oauthProviderId: oauthProviderId,
@@ -234,17 +242,17 @@ extension AuthLegacyNamespace {
         )
     }
 
-/// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers/{oauth_provider_id}` instead.
-/// Removal scheduled for March 1, 2026.
+    /// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers/{oauth_provider_id}` instead.
+    /// Removal scheduled for March 1, 2026.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @discardableResult
-    public func deleteOauthProvider(
+    func deleteOauthProvider(
         projectId: String,
         oauthProviderId: NeonAuthOauthProviderId,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AuthLegacyMethods.deleteAuthLegacyOauthProvider(
+        try await AuthLegacyMethods.deleteAuthLegacyOauthProvider(
             config: config,
             projectId: projectId,
             oauthProviderId: oauthProviderId,
@@ -252,34 +260,34 @@ extension AuthLegacyNamespace {
         )
     }
 
-/// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/email_provider` instead. Removal scheduled for
-/// March 1, 2026.
+    /// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/email_provider` instead. Removal scheduled for
+    /// March 1, 2026.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public func getEmailServer(
+    func getEmailServer(
         projectId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthEmailServerConfigResponse {
-        return try await AuthLegacyMethods.getAuthLegacyEmailServer(
+        try await AuthLegacyMethods.getAuthLegacyEmailServer(
             config: config,
             projectId: projectId,
             requestOptions: requestOptions
         )
     }
 
-/// Updates the email server configuration for a Neon project. This operation is closing down and will be removed on
-/// March 1, 2026. Use `PATCH /projects/{project_id}/branches/{branch_id}/auth/email_provider` instead.
+    /// Updates the email server configuration for a Neon project. This operation is closing down and will be removed on
+    /// March 1, 2026. Use `PATCH /projects/{project_id}/branches/{branch_id}/auth/email_provider` instead.
     ///
     /// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/email_provider` instead. Removal scheduled for
     /// March 1, 2026.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public func updateEmailServer(
+    func updateEmailServer(
         projectId: String,
         body: NeonAuthEmailServerConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthEmailServerConfigResponse {
-        return try await AuthLegacyMethods.updateAuthLegacyEmailServer(
+        try await AuthLegacyMethods.updateAuthLegacyEmailServer(
             config: config,
             projectId: projectId,
             body: body,
@@ -287,17 +295,17 @@ extension AuthLegacyNamespace {
         )
     }
 
-/// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth` instead. Removal scheduled for March 1, 2026.
+    /// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth` instead. Removal scheduled for March 1, 2026.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @discardableResult
-    public func deleteIntegration(
+    func deleteIntegration(
         projectId: String,
         authProvider: NeonAuthSupportedAuthProvider,
         deleteData: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AuthLegacyMethods.deleteAuthLegacyIntegration(
+        try await AuthLegacyMethods.deleteAuthLegacyIntegration(
             config: config,
             projectId: projectId,
             authProvider: authProvider,

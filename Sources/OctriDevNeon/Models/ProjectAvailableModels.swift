@@ -21,10 +21,10 @@ public struct AvailablePreloadLibraries: Codable, SdkResource {
     }
 }
 
-extension AvailablePreloadLibraries {
-    public init(from decoder: Decoder) throws {
+public extension AvailablePreloadLibraries {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.libraries = try container.sdkDecodeIfPresent(.libraries)
+        libraries = try container.sdkDecodeIfPresent(.libraries)
     }
 }
 
@@ -61,13 +61,13 @@ public struct AvailablePreloadLibrary: Codable {
     }
 }
 
-extension AvailablePreloadLibrary {
-    public init(from decoder: Decoder) throws {
+public extension AvailablePreloadLibrary {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.libraryName = try container.sdkDecodeRequired(.libraryName)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.isDefault = try container.sdkDecodeRequired(.isDefault)
-        self.isExperimental = try container.sdkDecodeRequired(.isExperimental)
-        self.version = try container.sdkDecodeRequired(.version)
+        libraryName = try container.sdkDecodeRequired(.libraryName)
+        description = try container.sdkDecodeRequired(.description)
+        isDefault = try container.sdkDecodeRequired(.isDefault)
+        isExperimental = try container.sdkDecodeRequired(.isExperimental)
+        version = try container.sdkDecodeRequired(.version)
     }
 }

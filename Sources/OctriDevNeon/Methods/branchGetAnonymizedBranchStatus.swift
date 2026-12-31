@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BranchMethods {
+public extension BranchMethods {
     /// Retrieves the current status of an anonymized branch, including its state and progress information. This
     /// endpoint allows you to monitor the anonymization process from initialization through completion. Only anonymized
     /// branches will have status information available. **Note**: This endpoint is currently in Beta.
@@ -15,7 +15,7 @@ extension BranchMethods {
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The branch ID
-    public static func getAnonymizedBranchStatus(
+    static func getAnonymizedBranchStatus(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -32,7 +32,7 @@ extension BranchMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/anonymized_status"
+                "/anonymized_status",
             ].joined(),
             config: config,
             decoder: .json,
@@ -50,7 +50,7 @@ extension BranchMethods {
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The branch ID
-    public static func startAnonymization(
+    static func startAnonymization(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -67,7 +67,7 @@ extension BranchMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/anonymize"
+                "/anonymize",
             ].joined(),
             config: config,
             decoder: .json,
@@ -85,7 +85,7 @@ extension BranchMethods {
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The branch ID
-    public static func setBranchDefault(
+    static func setBranchDefault(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -102,7 +102,7 @@ extension BranchMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/set_as_default"
+                "/set_as_default",
             ].joined(),
             config: config,
             decoder: .json,

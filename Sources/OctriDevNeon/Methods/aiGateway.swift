@@ -32,7 +32,7 @@ public enum AiGatewayMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/ai_gateway"
+                "/ai_gateway",
             ].joined(),
             config: config,
             decoder: .json,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthLegacyMethods {
+public extension AuthLegacyMethods {
     /// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers` instead. Removal scheduled
     /// for March 1, 2026.
     ///
@@ -23,7 +23,7 @@ extension AuthLegacyMethods {
     ///     providers.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func addAuthLegacyOauthProvider(
+    static func addAuthLegacyOauthProvider(
         config: ClientConfig,
         projectId: String,
         id: NeonAuthOauthProviderId,
@@ -63,9 +63,9 @@ struct AddAuthLegacyOauthProviderRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.id, forKey: SdkCodingKey("id"))
-        try keyedContainer.encodeIfPresent(self.clientId, forKey: SdkCodingKey("client_id"))
-        try keyedContainer.encodeIfPresent(self.clientSecret, forKey: SdkCodingKey("client_secret"))
-        try keyedContainer.encodeIfPresent(self.microsoftTenantId, forKey: SdkCodingKey("microsoft_tenant_id"))
+        try keyedContainer.encode(id, forKey: SdkCodingKey("id"))
+        try keyedContainer.encodeIfPresent(clientId, forKey: SdkCodingKey("client_id"))
+        try keyedContainer.encodeIfPresent(clientSecret, forKey: SdkCodingKey("client_secret"))
+        try keyedContainer.encodeIfPresent(microsoftTenantId, forKey: SdkCodingKey("microsoft_tenant_id"))
     }
 }

@@ -24,11 +24,11 @@ public struct BranchSchemaResponse: Codable, SdkResource {
     }
 }
 
-extension BranchSchemaResponse {
-    public init(from decoder: Decoder) throws {
+public extension BranchSchemaResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sql = try container.sdkDecodeIfPresent(.sql)
-        self.json = try container.sdkDecodeIfPresent(.json)
+        sql = try container.sdkDecodeIfPresent(.sql)
+        json = try container.sdkDecodeIfPresent(.json)
     }
 }
 
@@ -58,13 +58,13 @@ public struct BranchSchemaJSONTablesItemColumnsItem: Codable {
     }
 }
 
-extension BranchSchemaJSONTablesItemColumnsItem {
-    public init(from decoder: Decoder) throws {
+public extension BranchSchemaJSONTablesItemColumnsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.nullable = try container.sdkDecodeIfPresent(.nullable)
-        self.generated = try container.sdkDecodeIfPresent(.generated)
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        nullable = try container.sdkDecodeIfPresent(.nullable)
+        generated = try container.sdkDecodeIfPresent(.generated)
     }
 }
 
@@ -96,18 +96,18 @@ public struct BranchSchemaJSONTablesItemConstraintsItem: Codable {
         self.columns = columns
         self.name = name
         self.referencedTable = referencedTable
-            try validateItems("columns", self.columns, min: 1, max: nil)
+        try validateItems("columns", self.columns, min: 1, max: nil)
     }
 }
 
-extension BranchSchemaJSONTablesItemConstraintsItem {
-    public init(from decoder: Decoder) throws {
+public extension BranchSchemaJSONTablesItemConstraintsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.columns = try container.sdkDecodeRequired(.columns)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.referencedTable = try container.sdkDecodeIfPresent(.referencedTable)
-            try validateItems("columns", self.columns, min: 1, max: nil)
+        type = try container.sdkDecodeRequired(.type)
+        columns = try container.sdkDecodeRequired(.columns)
+        name = try container.sdkDecodeIfPresent(.name)
+        referencedTable = try container.sdkDecodeIfPresent(.referencedTable)
+        try validateItems("columns", columns, min: 1, max: nil)
     }
 }
 
@@ -143,13 +143,13 @@ public struct BranchSchemaJSONTablesItem: Codable {
     }
 }
 
-extension BranchSchemaJSONTablesItem {
-    public init(from decoder: Decoder) throws {
+public extension BranchSchemaJSONTablesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.schema = try container.sdkDecodeRequired(.schema)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.columns = try container.sdkDecodeRequired(.columns)
-        self.constraints = try container.sdkDecodeIfPresent(.constraints)
+        schema = try container.sdkDecodeRequired(.schema)
+        name = try container.sdkDecodeRequired(.name)
+        columns = try container.sdkDecodeRequired(.columns)
+        constraints = try container.sdkDecodeIfPresent(.constraints)
     }
 }
 
@@ -175,12 +175,12 @@ public struct BranchSchemaJSONTablesItemConstraintsItemReferencedTable: Codable 
     }
 }
 
-extension BranchSchemaJSONTablesItemConstraintsItemReferencedTable {
-    public init(from decoder: Decoder) throws {
+public extension BranchSchemaJSONTablesItemConstraintsItemReferencedTable {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.schema = try container.sdkDecodeRequired(.schema)
-        self.table = try container.sdkDecodeRequired(.table)
-        self.columns = try container.sdkDecodeRequired(.columns)
+        schema = try container.sdkDecodeRequired(.schema)
+        table = try container.sdkDecodeRequired(.table)
+        columns = try container.sdkDecodeRequired(.columns)
     }
 }
 
@@ -198,9 +198,9 @@ public struct BranchSchemaJSON: Codable {
     }
 }
 
-extension BranchSchemaJSON {
-    public init(from decoder: Decoder) throws {
+public extension BranchSchemaJSON {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tables = try container.sdkDecodeRequired(.tables)
+        tables = try container.sdkDecodeRequired(.tables)
     }
 }

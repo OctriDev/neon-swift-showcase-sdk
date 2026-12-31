@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EndpointMethods {
+public extension EndpointMethods {
     /// Starts a compute endpoint. The compute endpoint is ready to use after the last operation in the chain finishes
     /// successfully. An `endpoint_id` has an `ep-` prefix. For information about compute endpoints, see [Manage
     /// computes](https://neon.com/docs/manage/endpoints/).
@@ -15,7 +15,7 @@ extension EndpointMethods {
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - endpointId: The endpoint ID
-    public static func startEndpoint(
+    static func startEndpoint(
         config: ClientConfig,
         projectId: String,
         endpointId: String,
@@ -32,7 +32,7 @@ extension EndpointMethods {
                 sdkPathParameter("project_id", projectId),
                 "/endpoints/",
                 sdkPathParameter("endpoint_id", endpointId),
-                "/start"
+                "/start",
             ].joined(),
             config: config,
             decoder: .json,
@@ -49,7 +49,7 @@ extension EndpointMethods {
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - endpointId: The endpoint ID
-    public static func suspendEndpoint(
+    static func suspendEndpoint(
         config: ClientConfig,
         projectId: String,
         endpointId: String,
@@ -66,7 +66,7 @@ extension EndpointMethods {
                 sdkPathParameter("project_id", projectId),
                 "/endpoints/",
                 sdkPathParameter("endpoint_id", endpointId),
-                "/suspend"
+                "/suspend",
             ].joined(),
             config: config,
             decoder: .json,
@@ -84,7 +84,7 @@ extension EndpointMethods {
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - endpointId: The endpoint ID
-    public static func restartEndpoint(
+    static func restartEndpoint(
         config: ClientConfig,
         projectId: String,
         endpointId: String,
@@ -101,7 +101,7 @@ extension EndpointMethods {
                 sdkPathParameter("project_id", projectId),
                 "/endpoints/",
                 sdkPathParameter("endpoint_id", endpointId),
-                "/restart"
+                "/restart",
             ].joined(),
             config: config,
             decoder: .json,

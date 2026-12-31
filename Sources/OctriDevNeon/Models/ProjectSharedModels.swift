@@ -31,12 +31,12 @@ public struct MaintenanceWindow: Codable {
     }
 }
 
-extension MaintenanceWindow {
-    public init(from decoder: Decoder) throws {
+public extension MaintenanceWindow {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.weekdays = try container.sdkDecodeRequired(.weekdays)
-        self.startTime = try container.sdkDecodeRequired(.startTime)
-        self.endTime = try container.sdkDecodeRequired(.endTime)
+        weekdays = try container.sdkDecodeRequired(.weekdays)
+        startTime = try container.sdkDecodeRequired(.startTime)
+        endTime = try container.sdkDecodeRequired(.endTime)
     }
 }
 
@@ -60,11 +60,11 @@ public struct ProjectsResponse: Codable {
     }
 }
 
-extension ProjectsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ProjectsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projects = try container.sdkDecodeRequired(.projects)
-        self.unavailableProjectIds = try container.sdkDecodeIfPresent(.unavailableProjectIds)
+        projects = try container.sdkDecodeRequired(.projects)
+        unavailableProjectIds = try container.sdkDecodeIfPresent(.unavailableProjectIds)
     }
 }
 
@@ -122,31 +122,31 @@ public struct JWKS: Codable, SdkResource {
         self.branchId = branchId
         self.jwtAudience = jwtAudience
         self.roleNames = roleNames
-            try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
         if let value = self.branchId {
             try sdkValidatePattern("branch_id", value, #"^[a-z0-9-]{1,60}$"#)
         }
     }
 }
 
-extension JWKS {
-    public init(from decoder: Decoder) throws {
+public extension JWKS {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.jwksUrl = try container.sdkDecodeRequired(.jwksUrl)
-        self.providerName = try container.sdkDecodeRequired(.providerName)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.branchId = try container.sdkDecodeIfPresent(.branchId)
-        self.jwtAudience = try container.sdkDecodeIfPresent(.jwtAudience)
-        self.roleNames = try container.sdkDecodeIfPresent(.roleNames)
-            try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.branchId {
+        id = try container.sdkDecodeRequired(.id)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        jwksUrl = try container.sdkDecodeRequired(.jwksUrl)
+        providerName = try container.sdkDecodeRequired(.providerName)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        branchId = try container.sdkDecodeIfPresent(.branchId)
+        jwtAudience = try container.sdkDecodeIfPresent(.jwtAudience)
+        roleNames = try container.sdkDecodeIfPresent(.roleNames)
+        try sdkValidatePattern("project_id", projectId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        if let value = branchId {
             try sdkValidatePattern("branch_id", value, #"^[a-z0-9-]{1,60}$"#)
         }
     }
@@ -172,11 +172,11 @@ public struct AllowedIps: Codable {
     }
 }
 
-extension AllowedIps {
-    public init(from decoder: Decoder) throws {
+public extension AllowedIps {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ips = try container.sdkDecodeIfPresent(.ips)
-        self.protectedBranchesOnly = try container.sdkDecodeIfPresent(.protectedBranchesOnly)
+        ips = try container.sdkDecodeIfPresent(.ips)
+        protectedBranchesOnly = try container.sdkDecodeIfPresent(.protectedBranchesOnly)
     }
 }
 
@@ -244,7 +244,7 @@ public struct DefaultEndpointSettings: Codable {
                 "suspend_timeout_seconds",
                 Double(value),
                 min: -1,
-                max: 604800,
+                max: 604_800,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
@@ -253,15 +253,15 @@ public struct DefaultEndpointSettings: Codable {
     }
 }
 
-extension DefaultEndpointSettings {
-    public init(from decoder: Decoder) throws {
+public extension DefaultEndpointSettings {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pgSettings = try container.sdkDecodeIfPresent(.pgSettings)
-        self.pgbouncerSettings = try container.sdkDecodeIfPresent(.pgbouncerSettings)
-        self.autoscalingLimitMinCu = try container.sdkDecodeIfPresent(.autoscalingLimitMinCu)
-        self.autoscalingLimitMaxCu = try container.sdkDecodeIfPresent(.autoscalingLimitMaxCu)
-        self.suspendTimeoutSeconds = try container.sdkDecodeIfPresent(.suspendTimeoutSeconds)
-        if let value = self.autoscalingLimitMinCu {
+        pgSettings = try container.sdkDecodeIfPresent(.pgSettings)
+        pgbouncerSettings = try container.sdkDecodeIfPresent(.pgbouncerSettings)
+        autoscalingLimitMinCu = try container.sdkDecodeIfPresent(.autoscalingLimitMinCu)
+        autoscalingLimitMaxCu = try container.sdkDecodeIfPresent(.autoscalingLimitMaxCu)
+        suspendTimeoutSeconds = try container.sdkDecodeIfPresent(.suspendTimeoutSeconds)
+        if let value = autoscalingLimitMinCu {
             try validateRange(
                 "autoscaling_limit_min_cu",
                 Double(value),
@@ -272,7 +272,7 @@ extension DefaultEndpointSettings {
                 multipleOf: nil
             )
         }
-        if let value = self.autoscalingLimitMaxCu {
+        if let value = autoscalingLimitMaxCu {
             try validateRange(
                 "autoscaling_limit_max_cu",
                 Double(value),
@@ -283,12 +283,12 @@ extension DefaultEndpointSettings {
                 multipleOf: nil
             )
         }
-        if let value = self.suspendTimeoutSeconds {
+        if let value = suspendTimeoutSeconds {
             try validateRange(
                 "suspend_timeout_seconds",
                 Double(value),
                 min: -1,
-                max: 604800,
+                max: 604_800,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil

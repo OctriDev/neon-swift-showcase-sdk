@@ -21,9 +21,9 @@ public struct OrganizationMemberUpdateRequest: Codable {
     }
 }
 
-extension OrganizationMemberUpdateRequest {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationMemberUpdateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeRequired(.role)
+        role = try container.sdkDecodeRequired(.role)
     }
 }

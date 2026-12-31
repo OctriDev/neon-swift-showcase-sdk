@@ -13,15 +13,16 @@ public class AiGatewayNamespace {
         self.config = config
     }
 
-/// Returns the AI Gateway endpoint host for the specified branch, used to render code-snippet base URLs. A 200 response
-/// means the branch is registered and this region serves the AI gateway. A 404 response includes a `reason` field
-/// indicating why the gateway is unavailable. **Note**: This endpoint is currently in Beta.
+    /// Returns the AI Gateway endpoint host for the specified branch, used to render code-snippet base URLs. A 200
+    /// response
+    /// means the branch is registered and this region serves the AI gateway. A 404 response includes a `reason` field
+    /// indicating why the gateway is unavailable. **Note**: This endpoint is currently in Beta.
     public func get(
         projectId: String,
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BranchAiGateway {
-        return try await AiGatewayMethods.getAiGateway(
+        try await AiGatewayMethods.getAiGateway(
             config: config,
             projectId: projectId,
             branchId: branchId,

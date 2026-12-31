@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthMethods {
+public extension AuthMethods {
     /// Creates a new user in the Neon Auth user directory for the specified branch. The user is created in the
     /// `neon_auth.users_sync` table and can immediately authenticate using the branch's configured auth providers.
     ///
@@ -17,7 +17,7 @@ extension AuthMethods {
     ///   - email: Email address of the new Neon Auth user to create.
     ///   - name: Display name for the new user. Optional. Pair with the required
     ///     email field when creating a new user.
-    public static func createAuthUser(
+    static func createAuthUser(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -32,7 +32,7 @@ extension AuthMethods {
         try validateLength("email", email, min: 1, max: 256)
         try sdkValidateEmail("email", email)
 
-        if let name = name {
+        if let name {
             try validateLength("name", name, min: 1, max: 255)
         }
 
@@ -45,7 +45,7 @@ extension AuthMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/auth/users"
+                "/auth/users",
             ].joined(),
             config: config,
             body: requestBody,
@@ -64,7 +64,7 @@ extension AuthMethods {
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
     ///   - authUserId: The Neon user ID
-    public static func deleteAuthUser(
+    static func deleteAuthUser(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -83,7 +83,7 @@ extension AuthMethods {
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
                 "/auth/users/",
-                sdkPathParameter("auth_user_id", authUserId)
+                sdkPathParameter("auth_user_id", authUserId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -101,7 +101,7 @@ struct CreateAuthUserRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.email, forKey: SdkCodingKey("email"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(email, forKey: SdkCodingKey("email"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 }

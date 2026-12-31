@@ -9,7 +9,7 @@ import Foundation
 
 public enum BranchMethods {}
 
-extension BranchMethods {
+public extension BranchMethods {
     /// Creates a branch in the specified project. No request body is required, but you can specify one to create a
     /// compute endpoint or select a non-default parent branch. By default, the branch is created from the project's
     /// default branch with no compute endpoint, and the branch name is auto-generated. To access the branch, add a
@@ -27,7 +27,7 @@ extension BranchMethods {
     ///   - annotationValue: A free-form map of string key-value pairs for attaching
     ///     metadata to a resource (for example, a git commit reference). Maximum 50
     ///     entries.
-    public static func createBranch(
+    static func createBranch(
         config: ClientConfig,
         projectId: String,
         endpoints: [BranchCreateRequestEndpointOptions]? = nil,
@@ -64,8 +64,8 @@ struct CreateBranchRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.endpoints, forKey: SdkCodingKey("endpoints"))
-        try keyedContainer.encodeIfPresent(self.branch, forKey: SdkCodingKey("branch"))
-        try keyedContainer.encodeIfPresent(self.annotationValue, forKey: SdkCodingKey("annotation_value"))
+        try keyedContainer.encodeIfPresent(endpoints, forKey: SdkCodingKey("endpoints"))
+        try keyedContainer.encodeIfPresent(branch, forKey: SdkCodingKey("branch"))
+        try keyedContainer.encodeIfPresent(annotationValue, forKey: SdkCodingKey("annotation_value"))
     }
 }

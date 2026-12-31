@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectMethods {
+public extension ProjectMethods {
     /// Removes an organization's member's explicit role on a project. The member's organization-role default project
     /// permission continues to apply, and the operation is a no-op if no explicit role exists. If removing your own
     /// role would remove your effective management access, confirm the change with `confirm_self_lockout`.
     ///
     /// Idempotently removes the explicit project grant. The member's organization-role default project permission still
     /// applies. Self-DELETE requires `confirm_self_lockout=true` when effective manage access would be lost.
-    public static func removeProjectMemberRole(
+    static func removeProjectMemberRole(
         config: ClientConfig,
         projectId: String,
         memberId: String,
@@ -32,7 +32,7 @@ extension ProjectMethods {
                 sdkPathParameter("project_id", projectId),
                 "/members/",
                 sdkPathParameter("member_id", memberId),
-                "/role"
+                "/role",
             ].joined(),
             config: config,
             query: [
@@ -41,7 +41,8 @@ extension ProjectMethods {
             decoder: .json,
             operationId: "removeProjectMemberRole",
             options: requestOptions,
-            errors: ["default": GeneralError.self])
+            errors: ["default": GeneralError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -51,7 +52,7 @@ extension ProjectMethods {
     ///
     /// Revokes project access from the user associated with the specified permission `id`. You can retrieve a user's
     /// permission `id` by listing project access.
-    public static func revokeProjectPermission(
+    static func revokeProjectPermission(
         config: ClientConfig,
         projectId: String,
         permissionId: String,
@@ -65,7 +66,7 @@ extension ProjectMethods {
                 "/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/permissions/",
-                sdkPathParameter("permission_id", permissionId)
+                sdkPathParameter("permission_id", permissionId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -84,7 +85,7 @@ extension ProjectMethods {
     /// libraries are Postgres extensions that require the `shared_preload_libraries` setting and a compute restart to
     /// activate. Use this list to determine which libraries can be enabled in the project's
     /// `settings.preload_libraries` configuration.
-    public static func getAvailablePreloadLibraries(
+    static func getAvailablePreloadLibraries(
         config: ClientConfig,
         projectId: String,
         requestOptions: RequestOptions? = nil

@@ -13,7 +13,6 @@ public indirect enum TriggerUpdateRequest {
 }
 
 extension TriggerUpdateRequest: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,10 +40,10 @@ extension TriggerUpdateRequest: Codable {
 extension TriggerUpdateRequest {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "schedule": return .scheduleTriggerUpdateRequest(try ScheduleTriggerUpdateRequest(from: decoder))
+        case "schedule": try .scheduleTriggerUpdateRequest(ScheduleTriggerUpdateRequest(from: decoder))
         case "storage_object_created":
-        return .storageObjectCreatedTriggerUpdateRequest(try StorageObjectCreatedTriggerUpdateRequest(from: decoder))
-        default: return nil
+            try .storageObjectCreatedTriggerUpdateRequest(StorageObjectCreatedTriggerUpdateRequest(from: decoder))
+        default: nil
         }
     }
 }
@@ -89,11 +88,11 @@ public struct StorageObjectCreatedTriggerUpdateRequest: Codable {
         self.functionPath = functionPath
         self.storageObjectCreated = storageObjectCreated
         self.enabled = enabled
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                StorageObjectCreatedTriggerUpdateRequestType.allCases.map(\.rawValue)
-            )
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            StorageObjectCreatedTriggerUpdateRequestType.allCases.map(\.rawValue)
+        )
         if let value = self.functionSlug {
             try sdkValidatePattern("function_slug", value, #"^[a-z0-9]{1,20}$"#)
         }
@@ -106,27 +105,27 @@ public struct StorageObjectCreatedTriggerUpdateRequest: Codable {
     }
 }
 
-extension StorageObjectCreatedTriggerUpdateRequest {
-    public init(from decoder: Decoder) throws {
+public extension StorageObjectCreatedTriggerUpdateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.functionSlug = try container.sdkDecodeIfPresent(.functionSlug)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.functionPath = try container.sdkDecodeIfPresent(.functionPath)
-        self.storageObjectCreated = try container.sdkDecodeIfPresent(.storageObjectCreated)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                StorageObjectCreatedTriggerUpdateRequestType.allCases.map(\.rawValue)
-            )
-        if let value = self.functionSlug {
+        type = try container.sdkDecodeRequired(.type)
+        functionSlug = try container.sdkDecodeIfPresent(.functionSlug)
+        name = try container.sdkDecodeIfPresent(.name)
+        functionPath = try container.sdkDecodeIfPresent(.functionPath)
+        storageObjectCreated = try container.sdkDecodeIfPresent(.storageObjectCreated)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            StorageObjectCreatedTriggerUpdateRequestType.allCases.map(\.rawValue)
+        )
+        if let value = functionSlug {
             try sdkValidatePattern("function_slug", value, #"^[a-z0-9]{1,20}$"#)
         }
-        if let value = self.name {
+        if let value = name {
             try validateLength("name", value, min: 1, max: 256)
         }
-        if let value = self.functionPath {
+        if let value = functionPath {
             try validateLength("function_path", value, min: 1, max: 2048)
         }
     }
@@ -170,7 +169,7 @@ public struct ScheduleTriggerUpdateRequest: Codable {
         self.functionPath = functionPath
         self.schedule = schedule
         self.enabled = enabled
-            try sdkValidateRawEnum("type", self.type, ScheduleTriggerUpdateRequestType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ScheduleTriggerUpdateRequestType.allCases.map(\.rawValue))
         if let value = self.functionSlug {
             try sdkValidatePattern("function_slug", value, #"^[a-z0-9]{1,20}$"#)
         }
@@ -183,23 +182,23 @@ public struct ScheduleTriggerUpdateRequest: Codable {
     }
 }
 
-extension ScheduleTriggerUpdateRequest {
-    public init(from decoder: Decoder) throws {
+public extension ScheduleTriggerUpdateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.functionSlug = try container.sdkDecodeIfPresent(.functionSlug)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.functionPath = try container.sdkDecodeIfPresent(.functionPath)
-        self.schedule = try container.sdkDecodeIfPresent(.schedule)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-            try sdkValidateRawEnum("type", self.type, ScheduleTriggerUpdateRequestType.allCases.map(\.rawValue))
-        if let value = self.functionSlug {
+        type = try container.sdkDecodeRequired(.type)
+        functionSlug = try container.sdkDecodeIfPresent(.functionSlug)
+        name = try container.sdkDecodeIfPresent(.name)
+        functionPath = try container.sdkDecodeIfPresent(.functionPath)
+        schedule = try container.sdkDecodeIfPresent(.schedule)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        try sdkValidateRawEnum("type", type, ScheduleTriggerUpdateRequestType.allCases.map(\.rawValue))
+        if let value = functionSlug {
             try sdkValidatePattern("function_slug", value, #"^[a-z0-9]{1,20}$"#)
         }
-        if let value = self.name {
+        if let value = name {
             try validateLength("name", value, min: 1, max: 256)
         }
-        if let value = self.functionPath {
+        if let value = functionPath {
             try validateLength("function_path", value, min: 1, max: 2048)
         }
     }

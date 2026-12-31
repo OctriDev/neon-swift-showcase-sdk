@@ -7,15 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthNamespace {
-/// Retrieves the localhost allow setting for the specified branch's Neon Auth integration. When enabled, authentication
-/// flows work from `localhost` without adding it to the redirect URI whitelist.
-    public func getAllowLocalhost(
+public extension AuthNamespace {
+    /// Retrieves the localhost allow setting for the specified branch's Neon Auth integration. When enabled,
+    /// authentication
+    /// flows work from `localhost` without adding it to the redirect URI whitelist.
+    func getAllowLocalhost(
         projectId: String,
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthAllowLocalhostResponse {
-        return try await AuthMethods.getAuthAllowLocalhost(
+        try await AuthMethods.getAuthAllowLocalhost(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -23,15 +24,16 @@ extension AuthNamespace {
         )
     }
 
-/// Updates the localhost allow setting for the specified branch's Neon Auth integration. When enabled, authentication
-/// flows work from `localhost` without adding it to the redirect URI whitelist.
-    public func updateAllowLocalhost(
+    /// Updates the localhost allow setting for the specified branch's Neon Auth integration. When enabled,
+    /// authentication
+    /// flows work from `localhost` without adding it to the redirect URI whitelist.
+    func updateAllowLocalhost(
         projectId: String,
         branchId: String,
         allowLocalhost: Bool,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthAllowLocalhostResponse {
-        return try await AuthMethods.updateAuthAllowLocalhost(
+        try await AuthMethods.updateAuthAllowLocalhost(
             config: config,
             projectId: projectId,
             branchId: branchId,

@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BucketsMethods {
+public extension BucketsMethods {
     /// Deletes the named bucket from the specified branch. **Note**: This endpoint is currently in Beta.
     ///
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
     ///   - bucketName: The bucket name
-    public static func deleteBuckets(
+    static func deleteBuckets(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -35,7 +35,7 @@ extension BucketsMethods {
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
                 "/buckets/",
-                sdkPathParameter("bucket_name", bucketName)
+                sdkPathParameter("bucket_name", bucketName),
             ].joined(),
             config: config,
             decoder: .empty,

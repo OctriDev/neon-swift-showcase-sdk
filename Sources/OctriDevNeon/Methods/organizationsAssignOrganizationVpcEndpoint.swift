@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationsMethods {
+public extension OrganizationsMethods {
     /// Assigns a VPC endpoint to a Neon organization or updates its existing assignment.
     ///
     /// - Parameters:
@@ -16,7 +16,7 @@ extension OrganizationsMethods {
     ///   - vpcEndpointId: The VPC endpoint ID
     ///   - label: Human-readable name for the VPC endpoint assignment, used to
     ///     identify it within the organization.
-    public static func assignOrganizationVpcEndpoint(
+    static func assignOrganizationVpcEndpoint(
         config: ClientConfig,
         orgId: String,
         regionId: String,
@@ -36,7 +36,7 @@ extension OrganizationsMethods {
                 "/vpc/region/",
                 sdkPathParameter("region_id", regionId),
                 "/vpc_endpoints/",
-                sdkPathParameter("vpc_endpoint_id", vpcEndpointId)
+                sdkPathParameter("vpc_endpoint_id", vpcEndpointId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -55,7 +55,7 @@ extension OrganizationsMethods {
     ///   - orgId: The Neon organization ID
     ///   - regionId: The Neon region ID. Azure regions are currently not supported.
     ///   - vpcEndpointId: The VPC endpoint ID
-    public static func deleteOrganizationVpcEndpoint(
+    static func deleteOrganizationVpcEndpoint(
         config: ClientConfig,
         orgId: String,
         regionId: String,
@@ -72,7 +72,7 @@ extension OrganizationsMethods {
                 "/vpc/region/",
                 sdkPathParameter("region_id", regionId),
                 "/vpc_endpoints/",
-                sdkPathParameter("vpc_endpoint_id", vpcEndpointId)
+                sdkPathParameter("vpc_endpoint_id", vpcEndpointId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -89,6 +89,6 @@ struct AssignOrganizationVpcEndpointRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.label, forKey: SdkCodingKey("label"))
+        try keyedContainer.encode(label, forKey: SdkCodingKey("label"))
     }
 }

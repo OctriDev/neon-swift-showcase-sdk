@@ -19,10 +19,10 @@ public struct SnapshotUpdateRequest: Codable {
     }
 }
 
-extension SnapshotUpdateRequest {
-    public init(from decoder: Decoder) throws {
+public extension SnapshotUpdateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.snapshot = try container.sdkDecodeRequired(.snapshot)
+        snapshot = try container.sdkDecodeRequired(.snapshot)
     }
 }
 
@@ -40,10 +40,10 @@ public struct EndpointsOptionalResponse: Codable {
     }
 }
 
-extension EndpointsOptionalResponse {
-    public init(from decoder: Decoder) throws {
+public extension EndpointsOptionalResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.endpoints = try container.sdkDecodeIfPresent(.endpoints)
+        endpoints = try container.sdkDecodeIfPresent(.endpoints)
     }
 }
 
@@ -62,10 +62,10 @@ public struct BackupSchedule: Codable, SdkResource {
     }
 }
 
-extension BackupSchedule {
-    public init(from decoder: Decoder) throws {
+public extension BackupSchedule {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.schedule = try container.sdkDecodeRequired(.schedule)
+        schedule = try container.sdkDecodeRequired(.schedule)
     }
 }
 
@@ -135,28 +135,28 @@ public struct Snapshot: Codable {
         self.manual = manual
         self.fullSize = fullSize
         self.diffSize = diffSize
-            try sdkValidatePattern("id", self.id, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidatePattern("id", self.id, #"^[a-z0-9-]{1,60}$"#)
         if let value = self.sourceBranchId {
             try sdkValidatePattern("source_branch_id", value, #"^[a-z0-9-]{1,60}$"#)
         }
     }
 }
 
-extension Snapshot {
-    public init(from decoder: Decoder) throws {
+public extension Snapshot {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.lsn = try container.sdkDecodeIfPresent(.lsn)
-        self.timestamp = try container.sdkDecodeIfPresent(.timestamp)
-        self.sourceBranchId = try container.sdkDecodeIfPresent(.sourceBranchId)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.manual = try container.sdkDecodeIfPresent(.manual)
-        self.fullSize = try container.sdkDecodeIfPresent(.fullSize)
-        self.diffSize = try container.sdkDecodeIfPresent(.diffSize)
-            try sdkValidatePattern("id", self.id, #"^[a-z0-9-]{1,60}$"#)
-        if let value = self.sourceBranchId {
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        lsn = try container.sdkDecodeIfPresent(.lsn)
+        timestamp = try container.sdkDecodeIfPresent(.timestamp)
+        sourceBranchId = try container.sdkDecodeIfPresent(.sourceBranchId)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        manual = try container.sdkDecodeIfPresent(.manual)
+        fullSize = try container.sdkDecodeIfPresent(.fullSize)
+        diffSize = try container.sdkDecodeIfPresent(.diffSize)
+        try sdkValidatePattern("id", id, #"^[a-z0-9-]{1,60}$"#)
+        if let value = sourceBranchId {
             try sdkValidatePattern("source_branch_id", value, #"^[a-z0-9-]{1,60}$"#)
         }
     }
@@ -236,7 +236,7 @@ public struct BackupScheduleItem: Codable {
                 "retention_seconds",
                 Double(value),
                 min: 3600,
-                max: 3024000,
+                max: 3_024_000,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
@@ -245,15 +245,15 @@ public struct BackupScheduleItem: Codable {
     }
 }
 
-extension BackupScheduleItem {
-    public init(from decoder: Decoder) throws {
+public extension BackupScheduleItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.frequency = try container.sdkDecodeRequired(.frequency)
-        self.hour = try container.sdkDecodeIfPresent(.hour)
-        self.day = try container.sdkDecodeIfPresent(.day)
-        self.month = try container.sdkDecodeIfPresent(.month)
-        self.retentionSeconds = try container.sdkDecodeIfPresent(.retentionSeconds)
-        if let value = self.hour {
+        frequency = try container.sdkDecodeRequired(.frequency)
+        hour = try container.sdkDecodeIfPresent(.hour)
+        day = try container.sdkDecodeIfPresent(.day)
+        month = try container.sdkDecodeIfPresent(.month)
+        retentionSeconds = try container.sdkDecodeIfPresent(.retentionSeconds)
+        if let value = hour {
             try validateRange(
                 "hour",
                 Double(value),
@@ -264,7 +264,7 @@ extension BackupScheduleItem {
                 multipleOf: nil
             )
         }
-        if let value = self.day {
+        if let value = day {
             try validateRange(
                 "day",
                 Double(value),
@@ -275,7 +275,7 @@ extension BackupScheduleItem {
                 multipleOf: nil
             )
         }
-        if let value = self.month {
+        if let value = month {
             try validateRange(
                 "month",
                 Double(value),
@@ -286,12 +286,12 @@ extension BackupScheduleItem {
                 multipleOf: nil
             )
         }
-        if let value = self.retentionSeconds {
+        if let value = retentionSeconds {
             try validateRange(
                 "retention_seconds",
                 Double(value),
                 min: 3600,
-                max: 3024000,
+                max: 3_024_000,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
@@ -329,12 +329,12 @@ public struct RestoreSnapshotResponse: Codable, SdkResource {
     }
 }
 
-extension RestoreSnapshotResponse {
-    public init(from decoder: Decoder) throws {
+public extension RestoreSnapshotResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.branch = try container.sdkDecodeRequired(.branch)
-        self.operations = try container.sdkDecodeRequired(.operations)
-        self.endpoints = try container.sdkDecodeIfPresent(.endpoints)
+        branch = try container.sdkDecodeRequired(.branch)
+        operations = try container.sdkDecodeRequired(.operations)
+        endpoints = try container.sdkDecodeIfPresent(.endpoints)
     }
 }
 
@@ -369,19 +369,19 @@ public struct SnapshotUpdateRequestSnapshot: Codable {
     }
 }
 
-extension SnapshotUpdateRequestSnapshot {
-    public init(from decoder: Decoder) throws {
+public extension SnapshotUpdateRequestSnapshot {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        if let value = self.expiresAt {
+        name = try container.sdkDecodeIfPresent(.name)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        if let value = expiresAt {
             try sdkValidateDateTime("expires_at", sdkWireString(value))
         }
     }
 }
 
-extension SnapshotUpdateRequestSnapshot {
-    public func encode(to encoder: Encoder) throws {
+public extension SnapshotUpdateRequestSnapshot {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(name, forKey: .name)
         try container.encodeIfPresent(expiresAt, forKey: .expiresAt)

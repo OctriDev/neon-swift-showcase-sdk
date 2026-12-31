@@ -60,16 +60,16 @@ public struct NeonAuthPluginConfigs: Codable, SdkResource {
     }
 }
 
-extension NeonAuthPluginConfigs {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthPluginConfigs {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.organization = try container.sdkDecodeIfPresent(.organization)
-        self.magicLink = try container.sdkDecodeIfPresent(.magicLink)
-        self.phoneNumber = try container.sdkDecodeIfPresent(.phoneNumber)
-        self.oauthProvider = try container.sdkDecodeIfPresent(.oauthProvider)
-        self.emailProvider = try container.sdkDecodeIfPresent(.emailProvider)
-        self.emailAndPassword = try container.sdkDecodeIfPresent(.emailAndPassword)
-        self.oauthProviders = try container.sdkDecodeIfPresent(.oauthProviders)
-        self.allowLocalhost = try container.sdkDecodeIfPresent(.allowLocalhost)
+        organization = try container.sdkDecodeIfPresent(.organization)
+        magicLink = try container.sdkDecodeIfPresent(.magicLink)
+        phoneNumber = try container.sdkDecodeIfPresent(.phoneNumber)
+        oauthProvider = try container.sdkDecodeIfPresent(.oauthProvider)
+        emailProvider = try container.sdkDecodeIfPresent(.emailProvider)
+        emailAndPassword = try container.sdkDecodeIfPresent(.emailAndPassword)
+        oauthProviders = try container.sdkDecodeIfPresent(.oauthProviders)
+        allowLocalhost = try container.sdkDecodeIfPresent(.allowLocalhost)
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BucketsMethods {
+public extension BucketsMethods {
     /// Lists objects visible in the named bucket on the specified branch, including those inherited from ancestor
     /// branches. Listing is served by the user's session (no customer S3 credentials required). When `delimiter` is
     /// supplied (typically `/`), keys are collapsed into common prefixes (`folders`) so callers can render a
@@ -24,7 +24,7 @@ extension BucketsMethods {
     ///   - cursor: Opaque pagination cursor returned as `next_cursor` by a previous
     ///     call. Resume listing after the last item of the previous page.
     ///   - limit: Maximum number of items (objects + folders) to return.
-    public static func listBucketsObjects(
+    static func listBucketsObjects(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -41,7 +41,7 @@ extension BucketsMethods {
 
         try validateLength("bucket_name", bucketName, min: 1, max: 255)
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 1000)
         }
 
@@ -54,7 +54,7 @@ extension BucketsMethods {
                 sdkPathParameter("branch_id", branchId),
                 "/buckets/",
                 sdkPathParameter("bucket_name", bucketName),
-                "/objects"
+                "/objects",
             ].joined(),
             config: config,
             query: [
@@ -66,7 +66,8 @@ extension BucketsMethods {
             decoder: .json,
             operationId: "listBucketsObjects",
             options: requestOptions,
-            errors: ["default": GeneralError.self])
+            errors: ["default": GeneralError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -86,7 +87,7 @@ extension BucketsMethods {
     ///   - cursor: Opaque pagination cursor returned as `next_cursor` by a previous
     ///     call. Resume listing after the last item of the previous page.
     ///   - limit: Maximum number of items (objects + folders) to return.
-    public static func listBucketsObjectsPaginated(
+    static func listBucketsObjectsPaginated(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -112,13 +113,13 @@ extension BucketsMethods {
         ) { $0.items }
     }
 
-    public struct ListBucketsObjectsPage {
+    struct ListBucketsObjectsPage {
         public let data: BucketObjectsListResponse
         public let items: [BucketObject]
         public let hasMore: Bool
     }
 
-    public static func listBucketsObjectsPages(
+    static func listBucketsObjectsPages(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -129,7 +130,7 @@ extension BucketsMethods {
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ListBucketsObjectsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = cursor
             while true {
                 let pageResponse = try await listBucketsObjects(
@@ -144,11 +145,17 @@ extension BucketsMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.objects
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.isTruncated && !(pageResponse.nextCursor ?? "").isEmpty
                 pageContinuation.yield(ListBucketsObjectsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextCursor, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextCursor, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

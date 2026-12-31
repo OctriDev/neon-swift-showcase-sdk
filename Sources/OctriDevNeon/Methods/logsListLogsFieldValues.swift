@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension LogsMethods {
-    public struct ListLogsFieldValuesOptions: Codable {
+public extension LogsMethods {
+    struct ListLogsFieldValuesOptions: Codable {
         public var projectId: String
         public var branchId: String
         public var fieldName: String
@@ -60,7 +60,7 @@ extension LogsMethods {
     ///   - limit: Maximum number of distinct values to return. The response sets
     ///     `is_truncated` when this bound, or the server's own scan cap, cut the list
     ///     short.
-    public static func listLogsFieldValues(
+    static func listLogsFieldValues(
         config: ClientConfig,
         options: ListLogsFieldValuesOptions,
         requestOptions: RequestOptions? = nil
@@ -96,7 +96,7 @@ extension LogsMethods {
                 sdkPathParameter("branch_id", options.branchId),
                 "/logs/fields/",
                 sdkPathParameter("field_name", options.fieldName),
-                "/values"
+                "/values",
             ].joined(),
             config: config,
             query: [
@@ -112,8 +112,9 @@ extension LogsMethods {
             errors: [
                 "400": ProjectBranchLogsInvalidQuery.self,
                 "404": ProjectBranchLogsNotAvailable.self,
-                "default": GeneralError.self
-            ])
+                "default": GeneralError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

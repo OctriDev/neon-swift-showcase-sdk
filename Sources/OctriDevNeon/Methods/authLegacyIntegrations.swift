@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthLegacyMethods {
+public extension AuthLegacyMethods {
     /// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth` instead. Removal scheduled for March 1, 2026.
     ///
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func listAuthLegacyIntegrations(
+    static func listAuthLegacyIntegrations(
         config: ClientConfig,
         projectId: String,
         requestOptions: RequestOptions? = nil

@@ -13,11 +13,15 @@ public class BranchNamespace {
         self.config = config
     }
 
-/// Creates a branch in the specified project. No request body is required, but you can specify one to create a compute
-/// endpoint or select a non-default parent branch. By default, the branch is created from the project's default branch
-/// with no compute endpoint, and the branch name is auto-generated. To access the branch, add a `read_write` endpoint.
-/// Each branch supports one read-write endpoint and multiple read-only endpoints. For related information, see [Manage
-/// branches](https://neon.com/docs/manage/branches/).
+    /// Creates a branch in the specified project. No request body is required, but you can specify one to create a
+    /// compute
+    /// endpoint or select a non-default parent branch. By default, the branch is created from the project's default
+    /// branch
+    /// with no compute endpoint, and the branch name is auto-generated. To access the branch, add a `read_write`
+    /// endpoint.
+    /// Each branch supports one read-write endpoint and multiple read-only endpoints. For related information, see
+    /// [Manage
+    /// branches](https://neon.com/docs/manage/branches/).
     public func create(
         projectId: String,
         endpoints: [BranchCreateRequestEndpointOptions]? = nil,
@@ -25,7 +29,7 @@ public class BranchNamespace {
         annotationValue: AnnotationValueData? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateBranchResponse {
-        return try await BranchMethods.createBranch(
+        try await BranchMethods.createBranch(
             config: config,
             projectId: projectId,
             endpoints: endpoints,
@@ -35,10 +39,12 @@ public class BranchNamespace {
         )
     }
 
-/// Retrieves a list of branches for the specified project. Each Neon project has a root branch named `main`. A
-/// `branch_id` value has a `br-` prefix. A project may contain child branches that were branched from `main` or from
-/// another branch. A parent branch is identified by the `parent_id` value, which is the `id` of the parent branch. For
-/// related information, see [Manage branches](https://neon.com/docs/manage/branches/).
+    /// Retrieves a list of branches for the specified project. Each Neon project has a root branch named `main`. A
+    /// `branch_id` value has a `br-` prefix. A project may contain child branches that were branched from `main` or
+    /// from
+    /// another branch. A parent branch is identified by the `parent_id` value, which is the `id` of the parent branch.
+    /// For
+    /// related information, see [Manage branches](https://neon.com/docs/manage/branches/).
     public func list(
         projectId: String,
         search: String? = nil,
@@ -49,7 +55,7 @@ public class BranchNamespace {
         includeDeleted: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListBranchResponse {
-        return try await BranchMethods.listBranch(
+        try await BranchMethods.listBranch(
             config: config,
             projectId: projectId,
             search: search,
@@ -62,10 +68,12 @@ public class BranchNamespace {
         )
     }
 
-/// Creates a branch with anonymized data using PostgreSQL Anonymizer for static masking. Supply `branch_create` to
-/// configure the branch and optionally provide `masking_rules` or set `start_anonymization` to true to apply masking
-/// rules and start anonymization during creation. This endpoint is in beta; the response includes the created branch,
-/// operations, and any endpoints specified in the request.
+    /// Creates a branch with anonymized data using PostgreSQL Anonymizer for static masking. Supply `branch_create` to
+    /// configure the branch and optionally provide `masking_rules` or set `start_anonymization` to true to apply
+    /// masking
+    /// rules and start anonymization during creation. This endpoint is in beta; the response includes the created
+    /// branch,
+    /// operations, and any endpoints specified in the request.
     ///
     /// Creates a new branch with anonymized data using PostgreSQL Anonymizer for static masking. This allows developers
     /// to work with masked production data. Optionally, provide `masking_rules` to set initial masking rules for the
@@ -77,7 +85,7 @@ public class BranchNamespace {
         body: BranchAnonymizedCreateRequest,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateBranchResponse {
-        return try await BranchMethods.createBranchAnonymized(
+        try await BranchMethods.createBranchAnonymized(
             config: config,
             projectId: projectId,
             body: body,
@@ -85,14 +93,15 @@ public class BranchNamespace {
         )
     }
 
-/// Retrieves the total number of branches in the specified project. Supports an optional `search` parameter to count
-/// branches matching a name filter.
+    /// Retrieves the total number of branches in the specified project. Supports an optional `search` parameter to
+    /// count
+    /// branches matching a name filter.
     public func count(
         projectId: String,
         search: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BranchesCountResponse {
-        return try await BranchMethods.countBranch(
+        try await BranchMethods.countBranch(
             config: config,
             projectId: projectId,
             search: search,
@@ -100,16 +109,18 @@ public class BranchNamespace {
         )
     }
 
-/// Retrieves information about the specified branch. A `branch_id` value has a `br-` prefix. Each Neon project is
-/// initially created with a root and default branch named `main`. A project can contain one or more branches. A parent
-/// branch is identified by a `parent_id` value, which is the `id` of the parent branch. For related information, see
-/// [Manage branches](https://neon.com/docs/manage/branches/).
+    /// Retrieves information about the specified branch. A `branch_id` value has a `br-` prefix. Each Neon project is
+    /// initially created with a root and default branch named `main`. A project can contain one or more branches. A
+    /// parent
+    /// branch is identified by a `parent_id` value, which is the `id` of the parent branch. For related information,
+    /// see
+    /// [Manage branches](https://neon.com/docs/manage/branches/).
     public func get(
         projectId: String,
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetBranchResponse {
-        return try await BranchMethods.getBranch(
+        try await BranchMethods.getBranch(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -117,16 +128,17 @@ public class BranchNamespace {
         )
     }
 
-/// Deletes the specified branch from a project and places all compute endpoints into an idle state, breaking existing
-/// client connections. The deletion completes after all operations finish. You cannot delete a project's root or
-/// default branch, or a branch that has a child branch. A project must have at least one branch. For related
-/// information, see [Manage branches](https://neon.com/docs/manage/branches/).
+    /// Deletes the specified branch from a project and places all compute endpoints into an idle state, breaking
+    /// existing
+    /// client connections. The deletion completes after all operations finish. You cannot delete a project's root or
+    /// default branch, or a branch that has a child branch. A project must have at least one branch. For related
+    /// information, see [Manage branches](https://neon.com/docs/manage/branches/).
     public func delete(
         projectId: String,
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BranchOperations {
-        return try await BranchMethods.deleteBranch(
+        try await BranchMethods.deleteBranch(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -134,14 +146,15 @@ public class BranchNamespace {
         )
     }
 
-/// Updates the specified branch. For more information, see [Manage branches](https://neon.com/docs/manage/branches/).
+    /// Updates the specified branch. For more information, see [Manage
+    /// branches](https://neon.com/docs/manage/branches/).
     public func update(
         projectId: String,
         branchId: String,
         branch: BranchUpdateRequestBranch,
         requestOptions: RequestOptions? = nil
     ) async throws -> BranchOperations {
-        return try await BranchMethods.updateBranch(
+        try await BranchMethods.updateBranch(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -150,8 +163,8 @@ public class BranchNamespace {
         )
     }
 
-/// Restores a branch to an earlier state in its own or another branch's history by specifying an LSN or timestamp.
-/// Creates a new branch from the historical state.
+    /// Restores a branch to an earlier state in its own or another branch's history by specifying an LSN or timestamp.
+    /// Creates a new branch from the historical state.
     public func restore(
         projectId: String,
         branchId: String,
@@ -161,7 +174,7 @@ public class BranchNamespace {
         preserveUnderName: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BranchOperations {
-        return try await BranchMethods.restoreBranch(
+        try await BranchMethods.restoreBranch(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -174,10 +187,11 @@ public class BranchNamespace {
     }
 }
 
-extension BranchNamespace {
-/// Retrieves the database schema. Specify `lsn` or `timestamp` (not both) to read at a point in time; omit both to read
-/// from the database's head.
-    public func getSchema(
+public extension BranchNamespace {
+    /// Retrieves the database schema. Specify `lsn` or `timestamp` (not both) to read at a point in time; omit both to
+    /// read
+    /// from the database's head.
+    func getSchema(
         projectId: String,
         branchId: String,
         dbName: String,
@@ -186,7 +200,7 @@ extension BranchNamespace {
         format: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BranchSchemaResponse {
-        return try await BranchMethods.getBranchSchema(
+        try await BranchMethods.getBranchSchema(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -198,26 +212,27 @@ extension BranchNamespace {
         )
     }
 
-/// Compares the schema from the specified database with another branch's schema.
-    public func compareSchema(
+    /// Compares the schema from the specified database with another branch's schema.
+    func compareSchema(
         options: BranchMethods.CompareBranchSchemaOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> BranchSchemaCompareResponse {
-        return try await BranchMethods.compareBranchSchema(
+        try await BranchMethods.compareBranchSchema(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Retrieves the masking rules for the specified anonymized branch. Masking rules define how sensitive data should be
-/// anonymized using PostgreSQL Anonymizer. **Note**: This endpoint is currently in Beta.
-    public func getMaskingRules(
+    /// Retrieves the masking rules for the specified anonymized branch. Masking rules define how sensitive data should
+    /// be
+    /// anonymized using PostgreSQL Anonymizer. **Note**: This endpoint is currently in Beta.
+    func getMaskingRules(
         projectId: String,
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> MaskingRulesResponse {
-        return try await BranchMethods.getMaskingRules(
+        try await BranchMethods.getMaskingRules(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -225,15 +240,15 @@ extension BranchNamespace {
         )
     }
 
-/// Updates the masking rules for the specified anonymized branch. Masking rules define how sensitive data should be
-/// anonymized using PostgreSQL Anonymizer. **Note**: This endpoint is currently in Beta.
-    public func updateMaskingRules(
+    /// Updates the masking rules for the specified anonymized branch. Masking rules define how sensitive data should be
+    /// anonymized using PostgreSQL Anonymizer. **Note**: This endpoint is currently in Beta.
+    func updateMaskingRules(
         projectId: String,
         branchId: String,
         maskingRules: [MaskingRule],
         requestOptions: RequestOptions? = nil
     ) async throws -> MaskingRulesResponse {
-        return try await BranchMethods.updateMaskingRules(
+        try await BranchMethods.updateMaskingRules(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -242,15 +257,16 @@ extension BranchNamespace {
         )
     }
 
-/// Retrieves the current status of an anonymized branch, including its state and progress information. This endpoint
-/// allows you to monitor the anonymization process from initialization through completion. Only anonymized branches
-/// will have status information available. **Note**: This endpoint is currently in Beta.
-    public func getAnonymizedStatus(
+    /// Retrieves the current status of an anonymized branch, including its state and progress information. This
+    /// endpoint
+    /// allows you to monitor the anonymization process from initialization through completion. Only anonymized branches
+    /// will have status information available. **Note**: This endpoint is currently in Beta.
+    func getAnonymizedStatus(
         projectId: String,
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AnonymizedBranchStatusResponse {
-        return try await BranchMethods.getAnonymizedBranchStatus(
+        try await BranchMethods.getAnonymizedBranchStatus(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -258,15 +274,17 @@ extension BranchNamespace {
         )
     }
 
-/// Starts the anonymization process for an anonymized branch that is in the initialized, error, or anonymized state.
-/// This will apply all defined masking rules to anonymize sensitive data in the branch databases. The branch must be an
-/// anonymized branch to start anonymization. **Note**: This endpoint is currently in Beta.
-    public func startAnonymization(
+    /// Starts the anonymization process for an anonymized branch that is in the initialized, error, or anonymized
+    /// state.
+    /// This will apply all defined masking rules to anonymize sensitive data in the branch databases. The branch must
+    /// be an
+    /// anonymized branch to start anonymization. **Note**: This endpoint is currently in Beta.
+    func startAnonymization(
         projectId: String,
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AnonymizedBranchStatusResponse {
-        return try await BranchMethods.startAnonymization(
+        try await BranchMethods.startAnonymization(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -274,14 +292,15 @@ extension BranchNamespace {
         )
     }
 
-/// Sets the specified branch as the project's default branch. The default designation is automatically removed from the
-/// previous default branch. For more information, see [Manage branches](https://neon.com/docs/manage/branches/).
-    public func setDefault(
+    /// Sets the specified branch as the project's default branch. The default designation is automatically removed from
+    /// the
+    /// previous default branch. For more information, see [Manage branches](https://neon.com/docs/manage/branches/).
+    func setDefault(
         projectId: String,
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BranchOperations {
-        return try await BranchMethods.setBranchDefault(
+        try await BranchMethods.setBranchDefault(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -289,23 +308,25 @@ extension BranchNamespace {
         )
     }
 
-/// Finalizes a branch restore from a snapshot, making the restored branch function as the original branch it replaced.
-/// Use this operation only for branches created with `restoreSnapshot` and `finalize_restore` set to `false`; you can
-/// optionally provide a replacement name with `name`. The operation reassigns computes to the restored branch,
-/// restarting them, and renames both branches.
+    /// Finalizes a branch restore from a snapshot, making the restored branch function as the original branch it
+    /// replaced.
+    /// Use this operation only for branches created with `restoreSnapshot` and `finalize_restore` set to `false`; you
+    /// can
+    /// optionally provide a replacement name with `name`. The operation reassigns computes to the restored branch,
+    /// restarting them, and renames both branches.
     ///
     /// Finalize the restore operation for a branch created from a snapshot. This operation updates the branch so it
     /// functions as the original branch it replaced. This includes: - Reassigning any computes from the original branch
     /// to the restored branch (this will restart the computes) - Renaming the restored branch to the original branch's
     /// name - Renaming the original branch so it no longer uses the original name This operation only applies to
     /// branches created using the `restoreSnapshot` endpoint with `finalize_restore: false`.
-    public func finalizeRestore(
+    func finalizeRestore(
         projectId: String,
         branchId: String,
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OperationsResponse {
-        return try await BranchMethods.finalizeRestoreBranch(
+        try await BranchMethods.finalizeRestoreBranch(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -315,15 +336,16 @@ extension BranchNamespace {
     }
 }
 
-extension BranchNamespace {
-/// Retrieves a list of compute endpoints for the specified branch. Neon permits only one read-write compute endpoint
-/// per branch. A branch can have multiple read-only compute endpoints.
-    public func listEndpoints(
+public extension BranchNamespace {
+    /// Retrieves a list of compute endpoints for the specified branch. Neon permits only one read-write compute
+    /// endpoint
+    /// per branch. A branch can have multiple read-only compute endpoints.
+    func listEndpoints(
         projectId: String,
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> EndpointsResponse {
-        return try await BranchMethods.listBranchEndpoints(
+        try await BranchMethods.listBranchEndpoints(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -331,14 +353,14 @@ extension BranchNamespace {
         )
     }
 
-/// Retrieves a list of databases for the specified branch. A branch can have multiple databases. For related
-/// information, see [Manage databases](https://neon.com/docs/manage/databases/).
-    public func listDatabases(
+    /// Retrieves a list of databases for the specified branch. A branch can have multiple databases. For related
+    /// information, see [Manage databases](https://neon.com/docs/manage/databases/).
+    func listDatabases(
         projectId: String,
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DatabasesResponse {
-        return try await BranchMethods.listBranchDatabases(
+        try await BranchMethods.listBranchDatabases(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -346,15 +368,15 @@ extension BranchNamespace {
         )
     }
 
-/// Creates a database in the specified branch. A branch can have multiple databases. For related information, see
-/// [Manage databases](https://neon.com/docs/manage/databases/).
-    public func createDatabase(
+    /// Creates a database in the specified branch. A branch can have multiple databases. For related information, see
+    /// [Manage databases](https://neon.com/docs/manage/databases/).
+    func createDatabase(
         projectId: String,
         branchId: String,
         database: DatabaseCreateRequestDatabase,
         requestOptions: RequestOptions? = nil
     ) async throws -> DatabaseOperations {
-        return try await BranchMethods.createBranchDatabase(
+        try await BranchMethods.createBranchDatabase(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -363,15 +385,15 @@ extension BranchNamespace {
         )
     }
 
-/// Retrieves information about the specified database. For related information, see [Manage
-/// databases](https://neon.com/docs/manage/databases/).
-    public func getDatabase(
+    /// Retrieves information about the specified database. For related information, see [Manage
+    /// databases](https://neon.com/docs/manage/databases/).
+    func getDatabase(
         projectId: String,
         branchId: String,
         databaseName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DatabaseResponse {
-        return try await BranchMethods.getBranchDatabase(
+        try await BranchMethods.getBranchDatabase(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -380,16 +402,16 @@ extension BranchNamespace {
         )
     }
 
-/// Updates the specified database in the branch. For related information, see [Manage
-/// databases](https://neon.com/docs/manage/databases/).
-    public func updateDatabase(
+    /// Updates the specified database in the branch. For related information, see [Manage
+    /// databases](https://neon.com/docs/manage/databases/).
+    func updateDatabase(
         projectId: String,
         branchId: String,
         databaseName: String,
         database: DatabaseUpdateRequestDatabase,
         requestOptions: RequestOptions? = nil
     ) async throws -> DatabaseOperations {
-        return try await BranchMethods.updateBranchDatabase(
+        try await BranchMethods.updateBranchDatabase(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -399,15 +421,15 @@ extension BranchNamespace {
         )
     }
 
-/// Deletes the specified database from the branch. For related information, see [Manage
-/// databases](https://neon.com/docs/manage/databases/).
-    public func deleteDatabase(
+    /// Deletes the specified database from the branch. For related information, see [Manage
+    /// databases](https://neon.com/docs/manage/databases/).
+    func deleteDatabase(
         projectId: String,
         branchId: String,
         databaseName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DatabaseOperations {
-        return try await BranchMethods.deleteBranchDatabase(
+        try await BranchMethods.deleteBranchDatabase(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -416,14 +438,14 @@ extension BranchNamespace {
         )
     }
 
-/// Retrieves a list of Postgres roles from the specified branch. For related information, see [Manage
-/// roles](https://neon.com/docs/manage/roles/).
-    public func listRoles(
+    /// Retrieves a list of Postgres roles from the specified branch. For related information, see [Manage
+    /// roles](https://neon.com/docs/manage/roles/).
+    func listRoles(
         projectId: String,
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RolesResponse {
-        return try await BranchMethods.listBranchRoles(
+        try await BranchMethods.listBranchRoles(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -431,16 +453,18 @@ extension BranchNamespace {
         )
     }
 
-/// Creates a Postgres role in the specified branch. For related information, see [Manage
-/// roles](https://neon.com/docs/manage/roles/). Connections established to the active compute endpoint will be dropped.
-/// If the compute endpoint is idle, the endpoint becomes active for a short period of time and is suspended afterward.
-    public func createRole(
+    /// Creates a Postgres role in the specified branch. For related information, see [Manage
+    /// roles](https://neon.com/docs/manage/roles/). Connections established to the active compute endpoint will be
+    /// dropped.
+    /// If the compute endpoint is idle, the endpoint becomes active for a short period of time and is suspended
+    /// afterward.
+    func createRole(
         projectId: String,
         branchId: String,
         role: RoleCreateRequestRole,
         requestOptions: RequestOptions? = nil
     ) async throws -> RoleOperations {
-        return try await BranchMethods.createBranchRole(
+        try await BranchMethods.createBranchRole(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -450,16 +474,16 @@ extension BranchNamespace {
     }
 }
 
-extension BranchNamespace {
-/// Retrieves details about the specified role. In Neon, the terms "role" and "user" are synonymous. For related
-/// information, see [Manage roles](https://neon.com/docs/manage/roles/).
-    public func getRole(
+public extension BranchNamespace {
+    /// Retrieves details about the specified role. In Neon, the terms "role" and "user" are synonymous. For related
+    /// information, see [Manage roles](https://neon.com/docs/manage/roles/).
+    func getRole(
         projectId: String,
         branchId: String,
         roleName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RoleResponse {
-        return try await BranchMethods.getBranchRole(
+        try await BranchMethods.getBranchRole(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -468,15 +492,15 @@ extension BranchNamespace {
         )
     }
 
-/// Deletes the specified Postgres role from the branch. For related information, see [Manage
-/// roles](https://neon.com/docs/manage/roles/).
-    public func deleteRole(
+    /// Deletes the specified Postgres role from the branch. For related information, see [Manage
+    /// roles](https://neon.com/docs/manage/roles/).
+    func deleteRole(
         projectId: String,
         branchId: String,
         roleName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RoleOperations {
-        return try await BranchMethods.deleteBranchRole(
+        try await BranchMethods.deleteBranchRole(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -485,15 +509,15 @@ extension BranchNamespace {
         )
     }
 
-/// Retrieves the password for the specified Postgres role, if possible. For related information, see [Manage
-/// roles](https://neon.com/docs/manage/roles/).
-    public func getRolePassword(
+    /// Retrieves the password for the specified Postgres role, if possible. For related information, see [Manage
+    /// roles](https://neon.com/docs/manage/roles/).
+    func getRolePassword(
         projectId: String,
         branchId: String,
         roleName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RolePasswordResponse {
-        return try await BranchMethods.getBranchRolePassword(
+        try await BranchMethods.getBranchRolePassword(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -502,17 +526,18 @@ extension BranchNamespace {
         )
     }
 
-/// Resets the password for the specified Postgres role. Returns a new password and operations. The new password is
-/// ready to use when the last operation finishes. The old password remains valid until last operation finishes.
-/// Connections to the compute endpoint are dropped. If idle, the compute endpoint becomes active for a short period of
-/// time. For related information, see [Manage roles](https://neon.com/docs/manage/roles/).
-    public func resetRolePassword(
+    /// Resets the password for the specified Postgres role. Returns a new password and operations. The new password is
+    /// ready to use when the last operation finishes. The old password remains valid until last operation finishes.
+    /// Connections to the compute endpoint are dropped. If idle, the compute endpoint becomes active for a short period
+    /// of
+    /// time. For related information, see [Manage roles](https://neon.com/docs/manage/roles/).
+    func resetRolePassword(
         projectId: String,
         branchId: String,
         roleName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RoleOperations {
-        return try await BranchMethods.resetBranchRolePassword(
+        try await BranchMethods.resetBranchRolePassword(
             config: config,
             projectId: projectId,
             branchId: branchId,

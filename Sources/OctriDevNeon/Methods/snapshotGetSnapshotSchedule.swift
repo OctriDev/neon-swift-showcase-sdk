@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SnapshotMethods {
+public extension SnapshotMethods {
     /// Returns the backup schedule for the specified branch, including the configured snapshot frequencies.
     ///
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The branch ID
-    public static func getSnapshotSchedule(
+    static func getSnapshotSchedule(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -30,7 +30,7 @@ extension SnapshotMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/backup_schedule"
+                "/backup_schedule",
             ].joined(),
             config: config,
             decoder: .json,
@@ -49,7 +49,7 @@ extension SnapshotMethods {
     ///   - branchId: The branch ID
     ///   - schedule: List of schedule entries defining the backup frequency. At least
     ///     one entry is required.
-    public static func setSnapshotSchedule(
+    static func setSnapshotSchedule(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -69,7 +69,7 @@ extension SnapshotMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/backup_schedule"
+                "/backup_schedule",
             ].joined(),
             config: config,
             body: requestBody,
@@ -87,6 +87,6 @@ struct SetSnapshotScheduleRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.schedule, forKey: SdkCodingKey("schedule"))
+        try keyedContainer.encode(schedule, forKey: SdkCodingKey("schedule"))
     }
 }

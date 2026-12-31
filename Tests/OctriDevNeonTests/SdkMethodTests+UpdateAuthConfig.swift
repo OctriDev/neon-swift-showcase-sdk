@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateAuthConfig")
         let actual = try await client.auth.updateConfig(
-                    projectId: "a",
-                    branchId: "a",
-                    name: "Example Name"
-                )
+            projectId: "a",
+            branchId: "a",
+            name: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("updateAuthConfig", "418")
         await example.expectError(418) {
-        try await client.auth.updateConfig(
-                    projectId: "a",
-                    branchId: "a",
-                    name: "Example Name"
-                )
+            try await client.auth.updateConfig(
+                projectId: "a",
+                branchId: "a",
+                name: "Example Name"
+            )
         }
     }
 }

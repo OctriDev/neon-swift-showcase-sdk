@@ -50,21 +50,21 @@ public struct NeonAuthOAuthClientUpdateRequest: Codable {
     }
 }
 
-extension NeonAuthOAuthClientUpdateRequest {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthOAuthClientUpdateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.redirectUris = try container.sdkDecodeIfPresent(.redirectUris)
-        self.skipConsent = try container.sdkDecodeIfPresent(.skipConsent)
-        self.disabled = try container.sdkDecodeIfPresent(.disabled)
-        self.resources = try container.sdkDecodeIfPresent(.resources)
-        if let value = self.name {
+        name = try container.sdkDecodeIfPresent(.name)
+        redirectUris = try container.sdkDecodeIfPresent(.redirectUris)
+        skipConsent = try container.sdkDecodeIfPresent(.skipConsent)
+        disabled = try container.sdkDecodeIfPresent(.disabled)
+        resources = try container.sdkDecodeIfPresent(.resources)
+        if let value = name {
             try validateLength("name", value, min: 1, max: 100)
         }
-        if let value = self.redirectUris {
+        if let value = redirectUris {
             try validateItems("redirect_uris", value, min: nil, max: 10)
         }
-        if let value = self.resources {
+        if let value = resources {
             try validateItems("resources", value, min: nil, max: 11)
         }
     }

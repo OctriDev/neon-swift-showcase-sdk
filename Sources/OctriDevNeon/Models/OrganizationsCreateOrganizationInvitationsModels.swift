@@ -22,18 +22,18 @@ public struct OrganizationInviteCreateRequest: Codable {
     public init(email: String, role: MemberRole) throws {
         self.email = email
         self.role = role
-            try validateLength("email", self.email, min: 1, max: 256)
-            try sdkValidateEmail("email", self.email)
+        try validateLength("email", self.email, min: 1, max: 256)
+        try sdkValidateEmail("email", self.email)
     }
 }
 
-extension OrganizationInviteCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationInviteCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.role = try container.sdkDecodeRequired(.role)
-            try validateLength("email", self.email, min: 1, max: 256)
-            try sdkValidateEmail("email", self.email)
+        email = try container.sdkDecodeRequired(.email)
+        role = try container.sdkDecodeRequired(.role)
+        try validateLength("email", email, min: 1, max: 256)
+        try sdkValidateEmail("email", email)
     }
 }
 
@@ -51,9 +51,9 @@ public struct OrganizationInvitesCreateRequest: Codable {
     }
 }
 
-extension OrganizationInvitesCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationInvitesCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.invitations = try container.sdkDecodeRequired(.invitations)
+        invitations = try container.sdkDecodeRequired(.invitations)
     }
 }

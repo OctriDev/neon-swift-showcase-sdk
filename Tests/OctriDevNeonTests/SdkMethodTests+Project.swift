@@ -9,21 +9,21 @@ extension SdkMethodTests {
     func testAcceptProjectTransferRequest() async throws {
         let client = try mockClient()
         _ = try await client.project.acceptTransferRequest(
-                    projectId: "a",
-                    requestId: "a",
-                    orgId: "org-cool-darkness-12345678"
-                )
+            projectId: "a",
+            requestId: "a",
+            orgId: "org-cool-darkness-12345678"
+        )
     }
 
     func testAcceptProjectTransferRequest406() async throws {
         let client = try mockClient(answering: 406)
         let example = try MethodExample("acceptProjectTransferRequest", "406")
         await example.expectError(406) {
-        try await client.project.acceptTransferRequest(
-                    projectId: "a",
-                    requestId: "a",
-                    orgId: "org-cool-darkness-12345678"
-                )
+            try await client.project.acceptTransferRequest(
+                projectId: "a",
+                requestId: "a",
+                orgId: "org-cool-darkness-12345678"
+            )
         }
     }
 
@@ -31,14 +31,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("addProjectJWKS")
         let actual = try await client.project.addJwks(
-                    projectId: "a",
-                    jwksUrl: "https://example.com",
-                    providerName: "Example Name",
-                    branchId: "a",
-                    jwtAudience: "jwt_audience",
-                    roleNames: ["Example Name"],
-                    skipRoleCreation: false
-                )
+            projectId: "a",
+            jwksUrl: "https://example.com",
+            providerName: "Example Name",
+            branchId: "a",
+            jwtAudience: "jwt_audience",
+            roleNames: ["Example Name"],
+            skipRoleCreation: false
+        )
         try example.expect(actual)
     }
 
@@ -46,36 +46,36 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("addProjectJWKS", "418")
         await example.expectError(418) {
-        try await client.project.addJwks(
-                    projectId: "a",
-                    jwksUrl: "https://example.com",
-                    providerName: "Example Name",
-                    branchId: "a",
-                    jwtAudience: "jwt_audience",
-                    roleNames: ["Example Name"],
-                    skipRoleCreation: false
-                )
+            try await client.project.addJwks(
+                projectId: "a",
+                jwksUrl: "https://example.com",
+                providerName: "Example Name",
+                branchId: "a",
+                jwtAudience: "jwt_audience",
+                roleNames: ["Example Name"],
+                skipRoleCreation: false
+            )
         }
     }
 
     func testAssignProjectVpcEndpoint() async throws {
         let client = try mockClient()
         _ = try await client.project.assignVpcEndpoint(
-                    projectId: "a",
-                    vpcEndpointId: "vpc_endpoint-1",
-                    label: "label"
-                )
+            projectId: "a",
+            vpcEndpointId: "vpc_endpoint-1",
+            label: "label"
+        )
     }
 
     func testAssignProjectVpcEndpoint418() async throws {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("assignProjectVPCEndpoint", "418")
         await example.expectError(418) {
-        try await client.project.assignVpcEndpoint(
-                    projectId: "a",
-                    vpcEndpointId: "vpc_endpoint-1",
-                    label: "label"
-                )
+            try await client.project.assignVpcEndpoint(
+                projectId: "a",
+                vpcEndpointId: "vpc_endpoint-1",
+                label: "label"
+            )
         }
     }
 
@@ -83,8 +83,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createProject")
         let actual = try await client.project.create(
-                    project: example.argument("project")
-                )
+            project: example.argument("project")
+        )
         try example.expect(actual)
     }
 
@@ -92,9 +92,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("createProject", "418")
         await example.expectError(418) {
-        try await client.project.create(
-                    project: example.argument("project")
-                )
+            try await client.project.create(
+                project: example.argument("project")
+            )
         }
     }
 
@@ -102,9 +102,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createProjectTransferRequest")
         let actual = try await client.project.createTransferRequest(
-                    projectId: "a",
-                    ttlSeconds: 86400
-                )
+            projectId: "a",
+            ttlSeconds: 86400
+        )
         try example.expect(actual)
     }
 
@@ -112,10 +112,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("createProjectTransferRequest", "418")
         await example.expectError(418) {
-        try await client.project.createTransferRequest(
-                    projectId: "a",
-                    ttlSeconds: 86400
-                )
+            try await client.project.createTransferRequest(
+                projectId: "a",
+                ttlSeconds: 86400
+            )
         }
     }
 
@@ -123,8 +123,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteProject")
         let actual = try await client.project.delete(
-                    projectId: "a"
-                )
+            projectId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -132,9 +132,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("deleteProject", "418")
         await example.expectError(418) {
-        try await client.project.delete(
-                    projectId: "a"
-                )
+            try await client.project.delete(
+                projectId: "a"
+            )
         }
     }
 
@@ -142,9 +142,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteProjectJWKS")
         let actual = try await client.project.deleteJwks(
-                    projectId: "a",
-                    jwksId: "jwks-1"
-                )
+            projectId: "a",
+            jwksId: "jwks-1"
+        )
         try example.expect(actual)
     }
 
@@ -152,29 +152,29 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("deleteProjectJWKS", "418")
         await example.expectError(418) {
-        try await client.project.deleteJwks(
-                    projectId: "a",
-                    jwksId: "jwks-1"
-                )
+            try await client.project.deleteJwks(
+                projectId: "a",
+                jwksId: "jwks-1"
+            )
         }
     }
 
     func testDeleteProjectVpcEndpoint() async throws {
         let client = try mockClient()
         _ = try await client.project.deleteVpcEndpoint(
-                    projectId: "a",
-                    vpcEndpointId: "vpc_endpoint-1"
-                )
+            projectId: "a",
+            vpcEndpointId: "vpc_endpoint-1"
+        )
     }
 
     func testDeleteProjectVpcEndpoint418() async throws {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("deleteProjectVPCEndpoint", "418")
         await example.expectError(418) {
-        try await client.project.deleteVpcEndpoint(
-                    projectId: "a",
-                    vpcEndpointId: "vpc_endpoint-1"
-                )
+            try await client.project.deleteVpcEndpoint(
+                projectId: "a",
+                vpcEndpointId: "vpc_endpoint-1"
+            )
         }
     }
 
@@ -182,8 +182,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getAvailablePreloadLibraries")
         let actual = try await client.project.getAvailablePreloadLibraries(
-                    projectId: "a"
-                )
+            projectId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -191,9 +191,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("getAvailablePreloadLibraries", "418")
         await example.expectError(418) {
-        try await client.project.getAvailablePreloadLibraries(
-                    projectId: "a"
-                )
+            try await client.project.getAvailablePreloadLibraries(
+                projectId: "a"
+            )
         }
     }
 
@@ -201,13 +201,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getConnectionURI")
         let actual = try await client.project.getConnectionUri(
-                    projectId: "a",
-                    databaseName: "Example Name",
-                    roleName: "Example Name",
-                    branchId: "a",
-                    endpointId: "a",
-                    pooled: false
-                )
+            projectId: "a",
+            databaseName: "Example Name",
+            roleName: "Example Name",
+            branchId: "a",
+            endpointId: "a",
+            pooled: false
+        )
         try example.expect(actual)
     }
 
@@ -215,14 +215,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("getConnectionURI", "418")
         await example.expectError(418) {
-        try await client.project.getConnectionUri(
-                    projectId: "a",
-                    databaseName: "Example Name",
-                    roleName: "Example Name",
-                    branchId: "a",
-                    endpointId: "a",
-                    pooled: false
-                )
+            try await client.project.getConnectionUri(
+                projectId: "a",
+                databaseName: "Example Name",
+                roleName: "Example Name",
+                branchId: "a",
+                endpointId: "a",
+                pooled: false
+            )
         }
     }
 
@@ -230,8 +230,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getProject")
         let actual = try await client.project.get(
-                    projectId: "a"
-                )
+            projectId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -239,9 +239,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("getProject", "418")
         await example.expectError(418) {
-        try await client.project.get(
-                    projectId: "a"
-                )
+            try await client.project.get(
+                projectId: "a"
+            )
         }
     }
 
@@ -249,12 +249,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getProjectAdvisorSecurityIssues")
         let actual = try await client.project.getAdvisorSecurityIssues(
-                    projectId: "a",
-                    branchId: "a",
-                    databaseName: "Example Name",
-                    category: example.argument("category"),
-                    minSeverity: example.argument("minSeverity")
-                )
+            projectId: "a",
+            branchId: "a",
+            databaseName: "Example Name",
+            category: example.argument("category"),
+            minSeverity: example.argument("minSeverity")
+        )
         try example.expect(actual)
     }
 
@@ -262,13 +262,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("getProjectAdvisorSecurityIssues", "418")
         await example.expectError(418) {
-        try await client.project.getAdvisorSecurityIssues(
-                    projectId: "a",
-                    branchId: "a",
-                    databaseName: "Example Name",
-                    category: example.argument("category"),
-                    minSeverity: example.argument("minSeverity")
-                )
+            try await client.project.getAdvisorSecurityIssues(
+                projectId: "a",
+                branchId: "a",
+                databaseName: "Example Name",
+                category: example.argument("category"),
+                minSeverity: example.argument("minSeverity")
+            )
         }
     }
 
@@ -276,8 +276,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getProjectJWKS")
         let actual = try await client.project.getJwks(
-                    projectId: "a"
-                )
+            projectId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -285,9 +285,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("getProjectJWKS", "418")
         await example.expectError(418) {
-        try await client.project.getJwks(
-                    projectId: "a"
-                )
+            try await client.project.getJwks(
+                projectId: "a"
+            )
         }
     }
 
@@ -295,9 +295,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("grantProjectPermission")
         let actual = try await client.project.grantPermission(
-                    projectId: "a",
-                    email: "user@example.com"
-                )
+            projectId: "a",
+            email: "user@example.com"
+        )
         try example.expect(actual)
     }
 
@@ -305,10 +305,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("grantProjectPermission", "418")
         await example.expectError(418) {
-        try await client.project.grantPermission(
-                    projectId: "a",
-                    email: "user@example.com"
-                )
+            try await client.project.grantPermission(
+                projectId: "a",
+                email: "user@example.com"
+            )
         }
     }
 
@@ -316,10 +316,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listProjectMembers")
         let actual = try await client.project.listMembers(
-                    projectId: "a",
-                    cursor: "cursor",
-                    limit: 1
-                )
+            projectId: "a",
+            cursor: "cursor",
+            limit: 1
+        )
         try example.expect(actual)
     }
 
@@ -327,11 +327,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("listProjectMembers", "418")
         await example.expectError(418) {
-        try await client.project.listMembers(
-                    projectId: "a",
-                    cursor: "cursor",
-                    limit: 1
-                )
+            try await client.project.listMembers(
+                projectId: "a",
+                cursor: "cursor",
+                limit: 1
+            )
         }
     }
 
@@ -339,8 +339,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listProjectPermissions")
         let actual = try await client.project.listPermissions(
-                    projectId: "a"
-                )
+            projectId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -348,9 +348,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("listProjectPermissions", "418")
         await example.expectError(418) {
-        try await client.project.listPermissions(
-                    projectId: "a"
-                )
+            try await client.project.listPermissions(
+                projectId: "a"
+            )
         }
     }
 
@@ -358,13 +358,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listProjects")
         let actual = try await client.project.list(
-                    cursor: "cursor",
-                    limit: 10,
-                    search: "search",
-                    orgId: "a",
-                    timeout: 100,
-                    recoverable: false
-                )
+            cursor: "cursor",
+            limit: 10,
+            search: "search",
+            orgId: "a",
+            timeout: 100,
+            recoverable: false
+        )
         try example.expect(actual)
     }
 
@@ -372,14 +372,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("listProjects", "418")
         await example.expectError(418) {
-        try await client.project.list(
-                    cursor: "cursor",
-                    limit: 10,
-                    search: "search",
-                    orgId: "a",
-                    timeout: 100,
-                    recoverable: false
-                )
+            try await client.project.list(
+                cursor: "cursor",
+                limit: 10,
+                search: "search",
+                orgId: "a",
+                timeout: 100,
+                recoverable: false
+            )
         }
     }
 
@@ -387,8 +387,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listProjectVPCEndpoints")
         let actual = try await client.project.listVpcEndpoints(
-                    projectId: "a"
-                )
+            projectId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -396,9 +396,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("listProjectVPCEndpoints", "418")
         await example.expectError(418) {
-        try await client.project.listVpcEndpoints(
-                    projectId: "a"
-                )
+            try await client.project.listVpcEndpoints(
+                projectId: "a"
+            )
         }
     }
 
@@ -406,11 +406,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listSharedProjects")
         let actual = try await client.project.listShared(
-                    cursor: "cursor",
-                    limit: 10,
-                    search: "search",
-                    timeout: 100
-                )
+            cursor: "cursor",
+            limit: 10,
+            search: "search",
+            timeout: 100
+        )
         try example.expect(actual)
     }
 
@@ -418,12 +418,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("listSharedProjects", "418")
         await example.expectError(418) {
-        try await client.project.listShared(
-                    cursor: "cursor",
-                    limit: 10,
-                    search: "search",
-                    timeout: 100
-                )
+            try await client.project.listShared(
+                cursor: "cursor",
+                limit: 10,
+                search: "search",
+                timeout: 100
+            )
         }
     }
 
@@ -431,8 +431,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("recoverProject")
         let actual = try await client.project.recover(
-                    projectId: "a"
-                )
+            projectId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -440,9 +440,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("recoverProject", "418")
         await example.expectError(418) {
-        try await client.project.recover(
-                    projectId: "a"
-                )
+            try await client.project.recover(
+                projectId: "a"
+            )
         }
     }
 
@@ -450,10 +450,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("removeProjectMemberRole")
         let actual = try await client.project.removeMemberRole(
-                    projectId: "a",
-                    memberId: "00000000-0000-4000-8000-000000000000",
-                    confirmSelfLockout: false
-                )
+            projectId: "a",
+            memberId: "00000000-0000-4000-8000-000000000000",
+            confirmSelfLockout: false
+        )
         try example.expect(actual)
     }
 
@@ -461,11 +461,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("removeProjectMemberRole", "418")
         await example.expectError(418) {
-        try await client.project.removeMemberRole(
-                    projectId: "a",
-                    memberId: "00000000-0000-4000-8000-000000000000",
-                    confirmSelfLockout: false
-                )
+            try await client.project.removeMemberRole(
+                projectId: "a",
+                memberId: "00000000-0000-4000-8000-000000000000",
+                confirmSelfLockout: false
+            )
         }
     }
 
@@ -473,9 +473,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("revokeProjectPermission")
         let actual = try await client.project.revokePermission(
-                    projectId: "a",
-                    permissionId: "permission-1"
-                )
+            projectId: "a",
+            permissionId: "permission-1"
+        )
         try example.expect(actual)
     }
 
@@ -483,10 +483,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("revokeProjectPermission", "418")
         await example.expectError(418) {
-        try await client.project.revokePermission(
-                    projectId: "a",
-                    permissionId: "permission-1"
-                )
+            try await client.project.revokePermission(
+                projectId: "a",
+                permissionId: "permission-1"
+            )
         }
     }
 
@@ -494,11 +494,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("setProjectMemberRole")
         let actual = try await client.project.setMemberRole(
-                    projectId: "a",
-                    memberId: "00000000-0000-4000-8000-000000000000",
-                    role: example.argument("role"),
-                    confirmSelfDemotion: false
-                )
+            projectId: "a",
+            memberId: "00000000-0000-4000-8000-000000000000",
+            role: example.argument("role"),
+            confirmSelfDemotion: false
+        )
         try example.expect(actual)
     }
 
@@ -506,12 +506,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("setProjectMemberRole", "418")
         await example.expectError(418) {
-        try await client.project.setMemberRole(
-                    projectId: "a",
-                    memberId: "00000000-0000-4000-8000-000000000000",
-                    role: example.argument("role"),
-                    confirmSelfDemotion: false
-                )
+            try await client.project.setMemberRole(
+                projectId: "a",
+                memberId: "00000000-0000-4000-8000-000000000000",
+                role: example.argument("role"),
+                confirmSelfDemotion: false
+            )
         }
     }
 
@@ -519,9 +519,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateProject")
         let actual = try await client.project.update(
-                    projectId: "a",
-                    project: example.argument("project")
-                )
+            projectId: "a",
+            project: example.argument("project")
+        )
         try example.expect(actual)
     }
 
@@ -529,10 +529,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("updateProject", "418")
         await example.expectError(418) {
-        try await client.project.update(
-                    projectId: "a",
-                    project: example.argument("project")
-                )
+            try await client.project.update(
+                projectId: "a",
+                project: example.argument("project")
+            )
         }
     }
 }

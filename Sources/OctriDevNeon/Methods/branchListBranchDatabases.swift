@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BranchMethods {
+public extension BranchMethods {
     /// Retrieves a list of databases for the specified branch. A branch can have multiple databases. For related
     /// information, see [Manage databases](https://neon.com/docs/manage/databases/).
     ///
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The branch ID
-    public static func listBranchDatabases(
+    static func listBranchDatabases(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -31,7 +31,7 @@ extension BranchMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/databases"
+                "/databases",
             ].joined(),
             config: config,
             decoder: .json,
@@ -49,7 +49,7 @@ extension BranchMethods {
     ///   - projectId: The Neon project ID
     ///   - branchId: The branch ID
     ///   - database: Configuration for the new Postgres database.
-    public static func createBranchDatabase(
+    static func createBranchDatabase(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -69,7 +69,7 @@ extension BranchMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/databases"
+                "/databases",
             ].joined(),
             config: config,
             body: requestBody,
@@ -87,6 +87,6 @@ struct CreateBranchDatabaseRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.database, forKey: SdkCodingKey("database"))
+        try keyedContainer.encode(database, forKey: SdkCodingKey("database"))
     }
 }

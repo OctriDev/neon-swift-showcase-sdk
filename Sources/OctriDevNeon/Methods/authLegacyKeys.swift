@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthLegacyMethods {
+public extension AuthLegacyMethods {
     /// Generates SDK or API Keys for the auth provider. These might be called different things depending on the auth
     /// provider you're using, but are generally used for setting up the frontend and backend SDKs.
     ///
@@ -17,7 +17,7 @@ extension AuthLegacyMethods {
     ///     configuration. `better_auth` integrates with Better Auth (the current,
     ///     recommended provider). `stack` integrates with Stack Auth (deprecated).
     ///     `mock` is a simulated provider for local development and testing only.
-    public static func createAuthLegacyProviderSdkKeys(
+    static func createAuthLegacyProviderSdkKeys(
         config: ClientConfig,
         projectId: String,
         authProvider: NeonAuthSupportedAuthProvider,
@@ -47,7 +47,7 @@ struct CreateAuthLegacyProviderSdkKeysRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.projectId, forKey: SdkCodingKey("project_id"))
-        try keyedContainer.encode(self.authProvider, forKey: SdkCodingKey("auth_provider"))
+        try keyedContainer.encode(projectId, forKey: SdkCodingKey("project_id"))
+        try keyedContainer.encode(authProvider, forKey: SdkCodingKey("auth_provider"))
     }
 }

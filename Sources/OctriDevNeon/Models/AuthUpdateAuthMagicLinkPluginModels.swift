@@ -38,13 +38,13 @@ public struct NeonAuthMagicLinkConfigUpdate: Codable {
     }
 }
 
-extension NeonAuthMagicLinkConfigUpdate {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthMagicLinkConfigUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-        self.expiresIn = try container.sdkDecodeIfPresent(.expiresIn)
-        self.disableSignUp = try container.sdkDecodeIfPresent(.disableSignUp)
-        if let value = self.expiresIn {
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        expiresIn = try container.sdkDecodeIfPresent(.expiresIn)
+        disableSignUp = try container.sdkDecodeIfPresent(.disableSignUp)
+        if let value = expiresIn {
             try validateRange(
                 "expires_in",
                 Double(value),

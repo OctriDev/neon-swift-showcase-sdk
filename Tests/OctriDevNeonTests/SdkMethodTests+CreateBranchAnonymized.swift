@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createBranchAnonymized")
         let actual = try await client.branch.createAnonymized(
-                    projectId: "a",
-                    body: example.argument("body")
-                )
+            projectId: "a",
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("createBranchAnonymized", "418")
         await example.expectError(418) {
-        try await client.branch.createAnonymized(
-                    projectId: "a",
-                    body: example.argument("body")
-                )
+            try await client.branch.createAnonymized(
+                projectId: "a",
+                body: example.argument("body")
+            )
         }
     }
 }

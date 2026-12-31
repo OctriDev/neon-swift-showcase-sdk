@@ -19,30 +19,30 @@ public struct SpendingLimitUpdateRequest: Codable {
 
     public init(spendingLimitCents: Int) throws {
         self.spendingLimitCents = spendingLimitCents
-            try validateRange(
-                "spending_limit_cents",
-                Double(self.spendingLimitCents),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "spending_limit_cents",
+            Double(self.spendingLimitCents),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension SpendingLimitUpdateRequest {
-    public init(from decoder: Decoder) throws {
+public extension SpendingLimitUpdateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.spendingLimitCents = try container.sdkDecodeRequired(.spendingLimitCents)
-            try validateRange(
-                "spending_limit_cents",
-                Double(self.spendingLimitCents),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        spendingLimitCents = try container.sdkDecodeRequired(.spendingLimitCents)
+        try validateRange(
+            "spending_limit_cents",
+            Double(spendingLimitCents),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }

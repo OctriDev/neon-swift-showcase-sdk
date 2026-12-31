@@ -9,7 +9,7 @@ import Foundation
 
 public enum EndpointMethods {}
 
-extension EndpointMethods {
+public extension EndpointMethods {
     /// Creates a compute endpoint for the specified branch. A compute endpoint is a Neon compute instance. There is a
     /// maximum of one read-write compute endpoint per branch. If the specified branch already has a read-write compute
     /// endpoint, the operation fails. A branch can have multiple read-only compute endpoints. For more information
@@ -18,7 +18,7 @@ extension EndpointMethods {
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - endpoint: Configuration for the compute endpoint to create.
-    public static func createEndpoint(
+    static func createEndpoint(
         config: ClientConfig,
         projectId: String,
         endpoint: EndpointCreateRequestEndpoint,
@@ -46,7 +46,7 @@ extension EndpointMethods {
     ///
     /// - Parameters:
     ///   - projectId: The Neon project ID
-    public static func listEndpoint(
+    static func listEndpoint(
         config: ClientConfig,
         projectId: String,
         requestOptions: RequestOptions? = nil
@@ -72,7 +72,7 @@ extension EndpointMethods {
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - endpointId: The endpoint ID
-    public static func getEndpoint(
+    static func getEndpoint(
         config: ClientConfig,
         projectId: String,
         endpointId: String,
@@ -88,7 +88,7 @@ extension EndpointMethods {
                 "/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/endpoints/",
-                sdkPathParameter("endpoint_id", endpointId)
+                sdkPathParameter("endpoint_id", endpointId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -105,6 +105,6 @@ struct CreateEndpointRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.endpoint, forKey: SdkCodingKey("endpoint"))
+        try keyedContainer.encode(endpoint, forKey: SdkCodingKey("endpoint"))
     }
 }

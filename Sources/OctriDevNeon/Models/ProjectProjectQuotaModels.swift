@@ -103,15 +103,15 @@ public struct ProjectQuota: Codable {
     }
 }
 
-extension ProjectQuota {
-    public init(from decoder: Decoder) throws {
+public extension ProjectQuota {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.activeTimeSeconds = try container.sdkDecodeIfPresent(.activeTimeSeconds)
-        self.computeTimeSeconds = try container.sdkDecodeIfPresent(.computeTimeSeconds)
-        self.writtenDataBytes = try container.sdkDecodeIfPresent(.writtenDataBytes)
-        self.dataTransferBytes = try container.sdkDecodeIfPresent(.dataTransferBytes)
-        self.logicalSizeBytes = try container.sdkDecodeIfPresent(.logicalSizeBytes)
-        if let value = self.activeTimeSeconds {
+        activeTimeSeconds = try container.sdkDecodeIfPresent(.activeTimeSeconds)
+        computeTimeSeconds = try container.sdkDecodeIfPresent(.computeTimeSeconds)
+        writtenDataBytes = try container.sdkDecodeIfPresent(.writtenDataBytes)
+        dataTransferBytes = try container.sdkDecodeIfPresent(.dataTransferBytes)
+        logicalSizeBytes = try container.sdkDecodeIfPresent(.logicalSizeBytes)
+        if let value = activeTimeSeconds {
             try validateRange(
                 "active_time_seconds",
                 Double(value),
@@ -122,7 +122,7 @@ extension ProjectQuota {
                 multipleOf: nil
             )
         }
-        if let value = self.computeTimeSeconds {
+        if let value = computeTimeSeconds {
             try validateRange(
                 "compute_time_seconds",
                 Double(value),
@@ -133,7 +133,7 @@ extension ProjectQuota {
                 multipleOf: nil
             )
         }
-        if let value = self.writtenDataBytes {
+        if let value = writtenDataBytes {
             try validateRange(
                 "written_data_bytes",
                 Double(value),
@@ -144,7 +144,7 @@ extension ProjectQuota {
                 multipleOf: nil
             )
         }
-        if let value = self.dataTransferBytes {
+        if let value = dataTransferBytes {
             try validateRange(
                 "data_transfer_bytes",
                 Double(value),
@@ -155,7 +155,7 @@ extension ProjectQuota {
                 multipleOf: nil
             )
         }
-        if let value = self.logicalSizeBytes {
+        if let value = logicalSizeBytes {
             try validateRange(
                 "logical_size_bytes",
                 Double(value),
@@ -342,84 +342,84 @@ public struct ProjectListItem: Codable {
     }
 }
 
-extension ProjectListItem {
-    public init(from decoder: Decoder) throws {
+public extension ProjectListItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.platformId = try container.sdkDecodeRequired(.platformId)
-        self.regionId = try container.sdkDecodeRequired(.regionId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.provisioner = try container.sdkDecodeRequired(.provisioner)
-        self.pgVersion = try container.sdkDecodeRequired(.pgVersion)
-        self.proxyHost = try container.sdkDecodeRequired(.proxyHost)
-        self.branchLogicalSizeLimit = try container.sdkDecodeRequired(.branchLogicalSizeLimit)
-        self.branchLogicalSizeLimitBytes = try container.sdkDecodeRequired(.branchLogicalSizeLimitBytes)
-        self.storePasswords = try container.sdkDecodeRequired(.storePasswords)
-        self.activeTime = try container.sdkDecodeRequired(.activeTime)
-        self.cpuUsedSec = try container.sdkDecodeRequired(.cpuUsedSec)
-        self.creationSource = try container.sdkDecodeRequired(.creationSource)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.ownerId = try container.sdkDecodeRequired(.ownerId)
-        self.defaultEndpointSettings = try container.sdkDecodeIfPresent(.defaultEndpointSettings)
-        self.settings = try container.sdkDecodeIfPresent(.settings)
-        self.maintenanceStartsAt = try container.sdkDecodeIfPresent(.maintenanceStartsAt)
-        self.syntheticStorageSize = try container.sdkDecodeIfPresent(.syntheticStorageSize)
-        self.quotaResetAt = try container.sdkDecodeIfPresent(.quotaResetAt)
-        self.computeLastActiveAt = try container.sdkDecodeIfPresent(.computeLastActiveAt)
-        self.orgId = try container.sdkDecodeIfPresent(.orgId)
-        self.orgName = try container.sdkDecodeIfPresent(.orgName)
-        self.historyRetentionSeconds = try container.sdkDecodeIfPresent(.historyRetentionSeconds)
-        self.hipaaEnabledAt = try container.sdkDecodeIfPresent(.hipaaEnabledAt)
-        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
-        self.recoverableUntil = try container.sdkDecodeIfPresent(.recoverableUntil)
-        self.effectiveProjectPermission = try container.sdkDecodeIfPresent(.effectiveProjectPermission)
+        id = try container.sdkDecodeRequired(.id)
+        platformId = try container.sdkDecodeRequired(.platformId)
+        regionId = try container.sdkDecodeRequired(.regionId)
+        name = try container.sdkDecodeRequired(.name)
+        provisioner = try container.sdkDecodeRequired(.provisioner)
+        pgVersion = try container.sdkDecodeRequired(.pgVersion)
+        proxyHost = try container.sdkDecodeRequired(.proxyHost)
+        branchLogicalSizeLimit = try container.sdkDecodeRequired(.branchLogicalSizeLimit)
+        branchLogicalSizeLimitBytes = try container.sdkDecodeRequired(.branchLogicalSizeLimitBytes)
+        storePasswords = try container.sdkDecodeRequired(.storePasswords)
+        activeTime = try container.sdkDecodeRequired(.activeTime)
+        cpuUsedSec = try container.sdkDecodeRequired(.cpuUsedSec)
+        creationSource = try container.sdkDecodeRequired(.creationSource)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        ownerId = try container.sdkDecodeRequired(.ownerId)
+        defaultEndpointSettings = try container.sdkDecodeIfPresent(.defaultEndpointSettings)
+        settings = try container.sdkDecodeIfPresent(.settings)
+        maintenanceStartsAt = try container.sdkDecodeIfPresent(.maintenanceStartsAt)
+        syntheticStorageSize = try container.sdkDecodeIfPresent(.syntheticStorageSize)
+        quotaResetAt = try container.sdkDecodeIfPresent(.quotaResetAt)
+        computeLastActiveAt = try container.sdkDecodeIfPresent(.computeLastActiveAt)
+        orgId = try container.sdkDecodeIfPresent(.orgId)
+        orgName = try container.sdkDecodeIfPresent(.orgName)
+        historyRetentionSeconds = try container.sdkDecodeIfPresent(.historyRetentionSeconds)
+        hipaaEnabledAt = try container.sdkDecodeIfPresent(.hipaaEnabledAt)
+        deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        recoverableUntil = try container.sdkDecodeIfPresent(.recoverableUntil)
+        effectiveProjectPermission = try container.sdkDecodeIfPresent(.effectiveProjectPermission)
         try sdkValidateConstraints()
     }
 }
 
 extension ProjectListItem {
     func sdkValidateConstraints() throws {
-            try sdkValidatePattern("id", self.id, #"^[a-z0-9-]{1,60}$"#)
-            try validateRange(
-                "pg_version",
-                Double(self.pgVersion),
-                min: 14,
-                max: 19,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "active_time",
-                Double(self.activeTime),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.maintenanceStartsAt {
+        try sdkValidatePattern("id", id, #"^[a-z0-9-]{1,60}$"#)
+        try validateRange(
+            "pg_version",
+            Double(pgVersion),
+            min: 14,
+            max: 19,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "active_time",
+            Double(activeTime),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        if let value = maintenanceStartsAt {
             try sdkValidateDateTime("maintenance_starts_at", sdkWireString(value))
         }
-        if let value = self.quotaResetAt {
+        if let value = quotaResetAt {
             try sdkValidateDateTime("quota_reset_at", sdkWireString(value))
         }
-        if let value = self.computeLastActiveAt {
+        if let value = computeLastActiveAt {
             try sdkValidateDateTime("compute_last_active_at", sdkWireString(value))
         }
-        if let value = self.orgId {
+        if let value = orgId {
             try sdkValidatePattern("org_id", value, #"^[a-z0-9-]{1,60}$"#)
         }
-        if let value = self.hipaaEnabledAt {
+        if let value = hipaaEnabledAt {
             try sdkValidateDateTime("hipaa_enabled_at", sdkWireString(value))
         }
-        if let value = self.deletedAt {
+        if let value = deletedAt {
             try sdkValidateDateTime("deleted_at", sdkWireString(value))
         }
-        if let value = self.recoverableUntil {
+        if let value = recoverableUntil {
             try sdkValidateDateTime("recoverable_until", sdkWireString(value))
         }
     }
@@ -449,26 +449,26 @@ public struct ProjectPermission: Codable, SdkResource {
         self.grantedToEmail = grantedToEmail
         self.grantedAt = grantedAt
         self.revokedAt = revokedAt
-            try validateLength("granted_to_email", self.grantedToEmail, min: 1, max: 256)
-            try sdkValidateEmail("granted_to_email", self.grantedToEmail)
-            try sdkValidateDateTime("granted_at", sdkWireString(self.grantedAt))
+        try validateLength("granted_to_email", self.grantedToEmail, min: 1, max: 256)
+        try sdkValidateEmail("granted_to_email", self.grantedToEmail)
+        try sdkValidateDateTime("granted_at", sdkWireString(self.grantedAt))
         if let value = self.revokedAt {
             try sdkValidateDateTime("revoked_at", sdkWireString(value))
         }
     }
 }
 
-extension ProjectPermission {
-    public init(from decoder: Decoder) throws {
+public extension ProjectPermission {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.grantedToEmail = try container.sdkDecodeRequired(.grantedToEmail)
-        self.grantedAt = try container.sdkDecodeRequired(.grantedAt)
-        self.revokedAt = try container.sdkDecodeIfPresent(.revokedAt)
-            try validateLength("granted_to_email", self.grantedToEmail, min: 1, max: 256)
-            try sdkValidateEmail("granted_to_email", self.grantedToEmail)
-            try sdkValidateDateTime("granted_at", sdkWireString(self.grantedAt))
-        if let value = self.revokedAt {
+        id = try container.sdkDecodeRequired(.id)
+        grantedToEmail = try container.sdkDecodeRequired(.grantedToEmail)
+        grantedAt = try container.sdkDecodeRequired(.grantedAt)
+        revokedAt = try container.sdkDecodeIfPresent(.revokedAt)
+        try validateLength("granted_to_email", grantedToEmail, min: 1, max: 256)
+        try sdkValidateEmail("granted_to_email", grantedToEmail)
+        try sdkValidateDateTime("granted_at", sdkWireString(grantedAt))
+        if let value = revokedAt {
             try sdkValidateDateTime("revoked_at", sdkWireString(value))
         }
     }

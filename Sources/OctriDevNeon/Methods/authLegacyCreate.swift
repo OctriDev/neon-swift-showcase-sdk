@@ -9,7 +9,7 @@ import Foundation
 
 public enum AuthLegacyMethods {}
 
-extension AuthLegacyMethods {
+public extension AuthLegacyMethods {
     /// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth` instead. Removal scheduled for March 1, 2026.
     /// Use this endpoint if the frontend integration flow can't be used.
     ///
@@ -28,7 +28,7 @@ extension AuthLegacyMethods {
     ///     this field; it is ignored.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func createAuthLegacyIntegration(
+    static func createAuthLegacyIntegration(
         config: ClientConfig,
         authProvider: NeonAuthSupportedAuthProvider,
         projectId: String,
@@ -72,10 +72,10 @@ struct CreateAuthLegacyIntegrationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.authProvider, forKey: SdkCodingKey("auth_provider"))
-        try keyedContainer.encode(self.projectId, forKey: SdkCodingKey("project_id"))
-        try keyedContainer.encode(self.branchId, forKey: SdkCodingKey("branch_id"))
-        try keyedContainer.encodeIfPresent(self.databaseName, forKey: SdkCodingKey("database_name"))
-        try keyedContainer.encodeIfPresent(self.roleName, forKey: SdkCodingKey("role_name"))
+        try keyedContainer.encode(authProvider, forKey: SdkCodingKey("auth_provider"))
+        try keyedContainer.encode(projectId, forKey: SdkCodingKey("project_id"))
+        try keyedContainer.encode(branchId, forKey: SdkCodingKey("branch_id"))
+        try keyedContainer.encodeIfPresent(databaseName, forKey: SdkCodingKey("database_name"))
+        try keyedContainer.encodeIfPresent(roleName, forKey: SdkCodingKey("role_name"))
     }
 }

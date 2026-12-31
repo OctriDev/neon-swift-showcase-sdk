@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthNamespace {
-/// Lists the OAuth clients registered for the branch's Neon Auth OAuth provider. Client secrets are never returned.
-    public func listOAuthClients(
+public extension AuthNamespace {
+    /// Lists the OAuth clients registered for the branch's Neon Auth OAuth provider. Client secrets are never returned.
+    func listOAuthClients(
         projectId: String,
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListNeonAuthOAuthClientsResponse {
-        return try await AuthMethods.listAuthOAuthClients(
+        try await AuthMethods.listAuthOAuthClients(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -22,10 +22,11 @@ extension AuthNamespace {
         )
     }
 
-/// Registers an OAuth client with the branch's Neon Auth OAuth provider. For `confidential` clients the response
-/// includes the `client_secret`, which is shown only once. Every entry in `resources` must be configured on the OAuth
-/// provider plugin.
-    public func createOAuthClient(
+    /// Registers an OAuth client with the branch's Neon Auth OAuth provider. For `confidential` clients the response
+    /// includes the `client_secret`, which is shown only once. Every entry in `resources` must be configured on the
+    /// OAuth
+    /// provider plugin.
+    func createOAuthClient(
         projectId: String,
         branchId: String,
         name: String,
@@ -35,7 +36,7 @@ extension AuthNamespace {
         skipConsent: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthOAuthClientCreated {
-        return try await AuthMethods.createAuthOAuthClient(
+        try await AuthMethods.createAuthOAuthClient(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -48,14 +49,15 @@ extension AuthNamespace {
         )
     }
 
-/// Returns an OAuth client registered with the branch's Neon Auth OAuth provider. The client secret is never returned.
-    public func getOAuthClient(
+    /// Returns an OAuth client registered with the branch's Neon Auth OAuth provider. The client secret is never
+    /// returned.
+    func getOAuthClient(
         projectId: String,
         branchId: String,
         clientId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthOAuthClient {
-        return try await AuthMethods.getAuthOAuthClient(
+        try await AuthMethods.getAuthOAuthClient(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -64,28 +66,28 @@ extension AuthNamespace {
         )
     }
 
-/// Updates an OAuth client. Only the fields provided in the request body are updated. A provided `resources` list
-/// replaces the client's stored list. The client `type` cannot be changed.
-    public func updateOAuthClient(
+    /// Updates an OAuth client. Only the fields provided in the request body are updated. A provided `resources` list
+    /// replaces the client's stored list. The client `type` cannot be changed.
+    func updateOAuthClient(
         options: AuthMethods.UpdateAuthOAuthClientOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthOAuthClient {
-        return try await AuthMethods.updateAuthOAuthClient(
+        try await AuthMethods.updateAuthOAuthClient(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// Deletes an OAuth client. Tokens already issued to the client are not revoked.
+    /// Deletes an OAuth client. Tokens already issued to the client are not revoked.
     @discardableResult
-    public func deleteOAuthClient(
+    func deleteOAuthClient(
         projectId: String,
         branchId: String,
         clientId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AuthMethods.deleteAuthOAuthClient(
+        try await AuthMethods.deleteAuthOAuthClient(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -94,15 +96,15 @@ extension AuthNamespace {
         )
     }
 
-/// Generates a new secret for a confidential OAuth client and invalidates the previous one. The new secret is shown
-/// only once.
-    public func rotateOAuthClientSecret(
+    /// Generates a new secret for a confidential OAuth client and invalidates the previous one. The new secret is shown
+    /// only once.
+    func rotateOAuthClientSecret(
         projectId: String,
         branchId: String,
         clientId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthOAuthClientSecret {
-        return try await AuthMethods.rotateAuthOAuthClientSecret(
+        try await AuthMethods.rotateAuthOAuthClientSecret(
             config: config,
             projectId: projectId,
             branchId: branchId,

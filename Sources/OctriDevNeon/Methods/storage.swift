@@ -33,7 +33,7 @@ public enum StorageMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/storage"
+                "/storage",
             ].joined(),
             config: config,
             decoder: .json,

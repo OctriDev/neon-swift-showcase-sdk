@@ -9,7 +9,7 @@ import Foundation
 
 public enum FunctionsMethods {}
 
-extension FunctionsMethods {
+public extension FunctionsMethods {
     /// Lists functions on the specified branch. **Note**: This endpoint is currently in Beta.
     ///
     /// - Parameters:
@@ -20,7 +20,7 @@ extension FunctionsMethods {
     ///     fetch next page of the list.
     ///   - limit: Specify a value from 1 to 1000 to limit number of functions in the
     ///     response
-    public static func listFunctions(
+    static func listFunctions(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -32,7 +32,7 @@ extension FunctionsMethods {
 
         try sdkValidatePattern("branch_id", branchId, #"^[a-z0-9-]{1,60}$"#)
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 1000)
         }
 
@@ -43,7 +43,7 @@ extension FunctionsMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/functions"
+                "/functions",
             ].joined(),
             config: config,
             query: [
@@ -53,7 +53,8 @@ extension FunctionsMethods {
             decoder: .json,
             operationId: "listFunctions",
             options: requestOptions,
-            errors: ["default": GeneralError.self])
+            errors: ["default": GeneralError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -63,7 +64,7 @@ extension FunctionsMethods {
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
     ///   - slug: The function slug
-    public static func getFunctions(
+    static func getFunctions(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -84,7 +85,7 @@ extension FunctionsMethods {
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
                 "/functions/",
-                sdkPathParameter("slug", slug)
+                sdkPathParameter("slug", slug),
             ].joined(),
             config: config,
             decoder: .json,

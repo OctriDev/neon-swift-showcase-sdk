@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension EndpointMethods {
+public extension EndpointMethods {
     /// Deletes the specified compute endpoint. A compute endpoint is a Neon compute instance. Deleting a compute
     /// endpoint drops existing network connections to the compute endpoint. The deletion is completed when the last
     /// operation in the chain finishes successfully. An `endpoint_id` has an `ep-` prefix. For information about
@@ -16,7 +16,7 @@ extension EndpointMethods {
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - endpointId: The endpoint ID
-    public static func deleteEndpoint(
+    static func deleteEndpoint(
         config: ClientConfig,
         projectId: String,
         endpointId: String,
@@ -32,7 +32,7 @@ extension EndpointMethods {
                 "/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/endpoints/",
-                sdkPathParameter("endpoint_id", endpointId)
+                sdkPathParameter("endpoint_id", endpointId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -53,7 +53,7 @@ extension EndpointMethods {
     ///   - projectId: The Neon project ID
     ///   - endpointId: The endpoint ID
     ///   - endpoint: Parameters for the compute endpoint update.
-    public static func updateEndpoint(
+    static func updateEndpoint(
         config: ClientConfig,
         projectId: String,
         endpointId: String,
@@ -72,7 +72,7 @@ extension EndpointMethods {
                 "/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/endpoints/",
-                sdkPathParameter("endpoint_id", endpointId)
+                sdkPathParameter("endpoint_id", endpointId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -90,6 +90,6 @@ struct UpdateEndpointRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.endpoint, forKey: SdkCodingKey("endpoint"))
+        try keyedContainer.encode(endpoint, forKey: SdkCodingKey("endpoint"))
     }
 }

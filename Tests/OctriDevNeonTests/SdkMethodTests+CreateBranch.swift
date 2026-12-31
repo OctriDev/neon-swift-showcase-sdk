@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createBranch")
         let actual = try await client.branch.create(
-                    projectId: "a",
-                    endpoints: example.argument("endpoints"),
-                    branch: example.argument("branch"),
-                    annotationValue: example.argument("endpoints")
-                )
+            projectId: "a",
+            endpoints: example.argument("endpoints"),
+            branch: example.argument("branch"),
+            annotationValue: example.argument("endpoints")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("createBranch", "418")
         await example.expectError(418) {
-        try await client.branch.create(
-                    projectId: "a",
-                    endpoints: example.argument("endpoints"),
-                    branch: example.argument("branch"),
-                    annotationValue: example.argument("endpoints")
-                )
+            try await client.branch.create(
+                projectId: "a",
+                endpoints: example.argument("endpoints"),
+                branch: example.argument("branch"),
+                annotationValue: example.argument("endpoints")
+            )
         }
     }
 }

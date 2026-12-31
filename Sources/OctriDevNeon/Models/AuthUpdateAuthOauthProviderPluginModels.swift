@@ -24,11 +24,11 @@ public struct NeonAuthOAuthProviderMcpUpdate: Codable {
     }
 }
 
-extension NeonAuthOAuthProviderMcpUpdate {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthOAuthProviderMcpUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.resource = try container.sdkDecodeRequired(.resource)
-        self.dynamicRegistration = try container.sdkDecodeIfPresent(.dynamicRegistration)
+        resource = try container.sdkDecodeRequired(.resource)
+        dynamicRegistration = try container.sdkDecodeIfPresent(.dynamicRegistration)
     }
 }
 
@@ -69,13 +69,13 @@ public struct NeonAuthOAuthProviderConfigUpdate: Codable {
     }
 }
 
-extension NeonAuthOAuthProviderConfigUpdate {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthOAuthProviderConfigUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-        self.loginPage = try container.sdkDecodeIfPresent(.loginPage)
-        self.consentPage = try container.sdkDecodeIfPresent(.consentPage)
-        self.mcp = try container.sdkDecodeIfPresent(.mcp)
-        self.resources = try container.sdkDecodeIfPresent(.resources)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        loginPage = try container.sdkDecodeIfPresent(.loginPage)
+        consentPage = try container.sdkDecodeIfPresent(.consentPage)
+        mcp = try container.sdkDecodeIfPresent(.mcp)
+        resources = try container.sdkDecodeIfPresent(.resources)
     }
 }

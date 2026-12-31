@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthMethods {
+public extension AuthMethods {
     /// Updates the OAuth provider plugin configuration for Neon Auth. Only the fields provided in the request body are
     /// updated; omitted fields retain their current values. A provided `resources` list replaces the stored list. A
     /// provided `mcp` object replaces the stored MCP configuration and must include `resource`. The plugin can only be
@@ -25,7 +25,7 @@ extension AuthMethods {
     ///     the stored MCP configuration is replaced as a whole.
     ///   - resources: Protected resources that clients can be linked to. When
     ///     provided, replaces the stored list.
-    public static func updateAuthOAuthProviderPlugin(
+    static func updateAuthOAuthProviderPlugin(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -55,7 +55,7 @@ extension AuthMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/auth/plugins/oauth-provider"
+                "/auth/plugins/oauth-provider",
             ].joined(),
             config: config,
             body: requestBody,
@@ -77,10 +77,10 @@ struct UpdateAuthOAuthProviderPluginRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.enabled, forKey: SdkCodingKey("enabled"))
-        try keyedContainer.encodeIfPresent(self.loginPage, forKey: SdkCodingKey("login_page"))
-        try keyedContainer.encodeIfPresent(self.consentPage, forKey: SdkCodingKey("consent_page"))
-        try keyedContainer.encodeIfPresent(self.mcp, forKey: SdkCodingKey("mcp"))
-        try keyedContainer.encodeIfPresent(self.resources, forKey: SdkCodingKey("resources"))
+        try keyedContainer.encodeIfPresent(enabled, forKey: SdkCodingKey("enabled"))
+        try keyedContainer.encodeIfPresent(loginPage, forKey: SdkCodingKey("login_page"))
+        try keyedContainer.encodeIfPresent(consentPage, forKey: SdkCodingKey("consent_page"))
+        try keyedContainer.encodeIfPresent(mcp, forKey: SdkCodingKey("mcp"))
+        try keyedContainer.encodeIfPresent(resources, forKey: SdkCodingKey("resources"))
     }
 }

@@ -63,25 +63,25 @@ public struct Role: Codable {
         self.password = password
         self.protected = protected
         self.authenticationMethod = authenticationMethod
-            try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension Role {
-    public init(from decoder: Decoder) throws {
+public extension Role {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.branchId = try container.sdkDecodeRequired(.branchId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.password = try container.sdkDecodeIfPresent(.password)
-        self.protected = try container.sdkDecodeIfPresent(.protected)
-        self.authenticationMethod = try container.sdkDecodeIfPresent(.authenticationMethod)
-            try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        branchId = try container.sdkDecodeRequired(.branchId)
+        name = try container.sdkDecodeRequired(.name)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        password = try container.sdkDecodeIfPresent(.password)
+        protected = try container.sdkDecodeIfPresent(.protected)
+        authenticationMethod = try container.sdkDecodeIfPresent(.authenticationMethod)
+        try sdkValidatePattern("branch_id", branchId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
@@ -110,13 +110,13 @@ public struct SharedEmailServer: Codable {
     }
 }
 
-extension SharedEmailServer {
-    public init(from decoder: Decoder) throws {
+public extension SharedEmailServer {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.senderEmail = try container.sdkDecodeIfPresent(.senderEmail)
-        self.senderName = try container.sdkDecodeIfPresent(.senderName)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        if let value = self.type {
+        senderEmail = try container.sdkDecodeIfPresent(.senderEmail)
+        senderName = try container.sdkDecodeIfPresent(.senderName)
+        type = try container.sdkDecodeIfPresent(.type)
+        if let value = type {
             try sdkValidateRawEnum("type", value, SharedEmailServerType.allCases.map(\.rawValue))
         }
     }
@@ -136,10 +136,10 @@ public struct LimitsUnsatisfiedResponse: Codable {
     }
 }
 
-extension LimitsUnsatisfiedResponse {
-    public init(from decoder: Decoder) throws {
+public extension LimitsUnsatisfiedResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.limits = try container.sdkDecodeRequired(.limits)
+        limits = try container.sdkDecodeRequired(.limits)
     }
 }
 
@@ -158,10 +158,10 @@ public struct DatabasesResponse: Codable, SdkResource {
     }
 }
 
-extension DatabasesResponse {
-    public init(from decoder: Decoder) throws {
+public extension DatabasesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.databases = try container.sdkDecodeRequired(.databases)
+        databases = try container.sdkDecodeRequired(.databases)
     }
 }
 
@@ -196,24 +196,24 @@ public struct Database: Codable {
         self.ownerName = ownerName
         self.createdAt = createdAt
         self.updatedAt = updatedAt
-            try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension Database {
-    public init(from decoder: Decoder) throws {
+public extension Database {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.branchId = try container.sdkDecodeRequired(.branchId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.ownerName = try container.sdkDecodeRequired(.ownerName)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-            try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        id = try container.sdkDecodeRequired(.id)
+        branchId = try container.sdkDecodeRequired(.branchId)
+        name = try container.sdkDecodeRequired(.name)
+        ownerName = try container.sdkDecodeRequired(.ownerName)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        try sdkValidatePattern("branch_id", branchId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
@@ -235,11 +235,11 @@ public struct RealtimeOptions: Codable {
     }
 }
 
-extension RealtimeOptions {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.allowedOrigins = try container.sdkDecodeIfPresent(.allowedOrigins)
-        if let value = self.allowedOrigins {
+        allowedOrigins = try container.sdkDecodeIfPresent(.allowedOrigins)
+        if let value = allowedOrigins {
             try validateItems("allowed_origins", value, min: nil, max: 16)
         }
     }
@@ -260,10 +260,10 @@ public struct OperationsResponse: Codable, SdkResource {
     }
 }
 
-extension OperationsResponse {
-    public init(from decoder: Decoder) throws {
+public extension OperationsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.operations = try container.sdkDecodeRequired(.operations)
+        operations = try container.sdkDecodeRequired(.operations)
     }
 }
 
@@ -282,18 +282,18 @@ public struct TransferProjectsToOrganizationRequest: Codable {
     public init(destinationOrgId: String, projectIds: [String]) throws {
         self.destinationOrgId = destinationOrgId
         self.projectIds = projectIds
-            try sdkValidatePattern("destination_org_id", self.destinationOrgId, #"^[a-z0-9-]{1,60}$"#)
-            try validateItems("project_ids", self.projectIds, min: 1, max: 400)
+        try sdkValidatePattern("destination_org_id", self.destinationOrgId, #"^[a-z0-9-]{1,60}$"#)
+        try validateItems("project_ids", self.projectIds, min: 1, max: 400)
     }
 }
 
-extension TransferProjectsToOrganizationRequest {
-    public init(from decoder: Decoder) throws {
+public extension TransferProjectsToOrganizationRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.destinationOrgId = try container.sdkDecodeRequired(.destinationOrgId)
-        self.projectIds = try container.sdkDecodeRequired(.projectIds)
-            try sdkValidatePattern("destination_org_id", self.destinationOrgId, #"^[a-z0-9-]{1,60}$"#)
-            try validateItems("project_ids", self.projectIds, min: 1, max: 400)
+        destinationOrgId = try container.sdkDecodeRequired(.destinationOrgId)
+        projectIds = try container.sdkDecodeRequired(.projectIds)
+        try sdkValidatePattern("destination_org_id", destinationOrgId, #"^[a-z0-9-]{1,60}$"#)
+        try validateItems("project_ids", projectIds, min: 1, max: 400)
     }
 }
 
@@ -352,27 +352,27 @@ public struct Organization: Codable, SdkResource {
         self.updatedAt = updatedAt
         self.allowHipaaProjects = allowHipaaProjects
         self.requireMfa = requireMfa
-            try sdkValidatePattern("id", self.id, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidatePattern("id", self.id, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension Organization {
-    public init(from decoder: Decoder) throws {
+public extension Organization {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.handle = try container.sdkDecodeRequired(.handle)
-        self.plan = try container.sdkDecodeRequired(.plan)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.managedBy = try container.sdkDecodeRequired(.managedBy)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.allowHipaaProjects = try container.sdkDecodeIfPresent(.allowHipaaProjects)
-        self.requireMfa = try container.sdkDecodeIfPresent(.requireMfa)
-            try sdkValidatePattern("id", self.id, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        handle = try container.sdkDecodeRequired(.handle)
+        plan = try container.sdkDecodeRequired(.plan)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        managedBy = try container.sdkDecodeRequired(.managedBy)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        allowHipaaProjects = try container.sdkDecodeIfPresent(.allowHipaaProjects)
+        requireMfa = try container.sdkDecodeIfPresent(.requireMfa)
+        try sdkValidatePattern("id", id, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
@@ -391,16 +391,16 @@ public struct ProjectsWithIntegrationResponseProjectsItem: Codable {
     public init(id: String, integration: String) throws {
         self.id = id
         self.integration = integration
-            try sdkValidatePattern("id", self.id, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidatePattern("id", self.id, #"^[a-z0-9-]{1,60}$"#)
     }
 }
 
-extension ProjectsWithIntegrationResponseProjectsItem {
-    public init(from decoder: Decoder) throws {
+public extension ProjectsWithIntegrationResponseProjectsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.integration = try container.sdkDecodeRequired(.integration)
-            try sdkValidatePattern("id", self.id, #"^[a-z0-9-]{1,60}$"#)
+        id = try container.sdkDecodeRequired(.id)
+        integration = try container.sdkDecodeRequired(.integration)
+        try sdkValidatePattern("id", id, #"^[a-z0-9-]{1,60}$"#)
     }
 }
 
@@ -427,12 +427,12 @@ public struct GeneralError: Codable {
     }
 }
 
-extension GeneralError {
-    public init(from decoder: Decoder) throws {
+public extension GeneralError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.requestId = try container.sdkDecodeIfPresent(.requestId)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        requestId = try container.sdkDecodeIfPresent(.requestId)
     }
 }
 
@@ -452,10 +452,10 @@ public struct RolesResponse: Codable, SdkResource {
     }
 }
 
-extension RolesResponse {
-    public init(from decoder: Decoder) throws {
+public extension RolesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.roles = try container.sdkDecodeRequired(.roles)
+        roles = try container.sdkDecodeRequired(.roles)
     }
 }
 
@@ -482,12 +482,12 @@ public struct LimitsUnsatisfiedResponseLimitsItem: Codable {
     }
 }
 
-extension LimitsUnsatisfiedResponseLimitsItem {
-    public init(from decoder: Decoder) throws {
+public extension LimitsUnsatisfiedResponseLimitsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.expected = try container.sdkDecodeRequired(.expected)
-        self.actual = try container.sdkDecodeRequired(.actual)
+        name = try container.sdkDecodeRequired(.name)
+        expected = try container.sdkDecodeRequired(.expected)
+        actual = try container.sdkDecodeRequired(.actual)
     }
 }
 
@@ -506,10 +506,10 @@ public struct EndpointsResponse: Codable, SdkResource {
     }
 }
 
-extension EndpointsResponse {
-    public init(from decoder: Decoder) throws {
+public extension EndpointsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.endpoints = try container.sdkDecodeRequired(.endpoints)
+        endpoints = try container.sdkDecodeRequired(.endpoints)
     }
 }
 
@@ -528,10 +528,10 @@ public struct VPCEndpointsResponse: Codable, SdkResource {
     }
 }
 
-extension VPCEndpointsResponse {
-    public init(from decoder: Decoder) throws {
+public extension VPCEndpointsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.endpoints = try container.sdkDecodeRequired(.endpoints)
+        endpoints = try container.sdkDecodeRequired(.endpoints)
     }
 }
 
@@ -554,11 +554,11 @@ public struct PreloadLibraries: Codable {
     }
 }
 
-extension PreloadLibraries {
-    public init(from decoder: Decoder) throws {
+public extension PreloadLibraries {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.useDefaults = try container.sdkDecodeIfPresent(.useDefaults)
-        self.enabledLibraries = try container.sdkDecodeIfPresent(.enabledLibraries)
+        useDefaults = try container.sdkDecodeIfPresent(.useDefaults)
+        enabledLibraries = try container.sdkDecodeIfPresent(.enabledLibraries)
     }
 }
 
@@ -577,10 +577,10 @@ public struct ProjectsWithIntegrationResponse: Codable {
     }
 }
 
-extension ProjectsWithIntegrationResponse {
-    public init(from decoder: Decoder) throws {
+public extension ProjectsWithIntegrationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projects = try container.sdkDecodeRequired(.projects)
+        projects = try container.sdkDecodeRequired(.projects)
     }
 }
 
@@ -598,9 +598,9 @@ public struct BranchesResponse: Codable {
     }
 }
 
-extension BranchesResponse {
-    public init(from decoder: Decoder) throws {
+public extension BranchesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.branches = try container.sdkDecodeRequired(.branches)
+        branches = try container.sdkDecodeRequired(.branches)
     }
 }

@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createDataApi")
         let actual = try await client.dataApi.create(
-                    options: DataApiMethods.CreateDataApiOptions(
-                        projectId: "a",
-                        branchId: "a",
-                        databaseName: "Example Name",
-                        authProvider: example.argument("authProvider"),
-                        jwksUrl: "https://example.com",
-                        providerName: "Example Name",
-                        jwtAudience: "jwt_audience",
-                        addDefaultGrants: false,
-                        skipAuthSchema: false,
-                        settings: example.argument("settings")
-                    )
-                )
+            options: DataApiMethods.CreateDataApiOptions(
+                projectId: "a",
+                branchId: "a",
+                databaseName: "Example Name",
+                authProvider: example.argument("authProvider"),
+                jwksUrl: "https://example.com",
+                providerName: "Example Name",
+                jwtAudience: "jwt_audience",
+                addDefaultGrants: false,
+                skipAuthSchema: false,
+                settings: example.argument("settings")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -30,20 +30,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("createDataApi", "418")
         await example.expectError(418) {
-        try await client.dataApi.create(
-                    options: DataApiMethods.CreateDataApiOptions(
-                        projectId: "a",
-                        branchId: "a",
-                        databaseName: "Example Name",
-                        authProvider: example.argument("authProvider"),
-                        jwksUrl: "https://example.com",
-                        providerName: "Example Name",
-                        jwtAudience: "jwt_audience",
-                        addDefaultGrants: false,
-                        skipAuthSchema: false,
-                        settings: example.argument("settings")
-                    )
+            try await client.dataApi.create(
+                options: DataApiMethods.CreateDataApiOptions(
+                    projectId: "a",
+                    branchId: "a",
+                    databaseName: "Example Name",
+                    authProvider: example.argument("authProvider"),
+                    jwksUrl: "https://example.com",
+                    providerName: "Example Name",
+                    jwtAudience: "jwt_audience",
+                    addDefaultGrants: false,
+                    skipAuthSchema: false,
+                    settings: example.argument("settings")
                 )
+            )
         }
     }
 
@@ -51,10 +51,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteDataApi")
         let actual = try await client.dataApi.delete(
-                    projectId: "a",
-                    branchId: "a",
-                    databaseName: "Example Name"
-                )
+            projectId: "a",
+            branchId: "a",
+            databaseName: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -62,11 +62,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("deleteDataApi", "418")
         await example.expectError(418) {
-        try await client.dataApi.delete(
-                    projectId: "a",
-                    branchId: "a",
-                    databaseName: "Example Name"
-                )
+            try await client.dataApi.delete(
+                projectId: "a",
+                branchId: "a",
+                databaseName: "Example Name"
+            )
         }
     }
 
@@ -74,10 +74,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getDataApi")
         let actual = try await client.dataApi.get(
-                    projectId: "a",
-                    branchId: "a",
-                    databaseName: "Example Name"
-                )
+            projectId: "a",
+            branchId: "a",
+            databaseName: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -85,11 +85,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("getDataApi", "418")
         await example.expectError(418) {
-        try await client.dataApi.get(
-                    projectId: "a",
-                    branchId: "a",
-                    databaseName: "Example Name"
-                )
+            try await client.dataApi.get(
+                projectId: "a",
+                branchId: "a",
+                databaseName: "Example Name"
+            )
         }
     }
 
@@ -97,11 +97,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateDataApi")
         let actual = try await client.dataApi.update(
-                    projectId: "a",
-                    branchId: "a",
-                    databaseName: "Example Name",
-                    settings: example.argument("settings")
-                )
+            projectId: "a",
+            branchId: "a",
+            databaseName: "Example Name",
+            settings: example.argument("settings")
+        )
         try example.expect(actual)
     }
 
@@ -109,12 +109,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("updateDataApi", "418")
         await example.expectError(418) {
-        try await client.dataApi.update(
-                    projectId: "a",
-                    branchId: "a",
-                    databaseName: "Example Name",
-                    settings: example.argument("settings")
-                )
+            try await client.dataApi.update(
+                projectId: "a",
+                branchId: "a",
+                databaseName: "Example Name",
+                settings: example.argument("settings")
+            )
         }
     }
 }

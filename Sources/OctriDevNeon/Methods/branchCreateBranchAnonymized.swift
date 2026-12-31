@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BranchMethods {
+public extension BranchMethods {
     /// Creates a branch with anonymized data using PostgreSQL Anonymizer for static masking. Supply `branch_create` to
     /// configure the branch and optionally provide `masking_rules` or set `start_anonymization` to true to apply
     /// masking rules and start anonymization during creation. This endpoint is in beta; the response includes the
@@ -21,7 +21,7 @@ extension BranchMethods {
     ///
     /// - Parameters:
     ///   - projectId: The Neon project ID
-    public static func createBranchAnonymized(
+    static func createBranchAnonymized(
         config: ClientConfig,
         projectId: String,
         body: BranchAnonymizedCreateRequest,
@@ -33,7 +33,7 @@ extension BranchMethods {
             "POST",
             ["/projects/", sdkPathParameter("project_id", projectId), "/branch_anonymized"].joined(),
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "createBranchAnonymized",
             options: requestOptions,
@@ -48,7 +48,7 @@ extension BranchMethods {
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - search: Count branches matching the `name` in search query
-    public static func countBranch(
+    static func countBranch(
         config: ClientConfig,
         projectId: String,
         search: String? = nil,
@@ -66,7 +66,8 @@ extension BranchMethods {
             decoder: .json,
             operationId: "countBranch",
             options: requestOptions,
-            errors: ["default": GeneralError.self])
+            errors: ["default": GeneralError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

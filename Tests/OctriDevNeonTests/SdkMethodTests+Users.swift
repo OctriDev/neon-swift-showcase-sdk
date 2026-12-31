@@ -17,7 +17,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("getAuthDetails", "418")
         await example.expectError(418) {
-        try await client.users.getAuthDetails()
+            try await client.users.getAuthDetails()
         }
     }
 
@@ -32,7 +32,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("getCurrentUserInfo", "418")
         await example.expectError(418) {
-        try await client.users.getCurrentInfo()
+            try await client.users.getCurrentInfo()
         }
     }
 
@@ -47,7 +47,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("getCurrentUserOrganizations", "418")
         await example.expectError(418) {
-        try await client.users.getCurrentOrganizations()
+            try await client.users.getCurrentOrganizations()
         }
     }
 
@@ -55,9 +55,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("transferUsersProjects")
         let actual = try await client.users.transferProjects(
-                    destinationOrgId: "a",
-                    projectIds: ["a"]
-                )
+            destinationOrgId: "a",
+            projectIds: ["a"]
+        )
         try example.expect(actual)
     }
 
@@ -65,10 +65,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 406)
         let example = try MethodExample("transferUsersProjects", "406")
         await example.expectError(406) {
-        try await client.users.transferProjects(
-                    destinationOrgId: "a",
-                    projectIds: ["a"]
-                )
+            try await client.users.transferProjects(
+                destinationOrgId: "a",
+                projectIds: ["a"]
+            )
         }
     }
 }

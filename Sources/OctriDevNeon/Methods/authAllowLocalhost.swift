@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthMethods {
+public extension AuthMethods {
     /// Retrieves the localhost allow setting for the specified branch's Neon Auth integration. When enabled,
     /// authentication flows work from `localhost` without adding it to the redirect URI whitelist.
     ///
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
-    public static func getAuthAllowLocalhost(
+    static func getAuthAllowLocalhost(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -31,7 +31,7 @@ extension AuthMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/auth/allow_localhost"
+                "/auth/allow_localhost",
             ].joined(),
             config: config,
             decoder: .json,
@@ -49,7 +49,7 @@ extension AuthMethods {
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
     ///   - allowLocalhost: Whether to allow localhost connections
-    public static func updateAuthAllowLocalhost(
+    static func updateAuthAllowLocalhost(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -69,7 +69,7 @@ extension AuthMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/auth/allow_localhost"
+                "/auth/allow_localhost",
             ].joined(),
             config: config,
             body: requestBody,
@@ -87,6 +87,6 @@ struct UpdateAuthAllowLocalhostRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.allowLocalhost, forKey: SdkCodingKey("allow_localhost"))
+        try keyedContainer.encode(allowLocalhost, forKey: SdkCodingKey("allow_localhost"))
     }
 }

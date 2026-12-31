@@ -9,12 +9,12 @@ import Foundation
 
 public enum OrganizationsMethods {}
 
-extension OrganizationsMethods {
+public extension OrganizationsMethods {
     /// Retrieves details for the specified organization, including its name, plan, and configuration.
     ///
     /// - Parameters:
     ///   - orgId: The Neon organization ID
-    public static func getOrganization(
+    static func getOrganization(
         config: ClientConfig,
         orgId: String,
         requestOptions: RequestOptions? = nil

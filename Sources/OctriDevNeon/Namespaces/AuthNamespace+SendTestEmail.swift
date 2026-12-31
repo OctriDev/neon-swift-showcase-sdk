@@ -7,19 +7,21 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthNamespace {
-/// Sends a test email using the SMTP server settings supplied in the request body to verify connectivity and
-/// credentials. The request body must include the full SMTP server settings (`host`, `port`, `username`, `password`,
-/// `sender_email`, `sender_name`) and the `recipient_email` address. Deprecated: to test a branch's already-saved
-/// configuration, use `sendNeonAuthEmailProviderTest`, which reuses the stored SMTP password server-side so the caller
-/// never has to re-supply (or be able to read) it. This endpoint remains available for testing an unsaved full
-/// configuration and for non-Better-Auth providers.
+public extension AuthNamespace {
+    /// Sends a test email using the SMTP server settings supplied in the request body to verify connectivity and
+    /// credentials. The request body must include the full SMTP server settings (`host`, `port`, `username`,
+    /// `password`,
+    /// `sender_email`, `sender_name`) and the `recipient_email` address. Deprecated: to test a branch's already-saved
+    /// configuration, use `sendNeonAuthEmailProviderTest`, which reuses the stored SMTP password server-side so the
+    /// caller
+    /// never has to re-supply (or be able to read) it. This endpoint remains available for testing an unsaved full
+    /// configuration and for non-Better-Auth providers.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public func sendTestEmail(
+    func sendTestEmail(
         options: AuthMethods.SendAuthTestEmailOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> SendNeonAuthTestEmailResponse {
-        return try await AuthMethods.sendAuthTestEmail(config: config, options: options, requestOptions: requestOptions)
+        try await AuthMethods.sendAuthTestEmail(config: config, options: options, requestOptions: requestOptions)
     }
 }

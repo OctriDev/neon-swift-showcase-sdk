@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthMethods {
+public extension AuthMethods {
     /// Returns the webhook configuration for the specified branch's Neon Auth integration, including the endpoint URL
     /// and the events that trigger it.
     ///
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
-    public static func getAuthWebhookConfig(
+    static func getAuthWebhookConfig(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -31,7 +31,7 @@ extension AuthMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/auth/webhooks"
+                "/auth/webhooks",
             ].joined(),
             config: config,
             decoder: .json,
@@ -55,7 +55,7 @@ extension AuthMethods {
     ///     verification events; see the enum for exact values.
     ///   - timeoutSeconds: Maximum time, in seconds, to wait for a response from the
     ///     webhook endpoint.
-    public static func updateAuthWebhookConfig(
+    static func updateAuthWebhookConfig(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -69,7 +69,7 @@ extension AuthMethods {
 
         try sdkValidatePattern("branch_id", branchId, #"^[a-z0-9-]{1,60}$"#)
 
-        if let timeoutSeconds = timeoutSeconds {
+        if let timeoutSeconds {
             try validateRange("timeout_seconds", Double(timeoutSeconds), min: 1, max: 10)
         }
 
@@ -87,7 +87,7 @@ extension AuthMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/auth/webhooks"
+                "/auth/webhooks",
             ].joined(),
             config: config,
             body: requestBody,
@@ -108,9 +108,9 @@ struct UpdateAuthWebhookConfigRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.enabled, forKey: SdkCodingKey("enabled"))
-        try keyedContainer.encodeIfPresent(self.webhookUrl, forKey: SdkCodingKey("webhook_url"))
-        try keyedContainer.encodeIfPresent(self.enabledEvents, forKey: SdkCodingKey("enabled_events"))
-        try keyedContainer.encodeIfPresent(self.timeoutSeconds, forKey: SdkCodingKey("timeout_seconds"))
+        try keyedContainer.encode(enabled, forKey: SdkCodingKey("enabled"))
+        try keyedContainer.encodeIfPresent(webhookUrl, forKey: SdkCodingKey("webhook_url"))
+        try keyedContainer.encodeIfPresent(enabledEvents, forKey: SdkCodingKey("enabled_events"))
+        try keyedContainer.encodeIfPresent(timeoutSeconds, forKey: SdkCodingKey("timeout_seconds"))
     }
 }

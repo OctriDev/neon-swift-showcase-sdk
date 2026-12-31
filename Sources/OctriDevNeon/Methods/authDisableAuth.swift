@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthMethods {
+public extension AuthMethods {
     /// Disables the Neon Auth integration for the specified branch, removing the connection to the authentication
     /// provider. If `delete_data` is `true`, also deletes the `neon_auth` schema and all associated tables from the
     /// branch database. The integration can be re-enabled by calling `POST
@@ -17,7 +17,7 @@ extension AuthMethods {
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
     ///   - deleteData: If true, deletes the `neon_auth` schema from the database
-    public static func disableAuth(
+    static func disableAuth(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -37,7 +37,7 @@ extension AuthMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/auth"
+                "/auth",
             ].joined(),
             config: config,
             body: requestBody,
@@ -55,6 +55,6 @@ struct DisableAuthRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.deleteData, forKey: SdkCodingKey("delete_data"))
+        try keyedContainer.encodeIfPresent(deleteData, forKey: SdkCodingKey("delete_data"))
     }
 }

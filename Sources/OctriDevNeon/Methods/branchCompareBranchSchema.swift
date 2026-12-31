@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BranchMethods {
-    public struct CompareBranchSchemaOptions: Codable {
+public extension BranchMethods {
+    struct CompareBranchSchemaOptions: Codable {
         public var projectId: String
         public var branchId: String
         public var dbName: String
@@ -50,7 +50,7 @@ extension BranchMethods {
     ///   - timestamp: The point in time for which the schema is retrieved
     ///   - baseLsn: The Log Sequence Number (LSN) for the base branch schema
     ///   - baseTimestamp: The point in time for the base branch schema
-    public static func compareBranchSchema(
+    static func compareBranchSchema(
         config: ClientConfig,
         options: CompareBranchSchemaOptions,
         requestOptions: RequestOptions? = nil
@@ -78,7 +78,7 @@ extension BranchMethods {
                 sdkPathParameter("project_id", options.projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", options.branchId),
-                "/compare_schema"
+                "/compare_schema",
             ].joined(),
             config: config,
             query: [
@@ -92,7 +92,8 @@ extension BranchMethods {
             decoder: .json,
             operationId: "compareBranchSchema",
             options: requestOptions,
-            errors: ["default": GeneralError.self])
+            errors: ["default": GeneralError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

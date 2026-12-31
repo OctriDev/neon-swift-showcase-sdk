@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FunctionsMethods {
+public extension FunctionsMethods {
     /// Deletes a branch-local trigger or writes a branch-local tombstone for an inherited trigger so it does not
     /// reappear. Deletion stops future scheduling or storage-event matching but does not cancel invocations already
     /// committed for delivery. The supported trigger types are `schedule` and `storage_object_created`. **Note**: This
@@ -17,7 +17,7 @@ extension FunctionsMethods {
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
     ///   - triggerId: The opaque, project-wide trigger ID
-    public static func deleteFunctionsTrigger(
+    static func deleteFunctionsTrigger(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -39,7 +39,7 @@ extension FunctionsMethods {
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
                 "/triggers/",
-                sdkPathParameter("trigger_id", triggerId)
+                sdkPathParameter("trigger_id", triggerId),
             ].joined(),
             config: config,
             decoder: .empty,

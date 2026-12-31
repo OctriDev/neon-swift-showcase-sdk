@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthLegacyMethods {
+public extension AuthLegacyMethods {
     /// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers/{oauth_provider_id}` instead.
     /// Removal scheduled for March 1, 2026.
     ///
@@ -16,7 +16,7 @@ extension AuthLegacyMethods {
     ///   - oauthProviderId: The OAuth provider ID
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func deleteAuthLegacyOauthProvider(
+    static func deleteAuthLegacyOauthProvider(
         config: ClientConfig,
         projectId: String,
         oauthProviderId: NeonAuthOauthProviderId,
@@ -30,7 +30,7 @@ extension AuthLegacyMethods {
                 "/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/auth/oauth_providers/",
-                sdkPathParameter("oauth_provider_id", oauthProviderId)
+                sdkPathParameter("oauth_provider_id", oauthProviderId),
             ].joined(),
             config: config,
             decoder: .empty,

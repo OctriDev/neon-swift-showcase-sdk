@@ -23,11 +23,11 @@ public struct RoleCreateRequestRole: Codable {
     }
 }
 
-extension RoleCreateRequestRole {
-    public init(from decoder: Decoder) throws {
+public extension RoleCreateRequestRole {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.noLogin = try container.sdkDecodeIfPresent(.noLogin)
+        name = try container.sdkDecodeRequired(.name)
+        noLogin = try container.sdkDecodeIfPresent(.noLogin)
     }
 }
 
@@ -45,9 +45,9 @@ public struct RoleCreateRequest: Codable {
     }
 }
 
-extension RoleCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension RoleCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeRequired(.role)
+        role = try container.sdkDecodeRequired(.role)
     }
 }

@@ -13,12 +13,12 @@ public class RegionNamespace {
         self.config = config
     }
 
-/// Lists supported Neon regions. **Note:** Not all regions are available to all organizations. Pass the `org_id`
-/// parameter to get an accurate list of regions available to your organization.
+    /// Lists supported Neon regions. **Note:** Not all regions are available to all organizations. Pass the `org_id`
+    /// parameter to get an accurate list of regions available to your organization.
     public func getActive(
         orgId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActiveRegionsResponse {
-        return try await RegionMethods.getActiveRegions(config: config, orgId: orgId, requestOptions: requestOptions)
+        try await RegionMethods.getActiveRegions(config: config, orgId: orgId, requestOptions: requestOptions)
     }
 }

@@ -13,7 +13,6 @@ public indirect enum TriggerCreateRequest {
 }
 
 extension TriggerCreateRequest: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,10 +40,10 @@ extension TriggerCreateRequest: Codable {
 extension TriggerCreateRequest {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "schedule": return .scheduleTriggerCreateRequest(try ScheduleTriggerCreateRequest(from: decoder))
+        case "schedule": try .scheduleTriggerCreateRequest(ScheduleTriggerCreateRequest(from: decoder))
         case "storage_object_created":
-        return .storageObjectCreatedTriggerCreateRequest(try StorageObjectCreatedTriggerCreateRequest(from: decoder))
-        default: return nil
+            try .storageObjectCreatedTriggerCreateRequest(StorageObjectCreatedTriggerCreateRequest(from: decoder))
+        default: nil
         }
     }
 }
@@ -87,28 +86,28 @@ public struct ScheduleTriggerCreateRequest: Codable {
         self.schedule = schedule
         self.functionPath = functionPath
         self.enabled = enabled
-            try sdkValidateRawEnum("type", self.type, ScheduleTriggerCreateRequestType.allCases.map(\.rawValue))
-            try sdkValidatePattern("function_slug", self.functionSlug, #"^[a-z0-9]{1,20}$"#)
-            try validateLength("name", self.name, min: 1, max: 256)
+        try sdkValidateRawEnum("type", self.type, ScheduleTriggerCreateRequestType.allCases.map(\.rawValue))
+        try sdkValidatePattern("function_slug", self.functionSlug, #"^[a-z0-9]{1,20}$"#)
+        try validateLength("name", self.name, min: 1, max: 256)
         if let value = self.functionPath {
             try validateLength("function_path", value, min: 1, max: 2048)
         }
     }
 }
 
-extension ScheduleTriggerCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension ScheduleTriggerCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.functionSlug = try container.sdkDecodeRequired(.functionSlug)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.schedule = try container.sdkDecodeRequired(.schedule)
-        self.functionPath = try container.sdkDecodeIfPresent(.functionPath)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-            try sdkValidateRawEnum("type", self.type, ScheduleTriggerCreateRequestType.allCases.map(\.rawValue))
-            try sdkValidatePattern("function_slug", self.functionSlug, #"^[a-z0-9]{1,20}$"#)
-            try validateLength("name", self.name, min: 1, max: 256)
-        if let value = self.functionPath {
+        type = try container.sdkDecodeRequired(.type)
+        functionSlug = try container.sdkDecodeRequired(.functionSlug)
+        name = try container.sdkDecodeRequired(.name)
+        schedule = try container.sdkDecodeRequired(.schedule)
+        functionPath = try container.sdkDecodeIfPresent(.functionPath)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        try sdkValidateRawEnum("type", type, ScheduleTriggerCreateRequestType.allCases.map(\.rawValue))
+        try sdkValidatePattern("function_slug", functionSlug, #"^[a-z0-9]{1,20}$"#)
+        try validateLength("name", name, min: 1, max: 256)
+        if let value = functionPath {
             try validateLength("function_path", value, min: 1, max: 2048)
         }
     }
@@ -154,36 +153,36 @@ public struct StorageObjectCreatedTriggerCreateRequest: Codable {
         self.storageObjectCreated = storageObjectCreated
         self.functionPath = functionPath
         self.enabled = enabled
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                StorageObjectCreatedTriggerCreateRequestType.allCases.map(\.rawValue)
-            )
-            try sdkValidatePattern("function_slug", self.functionSlug, #"^[a-z0-9]{1,20}$"#)
-            try validateLength("name", self.name, min: 1, max: 256)
+        try sdkValidateRawEnum(
+            "type",
+            self.type,
+            StorageObjectCreatedTriggerCreateRequestType.allCases.map(\.rawValue)
+        )
+        try sdkValidatePattern("function_slug", self.functionSlug, #"^[a-z0-9]{1,20}$"#)
+        try validateLength("name", self.name, min: 1, max: 256)
         if let value = self.functionPath {
             try validateLength("function_path", value, min: 1, max: 2048)
         }
     }
 }
 
-extension StorageObjectCreatedTriggerCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension StorageObjectCreatedTriggerCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.functionSlug = try container.sdkDecodeRequired(.functionSlug)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.storageObjectCreated = try container.sdkDecodeRequired(.storageObjectCreated)
-        self.functionPath = try container.sdkDecodeIfPresent(.functionPath)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-            try sdkValidateRawEnum(
-                "type",
-                self.type,
-                StorageObjectCreatedTriggerCreateRequestType.allCases.map(\.rawValue)
-            )
-            try sdkValidatePattern("function_slug", self.functionSlug, #"^[a-z0-9]{1,20}$"#)
-            try validateLength("name", self.name, min: 1, max: 256)
-        if let value = self.functionPath {
+        type = try container.sdkDecodeRequired(.type)
+        functionSlug = try container.sdkDecodeRequired(.functionSlug)
+        name = try container.sdkDecodeRequired(.name)
+        storageObjectCreated = try container.sdkDecodeRequired(.storageObjectCreated)
+        functionPath = try container.sdkDecodeIfPresent(.functionPath)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        try sdkValidateRawEnum(
+            "type",
+            type,
+            StorageObjectCreatedTriggerCreateRequestType.allCases.map(\.rawValue)
+        )
+        try sdkValidatePattern("function_slug", functionSlug, #"^[a-z0-9]{1,20}$"#)
+        try validateLength("name", name, min: 1, max: 256)
+        if let value = functionPath {
             try validateLength("function_path", value, min: 1, max: 2048)
         }
     }

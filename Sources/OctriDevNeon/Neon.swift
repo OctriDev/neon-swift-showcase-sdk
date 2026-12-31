@@ -9,26 +9,26 @@ import Foundation
 
 public class Neon {
     var config: ClientConfig
-    public internal(set) lazy var project: ProjectNamespace = ProjectNamespace(config: config)
-    public internal(set) lazy var apiKey: ApiKeyNamespace = ApiKeyNamespace(config: config)
-    public internal(set) lazy var operation: OperationNamespace = OperationNamespace(config: config)
-    public internal(set) lazy var dataApi: DataApiNamespace = DataApiNamespace(config: config)
-    public internal(set) lazy var authLegacy: AuthLegacyNamespace = AuthLegacyNamespace(config: config)
-    public internal(set) lazy var auth: AuthNamespace = AuthNamespace(config: config)
-    public internal(set) lazy var branch: BranchNamespace = BranchNamespace(config: config)
-    public internal(set) lazy var realtime: RealtimeNamespace = RealtimeNamespace(config: config)
-    public internal(set) lazy var endpoint: EndpointNamespace = EndpointNamespace(config: config)
-    public internal(set) lazy var consumption: ConsumptionNamespace = ConsumptionNamespace(config: config)
-    public internal(set) lazy var organizations: OrganizationsNamespace = OrganizationsNamespace(config: config)
-    public internal(set) lazy var region: RegionNamespace = RegionNamespace(config: config)
-    public internal(set) lazy var users: UsersNamespace = UsersNamespace(config: config)
-    public internal(set) lazy var snapshot: SnapshotNamespace = SnapshotNamespace(config: config)
-    public internal(set) lazy var buckets: BucketsNamespace = BucketsNamespace(config: config)
-    public internal(set) lazy var storage: StorageNamespace = StorageNamespace(config: config)
-    public internal(set) lazy var aiGateway: AiGatewayNamespace = AiGatewayNamespace(config: config)
-    public internal(set) lazy var logs: LogsNamespace = LogsNamespace(config: config)
-    public internal(set) lazy var credentials: CredentialsNamespace = CredentialsNamespace(config: config)
-    public internal(set) lazy var functions: FunctionsNamespace = FunctionsNamespace(config: config)
+    public internal(set) lazy var project: ProjectNamespace = .init(config: config)
+    public internal(set) lazy var apiKey: ApiKeyNamespace = .init(config: config)
+    public internal(set) lazy var operation: OperationNamespace = .init(config: config)
+    public internal(set) lazy var dataApi: DataApiNamespace = .init(config: config)
+    public internal(set) lazy var authLegacy: AuthLegacyNamespace = .init(config: config)
+    public internal(set) lazy var auth: AuthNamespace = .init(config: config)
+    public internal(set) lazy var branch: BranchNamespace = .init(config: config)
+    public internal(set) lazy var realtime: RealtimeNamespace = .init(config: config)
+    public internal(set) lazy var endpoint: EndpointNamespace = .init(config: config)
+    public internal(set) lazy var consumption: ConsumptionNamespace = .init(config: config)
+    public internal(set) lazy var organizations: OrganizationsNamespace = .init(config: config)
+    public internal(set) lazy var region: RegionNamespace = .init(config: config)
+    public internal(set) lazy var users: UsersNamespace = .init(config: config)
+    public internal(set) lazy var snapshot: SnapshotNamespace = .init(config: config)
+    public internal(set) lazy var buckets: BucketsNamespace = .init(config: config)
+    public internal(set) lazy var storage: StorageNamespace = .init(config: config)
+    public internal(set) lazy var aiGateway: AiGatewayNamespace = .init(config: config)
+    public internal(set) lazy var logs: LogsNamespace = .init(config: config)
+    public internal(set) lazy var credentials: CredentialsNamespace = .init(config: config)
+    public internal(set) lazy var functions: FunctionsNamespace = .init(config: config)
     public init(config: ClientConfig) {
         self.config = config
         sdkRebuildNamespaces()
@@ -43,12 +43,24 @@ public class Neon {
     public func setLoggingConfig(_ logging: LoggingConfig? = nil) -> LoggingConfig {
         var current = config.logging ?? LoggingConfig()
         if let overrides = logging {
-            if let endpoint = overrides.endpoint { current.endpoint = endpoint }
-            if let apiKey = overrides.apiKey { current.apiKey = apiKey }
-            if let environment = overrides.environment { current.environment = environment }
-            if let release = overrides.release { current.release = release }
-            if let user = overrides.user { current.user = user }
-            if let tags = overrides.tags { current.tags = tags }
+            if let endpoint = overrides.endpoint {
+                current.endpoint = endpoint
+            }
+            if let apiKey = overrides.apiKey {
+                current.apiKey = apiKey
+            }
+            if let environment = overrides.environment {
+                current.environment = environment
+            }
+            if let release = overrides.release {
+                current.release = release
+            }
+            if let user = overrides.user {
+                current.user = user
+            }
+            if let tags = overrides.tags {
+                current.tags = tags
+            }
             current.filterPii = overrides.filterPii
         }
         // Opting in IS the point of this call, so enabled flips to true unless the
@@ -60,25 +72,25 @@ public class Neon {
     }
 
     private func sdkRebuildNamespaces() {
-        self.project = ProjectNamespace(config: self.config)
-        self.apiKey = ApiKeyNamespace(config: self.config)
-        self.operation = OperationNamespace(config: self.config)
-        self.dataApi = DataApiNamespace(config: self.config)
-        self.authLegacy = AuthLegacyNamespace(config: self.config)
-        self.auth = AuthNamespace(config: self.config)
-        self.branch = BranchNamespace(config: self.config)
-        self.realtime = RealtimeNamespace(config: self.config)
-        self.endpoint = EndpointNamespace(config: self.config)
-        self.consumption = ConsumptionNamespace(config: self.config)
-        self.organizations = OrganizationsNamespace(config: self.config)
-        self.region = RegionNamespace(config: self.config)
-        self.users = UsersNamespace(config: self.config)
-        self.snapshot = SnapshotNamespace(config: self.config)
-        self.buckets = BucketsNamespace(config: self.config)
-        self.storage = StorageNamespace(config: self.config)
-        self.aiGateway = AiGatewayNamespace(config: self.config)
-        self.logs = LogsNamespace(config: self.config)
-        self.credentials = CredentialsNamespace(config: self.config)
-        self.functions = FunctionsNamespace(config: self.config)
+        project = ProjectNamespace(config: config)
+        apiKey = ApiKeyNamespace(config: config)
+        operation = OperationNamespace(config: config)
+        dataApi = DataApiNamespace(config: config)
+        authLegacy = AuthLegacyNamespace(config: config)
+        auth = AuthNamespace(config: config)
+        branch = BranchNamespace(config: config)
+        realtime = RealtimeNamespace(config: config)
+        endpoint = EndpointNamespace(config: config)
+        consumption = ConsumptionNamespace(config: config)
+        organizations = OrganizationsNamespace(config: config)
+        region = RegionNamespace(config: config)
+        users = UsersNamespace(config: config)
+        snapshot = SnapshotNamespace(config: config)
+        buckets = BucketsNamespace(config: config)
+        storage = StorageNamespace(config: config)
+        aiGateway = AiGatewayNamespace(config: config)
+        logs = LogsNamespace(config: config)
+        credentials = CredentialsNamespace(config: config)
+        functions = FunctionsNamespace(config: config)
     }
 }

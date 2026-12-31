@@ -26,6 +26,7 @@ public enum ApiKeyMethods {
         )
         return responseEnvelope.sdkResources()
     }
+
     /// Creates an API key. The `key_name` is a user-specified name for the key. Returns an `id` and `key`; the `key` is
     /// a randomly generated, 64-bit token required to access the Neon API. Store the key securely — it is only returned
     /// once. API keys can also be managed in the Neon Console. See [Manage API
@@ -55,6 +56,7 @@ public enum ApiKeyMethods {
         )
         return responseEnvelope.sdkResource()
     }
+
     /// Revokes the specified API key. An API key that is no longer needed can be revoked. This action cannot be
     /// reversed. API keys can also be managed in the Neon Console. See [Manage API
     /// keys](https://neon.com/docs/manage/api-keys/).
@@ -84,6 +86,6 @@ struct CreateApiKeyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.keyName, forKey: SdkCodingKey("key_name"))
+        try keyedContainer.encode(keyName, forKey: SdkCodingKey("key_name"))
     }
 }

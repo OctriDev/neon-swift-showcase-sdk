@@ -27,12 +27,12 @@ public struct VPCEndpointWithRegion: Codable {
     }
 }
 
-extension VPCEndpointWithRegion {
-    public init(from decoder: Decoder) throws {
+public extension VPCEndpointWithRegion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vpcEndpointId = try container.sdkDecodeRequired(.vpcEndpointId)
-        self.label = try container.sdkDecodeRequired(.label)
-        self.regionId = try container.sdkDecodeRequired(.regionId)
+        vpcEndpointId = try container.sdkDecodeRequired(.vpcEndpointId)
+        label = try container.sdkDecodeRequired(.label)
+        regionId = try container.sdkDecodeRequired(.regionId)
     }
 }
 
@@ -51,9 +51,9 @@ public struct VPCEndpointsWithRegionResponse: Codable, SdkResource {
     }
 }
 
-extension VPCEndpointsWithRegionResponse {
-    public init(from decoder: Decoder) throws {
+public extension VPCEndpointsWithRegionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.endpoints = try container.sdkDecodeRequired(.endpoints)
+        endpoints = try container.sdkDecodeRequired(.endpoints)
     }
 }

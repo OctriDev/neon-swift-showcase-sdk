@@ -48,17 +48,17 @@ public struct AnnotationData: Codable {
     }
 }
 
-extension AnnotationData {
-    public init(from decoder: Decoder) throws {
+public extension AnnotationData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.createdAt {
+        object = try container.sdkDecodeRequired(.object)
+        value = try container.sdkDecodeRequired(.value)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -82,11 +82,11 @@ public struct AnnotationObjectData: Codable {
     }
 }
 
-extension AnnotationObjectData {
-    public init(from decoder: Decoder) throws {
+public extension AnnotationObjectData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -106,10 +106,10 @@ public struct AnnotationCreateValueRequest: Codable {
     }
 }
 
-extension AnnotationCreateValueRequest {
-    public init(from decoder: Decoder) throws {
+public extension AnnotationCreateValueRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.annotationValue = try container.sdkDecodeIfPresent(.annotationValue)
+        annotationValue = try container.sdkDecodeIfPresent(.annotationValue)
     }
 }
 
@@ -127,10 +127,10 @@ public struct AnnotationResponse: Codable {
     }
 }
 
-extension AnnotationResponse {
-    public init(from decoder: Decoder) throws {
+public extension AnnotationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.annotation = try container.sdkDecodeRequired(.annotation)
+        annotation = try container.sdkDecodeRequired(.annotation)
     }
 }
 
@@ -149,9 +149,9 @@ public struct AnnotationsMapResponse: Codable {
     }
 }
 
-extension AnnotationsMapResponse {
-    public init(from decoder: Decoder) throws {
+public extension AnnotationsMapResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.annotations = try container.sdkDecodeRequired(.annotations)
+        annotations = try container.sdkDecodeRequired(.annotations)
     }
 }

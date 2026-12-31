@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthMethods {
+public extension AuthMethods {
     /// Returns all plugin configurations for Neon Auth in a single response. This endpoint aggregates organization,
     /// email provider, email and password, OAuth providers, and localhost settings.
     ///
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
-    public static func getAuthPluginConfigs(
+    static func getAuthPluginConfigs(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -31,7 +31,7 @@ extension AuthMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/auth/plugins"
+                "/auth/plugins",
             ].joined(),
             config: config,
             decoder: .json,

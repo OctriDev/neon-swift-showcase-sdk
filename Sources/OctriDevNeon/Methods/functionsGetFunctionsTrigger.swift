@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FunctionsMethods {
+public extension FunctionsMethods {
     /// Returns the trigger visible on the branch. The supported trigger types are `schedule` and
     /// `storage_object_created`. **Note**: This endpoint is currently in Beta.
     ///
@@ -15,7 +15,7 @@ extension FunctionsMethods {
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
     ///   - triggerId: The opaque, project-wide trigger ID
-    public static func getFunctionsTrigger(
+    static func getFunctionsTrigger(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -37,7 +37,7 @@ extension FunctionsMethods {
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
                 "/triggers/",
-                sdkPathParameter("trigger_id", triggerId)
+                sdkPathParameter("trigger_id", triggerId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -66,7 +66,7 @@ extension FunctionsMethods {
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
     ///   - triggerId: The opaque, project-wide trigger ID
-    public static func updateFunctionTrigger(
+    static func updateFunctionTrigger(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -89,10 +89,10 @@ extension FunctionsMethods {
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
                 "/triggers/",
-                sdkPathParameter("trigger_id", triggerId)
+                sdkPathParameter("trigger_id", triggerId),
             ].joined(),
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "updateFunctionTrigger",
             options: requestOptions,

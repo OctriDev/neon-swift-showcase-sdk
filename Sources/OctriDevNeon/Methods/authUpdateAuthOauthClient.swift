@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthMethods {
-    public struct UpdateAuthOAuthClientOptions: Codable {
+public extension AuthMethods {
+    struct UpdateAuthOAuthClientOptions: Codable {
         public var projectId: String
         public var branchId: String
         public var clientId: String
@@ -53,7 +53,7 @@ extension AuthMethods {
     ///   - disabled: Whether the client is disabled.
     ///   - resources: Identifiers of the protected resources to link the client to.
     ///     When provided, replaces the stored list.
-    public static func updateAuthOAuthClient(
+    static func updateAuthOAuthClient(
         config: ClientConfig,
         options: UpdateAuthOAuthClientOptions,
         requestOptions: RequestOptions? = nil
@@ -87,7 +87,7 @@ extension AuthMethods {
                 "/branches/",
                 sdkPathParameter("branch_id", options.branchId),
                 "/auth/oauth-provider/clients/",
-                sdkPathParameter("client_id", options.clientId)
+                sdkPathParameter("client_id", options.clientId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -109,18 +109,18 @@ struct UpdateAuthOAuthClientRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.redirectUris, forKey: SdkCodingKey("redirect_uris"))
-        try keyedContainer.encodeIfPresent(self.skipConsent, forKey: SdkCodingKey("skip_consent"))
-        try keyedContainer.encodeIfPresent(self.disabled, forKey: SdkCodingKey("disabled"))
-        try keyedContainer.encodeIfPresent(self.resources, forKey: SdkCodingKey("resources"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(redirectUris, forKey: SdkCodingKey("redirect_uris"))
+        try keyedContainer.encodeIfPresent(skipConsent, forKey: SdkCodingKey("skip_consent"))
+        try keyedContainer.encodeIfPresent(disabled, forKey: SdkCodingKey("disabled"))
+        try keyedContainer.encodeIfPresent(resources, forKey: SdkCodingKey("resources"))
     }
 
     init(options: AuthMethods.UpdateAuthOAuthClientOptions) {
-        self.name = options.name
-        self.redirectUris = options.redirectUris
-        self.skipConsent = options.skipConsent
-        self.disabled = options.disabled
-        self.resources = options.resources
+        name = options.name
+        redirectUris = options.redirectUris
+        skipConsent = options.skipConsent
+        disabled = options.disabled
+        resources = options.resources
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension LogsMethods {
+public extension LogsMethods {
     /// Lists the low-cardinality log fields observed on this branch whose distinct values can be discovered with the
     /// log field-values endpoint. The set is computed per branch and grows as new fields are observed, so treat it as
     /// data rather than a fixed list: discover a field here, then pass it as `field_name` to the field-values endpoint.
@@ -16,7 +16,7 @@ extension LogsMethods {
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
-    public static func listLogsFields(
+    static func listLogsFields(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -33,7 +33,7 @@ extension LogsMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/logs/fields"
+                "/logs/fields",
             ].joined(),
             config: config,
             decoder: .json,

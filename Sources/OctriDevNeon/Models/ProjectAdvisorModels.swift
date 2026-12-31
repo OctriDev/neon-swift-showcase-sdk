@@ -73,19 +73,19 @@ public struct AdvisorIssue: Codable {
     }
 }
 
-extension AdvisorIssue {
-    public init(from decoder: Decoder) throws {
+public extension AdvisorIssue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.title = try container.sdkDecodeRequired(.title)
-        self.level = try container.sdkDecodeRequired(.level)
-        self.facing = try container.sdkDecodeRequired(.facing)
-        self.categories = try container.sdkDecodeRequired(.categories)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.detail = try container.sdkDecodeRequired(.detail)
-        self.remediation = try container.sdkDecodeRequired(.remediation)
-        self.metadata = try container.sdkDecodeRequired(.metadata)
-        self.cacheKey = try container.sdkDecodeRequired(.cacheKey)
+        name = try container.sdkDecodeRequired(.name)
+        title = try container.sdkDecodeRequired(.title)
+        level = try container.sdkDecodeRequired(.level)
+        facing = try container.sdkDecodeRequired(.facing)
+        categories = try container.sdkDecodeRequired(.categories)
+        description = try container.sdkDecodeRequired(.description)
+        detail = try container.sdkDecodeRequired(.detail)
+        remediation = try container.sdkDecodeRequired(.remediation)
+        metadata = try container.sdkDecodeRequired(.metadata)
+        cacheKey = try container.sdkDecodeRequired(.cacheKey)
     }
 }
 

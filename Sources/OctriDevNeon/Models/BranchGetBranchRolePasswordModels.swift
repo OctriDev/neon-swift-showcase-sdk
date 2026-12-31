@@ -20,9 +20,9 @@ public struct RolePasswordResponse: Codable, SdkResource {
     }
 }
 
-extension RolePasswordResponse {
-    public init(from decoder: Decoder) throws {
+public extension RolePasswordResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.password = try container.sdkDecodeRequired(.password)
+        password = try container.sdkDecodeRequired(.password)
     }
 }

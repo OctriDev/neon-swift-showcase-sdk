@@ -7,15 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthNamespace {
-/// Returns all plugin configurations for Neon Auth in a single response. This endpoint aggregates organization, email
-/// provider, email and password, OAuth providers, and localhost settings.
-    public func getPluginConfigs(
+public extension AuthNamespace {
+    /// Returns all plugin configurations for Neon Auth in a single response. This endpoint aggregates organization,
+    /// email
+    /// provider, email and password, OAuth providers, and localhost settings.
+    func getPluginConfigs(
         projectId: String,
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthPluginConfigs {
-        return try await AuthMethods.getAuthPluginConfigs(
+        try await AuthMethods.getAuthPluginConfigs(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -23,9 +24,9 @@ extension AuthNamespace {
         )
     }
 
-/// Updates the organization plugin configuration for Neon Auth. The organization plugin enables multi-tenant
-/// organization support.
-    public func updateOrganizationPlugin(
+    /// Updates the organization plugin configuration for Neon Auth. The organization plugin enables multi-tenant
+    /// organization support.
+    func updateOrganizationPlugin(
         projectId: String,
         branchId: String,
         enabled: Bool? = nil,
@@ -35,7 +36,7 @@ extension AuthNamespace {
         sendInvitationEmail: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthOrganizationConfig {
-        return try await AuthMethods.updateAuthOrganizationPlugin(
+        try await AuthMethods.updateAuthOrganizationPlugin(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -48,9 +49,10 @@ extension AuthNamespace {
         )
     }
 
-/// Updates the magic link plugin configuration for Neon Auth. The magic link plugin enables passwordless authentication
-/// via email magic links.
-    public func updateMagicLinkPlugin(
+    /// Updates the magic link plugin configuration for Neon Auth. The magic link plugin enables passwordless
+    /// authentication
+    /// via email magic links.
+    func updateMagicLinkPlugin(
         projectId: String,
         branchId: String,
         enabled: Bool? = nil,
@@ -58,7 +60,7 @@ extension AuthNamespace {
         disableSignUp: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthMagicLinkConfig {
-        return try await AuthMethods.updateAuthMagicLinkPlugin(
+        try await AuthMethods.updateAuthMagicLinkPlugin(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -69,14 +71,14 @@ extension AuthNamespace {
         )
     }
 
-/// Returns the phone number plugin configuration for Neon Auth. The phone number plugin enables phone-based OTP
-/// authentication.
-    public func getPhoneNumberPlugin(
+    /// Returns the phone number plugin configuration for Neon Auth. The phone number plugin enables phone-based OTP
+    /// authentication.
+    func getPhoneNumberPlugin(
         projectId: String,
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthPhoneNumberConfig {
-        return try await AuthMethods.getAuthPhoneNumberPlugin(
+        try await AuthMethods.getAuthPhoneNumberPlugin(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -84,18 +86,19 @@ extension AuthNamespace {
         )
     }
 
-/// Updates the phone number plugin configuration for Neon Auth. Only the fields provided in the request body are
-/// updated; omitted fields retain their current values. The phone number plugin enables phone-based OTP authentication.
-/// OTP codes are delivered via the `send.otp` webhook event with `delivery_preference: "sms"`. A webhook must be
-/// configured with the `send.otp` event enabled for SMS delivery to work.
-    public func updatePhoneNumberPlugin(
+    /// Updates the phone number plugin configuration for Neon Auth. Only the fields provided in the request body are
+    /// updated; omitted fields retain their current values. The phone number plugin enables phone-based OTP
+    /// authentication.
+    /// OTP codes are delivered via the `send.otp` webhook event with `delivery_preference: "sms"`. A webhook must be
+    /// configured with the `send.otp` event enabled for SMS delivery to work.
+    func updatePhoneNumberPlugin(
         projectId: String,
         branchId: String,
         enabled: Bool? = nil,
         otpExpiresIn: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthPhoneNumberConfig {
-        return try await AuthMethods.updateAuthPhoneNumberPlugin(
+        try await AuthMethods.updateAuthPhoneNumberPlugin(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -105,14 +108,15 @@ extension AuthNamespace {
         )
     }
 
-/// Returns the OAuth provider plugin configuration for Neon Auth. The OAuth provider plugin lets Neon Auth act as an
-/// OAuth 2.1 authorization server for your own clients, such as MCP clients.
-    public func getOAuthProviderPlugin(
+    /// Returns the OAuth provider plugin configuration for Neon Auth. The OAuth provider plugin lets Neon Auth act as
+    /// an
+    /// OAuth 2.1 authorization server for your own clients, such as MCP clients.
+    func getOAuthProviderPlugin(
         projectId: String,
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthOAuthProviderConfig {
-        return try await AuthMethods.getAuthOAuthProviderPlugin(
+        try await AuthMethods.getAuthOAuthProviderPlugin(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -120,11 +124,11 @@ extension AuthNamespace {
         )
     }
 
-/// Updates the OAuth provider plugin configuration for Neon Auth. Only the fields provided in the request body are
-/// updated; omitted fields retain their current values. A provided `resources` list replaces the stored list. A
-/// provided `mcp` object replaces the stored MCP configuration and must include `resource`. The plugin can only be
-/// enabled on the project's root branch.
-    public func updateOAuthProviderPlugin(
+    /// Updates the OAuth provider plugin configuration for Neon Auth. Only the fields provided in the request body are
+    /// updated; omitted fields retain their current values. A provided `resources` list replaces the stored list. A
+    /// provided `mcp` object replaces the stored MCP configuration and must include `resource`. The plugin can only be
+    /// enabled on the project's root branch.
+    func updateOAuthProviderPlugin(
         projectId: String,
         branchId: String,
         enabled: Bool? = nil,
@@ -134,7 +138,7 @@ extension AuthNamespace {
         resources: [NeonAuthOAuthProviderResource]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthOAuthProviderConfig {
-        return try await AuthMethods.updateAuthOAuthProviderPlugin(
+        try await AuthMethods.updateAuthOAuthProviderPlugin(
             config: config,
             projectId: projectId,
             branchId: branchId,

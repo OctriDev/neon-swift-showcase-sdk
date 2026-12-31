@@ -45,13 +45,13 @@ public struct VPCEndpointDetails: Codable, SdkResource {
     }
 }
 
-extension VPCEndpointDetails {
-    public init(from decoder: Decoder) throws {
+public extension VPCEndpointDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vpcEndpointId = try container.sdkDecodeRequired(.vpcEndpointId)
-        self.label = try container.sdkDecodeRequired(.label)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.numRestrictedProjects = try container.sdkDecodeRequired(.numRestrictedProjects)
-        self.exampleRestrictedProjects = try container.sdkDecodeRequired(.exampleRestrictedProjects)
+        vpcEndpointId = try container.sdkDecodeRequired(.vpcEndpointId)
+        label = try container.sdkDecodeRequired(.label)
+        state = try container.sdkDecodeRequired(.state)
+        numRestrictedProjects = try container.sdkDecodeRequired(.numRestrictedProjects)
+        exampleRestrictedProjects = try container.sdkDecodeRequired(.exampleRestrictedProjects)
     }
 }

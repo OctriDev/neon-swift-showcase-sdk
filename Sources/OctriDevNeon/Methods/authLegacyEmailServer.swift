@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthLegacyMethods {
+public extension AuthLegacyMethods {
     /// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/email_provider` instead. Removal scheduled for
     /// March 1, 2026.
     ///
@@ -15,7 +15,7 @@ extension AuthLegacyMethods {
     ///   - projectId: The Neon project ID
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func getAuthLegacyEmailServer(
+    static func getAuthLegacyEmailServer(
         config: ClientConfig,
         projectId: String,
         requestOptions: RequestOptions? = nil
@@ -44,7 +44,7 @@ extension AuthLegacyMethods {
     ///   - projectId: The Neon project ID
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func updateAuthLegacyEmailServer(
+    static func updateAuthLegacyEmailServer(
         config: ClientConfig,
         projectId: String,
         body: NeonAuthEmailServerConfig,
@@ -56,7 +56,7 @@ extension AuthLegacyMethods {
             "PATCH",
             ["/projects/", sdkPathParameter("project_id", projectId), "/auth/email_server"].joined(),
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "updateAuthLegacyEmailServer",
             options: requestOptions,

@@ -13,7 +13,6 @@ public indirect enum Trigger {
 }
 
 extension Trigger: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -41,11 +40,11 @@ extension Trigger: Codable {
 extension Trigger {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "schedule": return .scheduleTrigger(try ScheduleTrigger(from: decoder))
-        case "storage_object_created": return .storageObjectCreatedTrigger(
-            try StorageObjectCreatedTrigger(from: decoder)
-        )
-        default: return nil
+        case "schedule": try .scheduleTrigger(ScheduleTrigger(from: decoder))
+        case "storage_object_created": try .storageObjectCreatedTrigger(
+                StorageObjectCreatedTrigger(from: decoder)
+            )
+        default: nil
         }
     }
 }
@@ -102,16 +101,16 @@ public struct NeonFunction: Codable {
     }
 }
 
-extension NeonFunction {
-    public init(from decoder: Decoder) throws {
+public extension NeonFunction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.invocationUrl = try container.sdkDecodeRequired(.invocationUrl)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.currentDeployment = try container.sdkDecodeIfPresent(.currentDeployment)
-        self.activeDeployment = try container.sdkDecodeIfPresent(.activeDeployment)
+        id = try container.sdkDecodeRequired(.id)
+        slug = try container.sdkDecodeRequired(.slug)
+        name = try container.sdkDecodeRequired(.name)
+        invocationUrl = try container.sdkDecodeRequired(.invocationUrl)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        currentDeployment = try container.sdkDecodeIfPresent(.currentDeployment)
+        activeDeployment = try container.sdkDecodeIfPresent(.activeDeployment)
     }
 }
 
@@ -127,15 +126,15 @@ public struct FunctionTriggerSchedule: Codable {
 
     public init(cron: String) throws {
         self.cron = cron
-            try validateLength("cron", self.cron, min: 1, max: 1024)
+        try validateLength("cron", self.cron, min: 1, max: 1024)
     }
 }
 
-extension FunctionTriggerSchedule {
-    public init(from decoder: Decoder) throws {
+public extension FunctionTriggerSchedule {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cron = try container.sdkDecodeRequired(.cron)
-            try validateLength("cron", self.cron, min: 1, max: 1024)
+        cron = try container.sdkDecodeRequired(.cron)
+        try validateLength("cron", cron, min: 1, max: 1024)
     }
 }
 
@@ -155,10 +154,10 @@ public struct TriggerResponse: Codable, SdkResource {
     }
 }
 
-extension TriggerResponse {
-    public init(from decoder: Decoder) throws {
+public extension TriggerResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.trigger = try container.sdkDecodeRequired(.trigger)
+        trigger = try container.sdkDecodeRequired(.trigger)
     }
 }
 
@@ -210,15 +209,15 @@ public struct NeonFunctionDeployment: Codable {
     }
 }
 
-extension NeonFunctionDeployment {
-    public init(from decoder: Decoder) throws {
+public extension NeonFunctionDeployment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.memoryMib = try container.sdkDecodeRequired(.memoryMib)
-        self.runtime = try container.sdkDecodeRequired(.runtime)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.environment = try container.sdkDecodeIfPresent(.environment)
+        id = try container.sdkDecodeRequired(.id)
+        status = try container.sdkDecodeRequired(.status)
+        memoryMib = try container.sdkDecodeRequired(.memoryMib)
+        runtime = try container.sdkDecodeRequired(.runtime)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        environment = try container.sdkDecodeIfPresent(.environment)
         self.error = try container.sdkDecodeIfPresent(.error)
     }
 }
@@ -286,17 +285,17 @@ public struct CustomDomain: Codable, SdkResource {
     }
 }
 
-extension CustomDomain {
-    public init(from decoder: Decoder) throws {
+public extension CustomDomain {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domain = try container.sdkDecodeRequired(.domain)
-        self.entityType = try container.sdkDecodeRequired(.entityType)
-        self.entityId = try container.sdkDecodeRequired(.entityId)
-        self.cnameTarget = try container.sdkDecodeRequired(.cnameTarget)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.dnsStatus = try container.sdkDecodeIfPresent(.dnsStatus)
-        self.bindingStatus = try container.sdkDecodeIfPresent(.bindingStatus)
-        self.statusReason = try container.sdkDecodeIfPresent(.statusReason)
+        domain = try container.sdkDecodeRequired(.domain)
+        entityType = try container.sdkDecodeRequired(.entityType)
+        entityId = try container.sdkDecodeRequired(.entityId)
+        cnameTarget = try container.sdkDecodeRequired(.cnameTarget)
+        status = try container.sdkDecodeIfPresent(.status)
+        dnsStatus = try container.sdkDecodeIfPresent(.dnsStatus)
+        bindingStatus = try container.sdkDecodeIfPresent(.bindingStatus)
+        statusReason = try container.sdkDecodeIfPresent(.statusReason)
     }
 }
 
@@ -356,45 +355,45 @@ public struct StorageObjectCreatedTrigger: Codable {
         self.enabled = enabled
         self.version = version
         self.inherited = inherited
-            try sdkValidateRawEnum("type", self.type, StorageObjectCreatedTriggerType.allCases.map(\.rawValue))
-            try validateLength("trigger_id", sdkWireString(self.triggerId), min: 1, max: 128)
-            try sdkValidatePattern("trigger_id", sdkWireString(self.triggerId), #"^[A-Za-z0-9][A-Za-z0-9_.\-]{0,127}$"#)
-            try validateRange(
-                "version",
-                Double(self.version),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try sdkValidateRawEnum("type", self.type, StorageObjectCreatedTriggerType.allCases.map(\.rawValue))
+        try validateLength("trigger_id", sdkWireString(self.triggerId), min: 1, max: 128)
+        try sdkValidatePattern("trigger_id", sdkWireString(self.triggerId), #"^[A-Za-z0-9][A-Za-z0-9_.\-]{0,127}$"#)
+        try validateRange(
+            "version",
+            Double(self.version),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension StorageObjectCreatedTrigger {
-    public init(from decoder: Decoder) throws {
+public extension StorageObjectCreatedTrigger {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.triggerId = try container.sdkDecodeRequired(.triggerId)
-        self.functionSlug = try container.sdkDecodeRequired(.functionSlug)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.functionPath = try container.sdkDecodeRequired(.functionPath)
-        self.storageObjectCreated = try container.sdkDecodeRequired(.storageObjectCreated)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.version = try container.sdkDecodeRequired(.version)
-        self.inherited = try container.sdkDecodeRequired(.inherited)
-            try sdkValidateRawEnum("type", self.type, StorageObjectCreatedTriggerType.allCases.map(\.rawValue))
-            try validateLength("trigger_id", sdkWireString(self.triggerId), min: 1, max: 128)
-            try sdkValidatePattern("trigger_id", sdkWireString(self.triggerId), #"^[A-Za-z0-9][A-Za-z0-9_.\-]{0,127}$"#)
-            try validateRange(
-                "version",
-                Double(self.version),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        type = try container.sdkDecodeRequired(.type)
+        triggerId = try container.sdkDecodeRequired(.triggerId)
+        functionSlug = try container.sdkDecodeRequired(.functionSlug)
+        name = try container.sdkDecodeRequired(.name)
+        functionPath = try container.sdkDecodeRequired(.functionPath)
+        storageObjectCreated = try container.sdkDecodeRequired(.storageObjectCreated)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        version = try container.sdkDecodeRequired(.version)
+        inherited = try container.sdkDecodeRequired(.inherited)
+        try sdkValidateRawEnum("type", type, StorageObjectCreatedTriggerType.allCases.map(\.rawValue))
+        try validateLength("trigger_id", sdkWireString(triggerId), min: 1, max: 128)
+        try sdkValidatePattern("trigger_id", sdkWireString(triggerId), #"^[A-Za-z0-9][A-Za-z0-9_.\-]{0,127}$"#)
+        try validateRange(
+            "version",
+            Double(version),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -418,7 +417,7 @@ public struct FunctionTriggerStorageObjectCreated: Codable {
     public init(bucketName: String, prefix: String? = nil) throws {
         self.bucketName = bucketName
         self.prefix = prefix
-            try validateLength("bucket_name", self.bucketName, min: 3, max: 63)
+        try validateLength("bucket_name", self.bucketName, min: 3, max: 63)
         if let value = self.prefix {
             try validateLength("prefix", value, min: 1, max: 1024)
             try sdkValidatePattern("prefix", value, #"^[^\x00-\x1f\x7f-\x9f]+$"#)
@@ -426,13 +425,13 @@ public struct FunctionTriggerStorageObjectCreated: Codable {
     }
 }
 
-extension FunctionTriggerStorageObjectCreated {
-    public init(from decoder: Decoder) throws {
+public extension FunctionTriggerStorageObjectCreated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.bucketName = try container.sdkDecodeRequired(.bucketName)
-        self.prefix = try container.sdkDecodeIfPresent(.prefix)
-            try validateLength("bucket_name", self.bucketName, min: 3, max: 63)
-        if let value = self.prefix {
+        bucketName = try container.sdkDecodeRequired(.bucketName)
+        prefix = try container.sdkDecodeIfPresent(.prefix)
+        try validateLength("bucket_name", bucketName, min: 3, max: 63)
+        if let value = prefix {
             try validateLength("prefix", value, min: 1, max: 1024)
             try sdkValidatePattern("prefix", value, #"^[^\x00-\x1f\x7f-\x9f]+$"#)
         }
@@ -498,46 +497,46 @@ public struct ScheduleTrigger: Codable {
         self.version = version
         self.nextRunAt = nextRunAt
         self.inherited = inherited
-            try sdkValidateRawEnum("type", self.type, ScheduleTriggerType.allCases.map(\.rawValue))
-            try validateLength("trigger_id", sdkWireString(self.triggerId), min: 1, max: 128)
-            try sdkValidatePattern("trigger_id", sdkWireString(self.triggerId), #"^[A-Za-z0-9][A-Za-z0-9_.\-]{0,127}$"#)
-            try validateRange(
-                "version",
-                Double(self.version),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try sdkValidateRawEnum("type", self.type, ScheduleTriggerType.allCases.map(\.rawValue))
+        try validateLength("trigger_id", sdkWireString(self.triggerId), min: 1, max: 128)
+        try sdkValidatePattern("trigger_id", sdkWireString(self.triggerId), #"^[A-Za-z0-9][A-Za-z0-9_.\-]{0,127}$"#)
+        try validateRange(
+            "version",
+            Double(self.version),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension ScheduleTrigger {
-    public init(from decoder: Decoder) throws {
+public extension ScheduleTrigger {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.triggerId = try container.sdkDecodeRequired(.triggerId)
-        self.functionSlug = try container.sdkDecodeRequired(.functionSlug)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.functionPath = try container.sdkDecodeRequired(.functionPath)
-        self.schedule = try container.sdkDecodeRequired(.schedule)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.version = try container.sdkDecodeRequired(.version)
-        self.nextRunAt = try container.sdkDecodeIfPresent(.nextRunAt)
-        self.inherited = try container.sdkDecodeRequired(.inherited)
-            try sdkValidateRawEnum("type", self.type, ScheduleTriggerType.allCases.map(\.rawValue))
-            try validateLength("trigger_id", sdkWireString(self.triggerId), min: 1, max: 128)
-            try sdkValidatePattern("trigger_id", sdkWireString(self.triggerId), #"^[A-Za-z0-9][A-Za-z0-9_.\-]{0,127}$"#)
-            try validateRange(
-                "version",
-                Double(self.version),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        type = try container.sdkDecodeRequired(.type)
+        triggerId = try container.sdkDecodeRequired(.triggerId)
+        functionSlug = try container.sdkDecodeRequired(.functionSlug)
+        name = try container.sdkDecodeRequired(.name)
+        functionPath = try container.sdkDecodeRequired(.functionPath)
+        schedule = try container.sdkDecodeRequired(.schedule)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        version = try container.sdkDecodeRequired(.version)
+        nextRunAt = try container.sdkDecodeIfPresent(.nextRunAt)
+        inherited = try container.sdkDecodeRequired(.inherited)
+        try sdkValidateRawEnum("type", type, ScheduleTriggerType.allCases.map(\.rawValue))
+        try validateLength("trigger_id", sdkWireString(triggerId), min: 1, max: 128)
+        try sdkValidatePattern("trigger_id", sdkWireString(triggerId), #"^[A-Za-z0-9][A-Za-z0-9_.\-]{0,127}$"#)
+        try validateRange(
+            "version",
+            Double(version),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -556,10 +555,10 @@ public struct NeonFunctionResponse: Codable, SdkResource {
     }
 }
 
-extension NeonFunctionResponse {
-    public init(from decoder: Decoder) throws {
+public extension NeonFunctionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.function = try container.sdkDecodeRequired(.function)
+        function = try container.sdkDecodeRequired(.function)
     }
 }
 

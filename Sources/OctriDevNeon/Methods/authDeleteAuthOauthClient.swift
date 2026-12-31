@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthMethods {
+public extension AuthMethods {
     /// Deletes an OAuth client. Tokens already issued to the client are not revoked.
     ///
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
     ///   - clientId: The OAuth client ID
-    public static func deleteAuthOAuthClient(
+    static func deleteAuthOAuthClient(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -36,7 +36,7 @@ extension AuthMethods {
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
                 "/auth/oauth-provider/clients/",
-                sdkPathParameter("client_id", clientId)
+                sdkPathParameter("client_id", clientId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -54,7 +54,7 @@ extension AuthMethods {
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
     ///   - clientId: The OAuth client ID
-    public static func rotateAuthOAuthClientSecret(
+    static func rotateAuthOAuthClientSecret(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -77,7 +77,7 @@ extension AuthMethods {
                 sdkPathParameter("branch_id", branchId),
                 "/auth/oauth-provider/clients/",
                 sdkPathParameter("client_id", clientId),
-                "/rotate_secret"
+                "/rotate_secret",
             ].joined(),
             config: config,
             decoder: .json,
