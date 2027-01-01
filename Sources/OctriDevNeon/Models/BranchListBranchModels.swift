@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Branch domain models
-
-/// Typed representation of the `ListBranchResponse` API schema.
-public struct ListBranchResponse: Codable, SdkResource {
+public struct ListBranchResponse: Codable, Sendable, SdkResource {
     /// Branches in the project. Each includes `id`, `name`, `current_state`, and `created_at`.
     public var branches: [Branch]
     /// Map of annotations keyed by resource identifier, where each value contains the annotation data for that

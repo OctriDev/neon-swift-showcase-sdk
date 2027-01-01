@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Project domain models
-
-/// Required object value serialized in the `reasons[]` wire field.
-public struct AcceptProjectTransferRequestSatisfiesPlanErrorReasonsItem: Codable {
+public struct AcceptProjectTransferRequestSatisfiesPlanErrorReasonsItem: Codable, Sendable {
     /// Description of why the plan is not satisfied
     public var message: String
     /// A short code identifying the reason
@@ -31,8 +28,7 @@ extension AcceptProjectTransferRequestSatisfiesPlanErrorReasonsItem {
     }
 }
 
-/// Typed representation of the `AcceptProjectTransferRequestSatisfiesPlanError` API schema.
-public struct AcceptProjectTransferRequestSatisfiesPlanError: Codable {
+public struct AcceptProjectTransferRequestSatisfiesPlanError: Codable, Sendable {
     /// List of reasons why the target account's plan cannot satisfy the transfer requirements. Each item contains a
     /// `code` identifying the constraint and a `message` with a human-readable explanation.
     public var reasons: [AcceptProjectTransferRequestSatisfiesPlanErrorReasonsItem]

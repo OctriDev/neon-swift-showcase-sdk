@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class AiGatewayNamespace {
+public final class AiGatewayNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Returns the AI Gateway endpoint host for the specified branch, used to render code-snippet base URLs. A 200 response
-/// means the branch is registered and this region serves the AI gateway. A 404 response includes a `reason` field
-/// indicating why the gateway is unavailable. **Note**: This endpoint is currently in Beta.
+    /// Returns the AI Gateway endpoint host for the specified branch, used to render code-snippet base URLs. A 200
+    /// response means the branch is registered and this region serves the AI gateway. A 404 response includes a
+    /// `reason` field indicating why the gateway is unavailable. **Note**: This endpoint is currently in Beta.
     public func get(
         projectId: String,
         branchId: String,

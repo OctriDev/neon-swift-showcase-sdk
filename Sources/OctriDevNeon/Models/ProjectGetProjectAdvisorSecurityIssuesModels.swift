@@ -3,8 +3,6 @@
 
 import Foundation
 
-// Project domain models
-
 public struct GetProjectAdvisorSecurityIssuesMinSeverity: SdkOpenEnum {
     public let rawValue: String
 

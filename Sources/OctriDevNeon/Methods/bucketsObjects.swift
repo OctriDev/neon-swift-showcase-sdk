@@ -112,7 +112,7 @@ extension BucketsMethods {
         ) { $0.items }
     }
 
-    public struct ListBucketsObjectsPage {
+    public struct ListBucketsObjectsPage: Sendable {
         public let data: BucketObjectsListResponse
         public let items: [BucketObject]
         public let hasMore: Bool

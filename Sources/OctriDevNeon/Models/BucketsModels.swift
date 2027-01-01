@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Buckets domain models
-
-/// Typed representation of the `PresignResponse` API schema.
-public struct PresignResponse: Codable, SdkResource {
+public struct PresignResponse: Codable, Sendable, SdkResource {
     /// The presigned URL. Transfer the object bytes by issuing `method url` with the returned `headers`.
     public var url: String
     /// The HTTP method to use against `url`: `PUT` for an upload, `GET` for a download.
@@ -47,7 +44,7 @@ extension PresignResponse {
 
 /// Options for the presigned URL. The `operation` selects upload (`PUT`) or download (`GET`); the remaining fields
 /// are optional.
-public struct PresignRequest: Codable {
+public struct PresignRequest: Codable, Sendable {
     /// The transfer direction. `upload` returns a presigned `PUT` URL; `download` returns a presigned `GET` URL.
     public var operation: PresignRequestOperation
     /// The `Content-Type` to bind into the signed request. Only meaningful for `upload`: when set, the caller MUST
@@ -101,8 +98,7 @@ extension PresignRequest {
     }
 }
 
-/// Typed representation of the `BucketObjectsListResponse` API schema.
-public struct BucketObjectsListResponse: Codable, SdkResource {
+public struct BucketObjectsListResponse: Codable, Sendable, SdkResource {
     /// Common prefixes (folder names) collapsed under the requested `delimiter`. Empty when no `delimiter` was
     /// supplied.
     public var folders: [String]
@@ -150,8 +146,7 @@ extension BucketObjectsListResponse {
     }
 }
 
-/// Typed representation of the `BucketObjectsDeletePrefixResponse` API schema.
-public struct BucketObjectsDeletePrefixResponse: Codable, SdkResource {
+public struct BucketObjectsDeletePrefixResponse: Codable, Sendable, SdkResource {
     /// The number of objects soft-deleted under the prefix. 0 when no live object matched the prefix on this
     /// branch.
     public var deleted: Int
@@ -173,8 +168,7 @@ extension BucketObjectsDeletePrefixResponse {
     }
 }
 
-/// Typed representation of the `BucketObject` API schema.
-public struct BucketObject: Codable {
+public struct BucketObject: Codable, Sendable {
     /// The full object key.
     public var key: String
     /// The object size in bytes.
@@ -211,9 +205,7 @@ extension BucketObject {
     }
 }
 
-/// Typed representation of the `BucketResponse` API schema.
-public struct BucketResponse: Codable, SdkResource {
-    /// Required object value serialized in the `bucket` wire field.
+public struct BucketResponse: Codable, Sendable, SdkResource {
     public var bucket: Bucket
     public var sdkResource = SdkResourceContext()
 
@@ -233,9 +225,7 @@ extension BucketResponse {
     }
 }
 
-/// Typed representation of the `BucketsListResponse` API schema.
-public struct BucketsListResponse: Codable, SdkResource {
-    /// Required array value serialized in the `buckets` wire field.
+public struct BucketsListResponse: Codable, Sendable, SdkResource {
     public var buckets: [Bucket]
     public var sdkResource = SdkResourceContext()
 
@@ -255,8 +245,7 @@ extension BucketsListResponse {
     }
 }
 
-/// Typed representation of the `BucketCreateRequest` API schema.
-public struct BucketCreateRequest: Codable {
+public struct BucketCreateRequest: Codable, Sendable {
     /// The bucket name.
     public var name: String
     /// Access level for the bucket. Defaults to `private`. Set to `public_read` to allow anonymous
@@ -284,8 +273,7 @@ extension BucketCreateRequest {
     }
 }
 
-/// Typed representation of the `Bucket` API schema.
-public struct Bucket: Codable {
+public struct Bucket: Codable, Sendable {
     /// The bucket name (unique within a branch).
     public var name: String
     /// Controls anonymous access to objects in the bucket. - `private`: all reads and writes require authenticated

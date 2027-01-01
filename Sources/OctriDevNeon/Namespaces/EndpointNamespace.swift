@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class EndpointNamespace {
+public final class EndpointNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Creates a compute endpoint for the specified branch. A compute endpoint is a Neon compute instance. There is a
-/// maximum of one read-write compute endpoint per branch. If the specified branch already has a read-write compute
-/// endpoint, the operation fails. A branch can have multiple read-only compute endpoints. For more information about
-/// compute endpoints, see [Manage computes](https://neon.com/docs/manage/endpoints/).
+    /// Creates a compute endpoint for the specified branch. A compute endpoint is a Neon compute instance. There is a
+    /// maximum of one read-write compute endpoint per branch. If the specified branch already has a read-write compute
+    /// endpoint, the operation fails. A branch can have multiple read-only compute endpoints. For more information
+    /// about compute endpoints, see [Manage computes](https://neon.com/docs/manage/endpoints/).
     public func create(
         projectId: String,
         endpoint: EndpointCreateRequestEndpoint,
@@ -30,8 +30,8 @@ public class EndpointNamespace {
         )
     }
 
-/// Retrieves a list of compute endpoints for the specified project. A compute endpoint is a Neon compute instance. For
-/// information about compute endpoints, see [Manage computes](https://neon.com/docs/manage/endpoints/).
+    /// Retrieves a list of compute endpoints for the specified project. A compute endpoint is a Neon compute instance.
+    /// For information about compute endpoints, see [Manage computes](https://neon.com/docs/manage/endpoints/).
     public func list(projectId: String, requestOptions: RequestOptions? = nil) async throws -> EndpointsResponse {
         return try await EndpointMethods.listEndpoint(
             config: config,
@@ -40,9 +40,9 @@ public class EndpointNamespace {
         )
     }
 
-/// Retrieves information about the specified compute endpoint. A compute endpoint is a Neon compute instance. An
-/// `endpoint_id` has an `ep-` prefix. For information about compute endpoints, see [Manage
-/// computes](https://neon.com/docs/manage/endpoints/).
+    /// Retrieves information about the specified compute endpoint. A compute endpoint is a Neon compute instance. An
+    /// `endpoint_id` has an `ep-` prefix. For information about compute endpoints, see [Manage
+    /// computes](https://neon.com/docs/manage/endpoints/).
     public func get(
         projectId: String,
         endpointId: String,
@@ -56,10 +56,10 @@ public class EndpointNamespace {
         )
     }
 
-/// Deletes the specified compute endpoint. A compute endpoint is a Neon compute instance. Deleting a compute endpoint
-/// drops existing network connections to the compute endpoint. The deletion is completed when the last operation in the
-/// chain finishes successfully. An `endpoint_id` has an `ep-` prefix. For information about compute endpoints, see
-/// [Manage computes](https://neon.com/docs/manage/endpoints/).
+    /// Deletes the specified compute endpoint. A compute endpoint is a Neon compute instance. Deleting a compute
+    /// endpoint drops existing network connections to the compute endpoint. The deletion is completed when the last
+    /// operation in the chain finishes successfully. An `endpoint_id` has an `ep-` prefix. For information about
+    /// compute endpoints, see [Manage computes](https://neon.com/docs/manage/endpoints/).
     public func delete(
         projectId: String,
         endpointId: String,
@@ -73,11 +73,11 @@ public class EndpointNamespace {
         )
     }
 
-/// Updates the specified compute endpoint. An `endpoint_id` has an `ep-` prefix. A `branch_id` has a `br-` prefix. For
-/// more information about compute endpoints, see [Manage computes](https://neon.com/docs/manage/endpoints/). If the
-/// returned list of operations is not empty, the compute endpoint is not ready to use. The client must wait for the
-/// last operation to finish before using the compute endpoint. If the compute endpoint was idle before the update, it
-/// becomes active for a short period of time, and the control plane suspends it again after the update.
+    /// Updates the specified compute endpoint. An `endpoint_id` has an `ep-` prefix. A `branch_id` has a `br-` prefix.
+    /// For more information about compute endpoints, see [Manage computes](https://neon.com/docs/manage/endpoints/). If
+    /// the returned list of operations is not empty, the compute endpoint is not ready to use. The client must wait for
+    /// the last operation to finish before using the compute endpoint. If the compute endpoint was idle before the
+    /// update, it becomes active for a short period of time, and the control plane suspends it again after the update.
     public func update(
         projectId: String,
         endpointId: String,
@@ -93,9 +93,9 @@ public class EndpointNamespace {
         )
     }
 
-/// Starts a compute endpoint. The compute endpoint is ready to use after the last operation in the chain finishes
-/// successfully. An `endpoint_id` has an `ep-` prefix. For information about compute endpoints, see [Manage
-/// computes](https://neon.com/docs/manage/endpoints/).
+    /// Starts a compute endpoint. The compute endpoint is ready to use after the last operation in the chain finishes
+    /// successfully. An `endpoint_id` has an `ep-` prefix. For information about compute endpoints, see [Manage
+    /// computes](https://neon.com/docs/manage/endpoints/).
     public func start(
         projectId: String,
         endpointId: String,
@@ -109,8 +109,8 @@ public class EndpointNamespace {
         )
     }
 
-/// Suspends the specified compute endpoint. An `endpoint_id` has an `ep-` prefix. For information about compute
-/// endpoints, see [Manage computes](https://neon.com/docs/manage/endpoints/).
+    /// Suspends the specified compute endpoint. An `endpoint_id` has an `ep-` prefix. For information about compute
+    /// endpoints, see [Manage computes](https://neon.com/docs/manage/endpoints/).
     public func suspend(
         projectId: String,
         endpointId: String,
@@ -124,9 +124,9 @@ public class EndpointNamespace {
         )
     }
 
-/// Restarts the specified compute endpoint by immediately suspending it and then starting it again. An `endpoint_id`
-/// has an `ep-` prefix. For information about compute endpoints, see [Manage
-/// computes](https://neon.com/docs/manage/endpoints/).
+    /// Restarts the specified compute endpoint by immediately suspending it and then starting it again. An
+    /// `endpoint_id` has an `ep-` prefix. For information about compute endpoints, see [Manage
+    /// computes](https://neon.com/docs/manage/endpoints/).
     public func restart(
         projectId: String,
         endpointId: String,

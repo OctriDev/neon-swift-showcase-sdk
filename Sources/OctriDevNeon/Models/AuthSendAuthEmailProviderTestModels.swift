@@ -3,11 +3,9 @@
 
 import Foundation
 
-// Auth domain models
-
 /// Request to test the branch's saved email provider. Only the recipient is supplied; the stored SMTP settings and
 /// password are used server-side.
-public struct SendNeonAuthEmailProviderTestRequest: Codable {
+public struct SendNeonAuthEmailProviderTestRequest: Codable, Sendable {
     /// The email address to send the test email to.
     public var recipientEmail: String
 

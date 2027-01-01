@@ -3,14 +3,12 @@
 
 import Foundation
 
-// Project domain models
-
 public typealias PgVersion = Int
 
 /// A maintenance window is a time period during which Neon may perform maintenance on the project's infrastructure.
 /// During this time, the project's compute endpoints may be unavailable and existing connections can be
 /// interrupted.
-public struct MaintenanceWindow: Codable {
+public struct MaintenanceWindow: Codable, Sendable {
     /// A list of weekdays when the maintenance window is active. Encoded as ints, where 1 - Monday, and 7 - Sunday.
     public var weekdays: [Int]
     /// Start time of the maintenance window, in the format of "HH:MM". Uses UTC.
@@ -40,8 +38,7 @@ extension MaintenanceWindow {
     }
 }
 
-/// Typed representation of the `ProjectsResponse` API schema.
-public struct ProjectsResponse: Codable {
+public struct ProjectsResponse: Codable, Sendable {
     /// List of projects accessible to the caller. Projects that exist but could not be retrieved are identified in
     /// `unavailable_project_ids`.
     public var projects: [ProjectListItem]
@@ -68,8 +65,7 @@ extension ProjectsResponse {
     }
 }
 
-/// Typed representation of the `JWKS` API schema.
-public struct JWKS: Codable, SdkResource {
+public struct JWKS: Codable, Sendable, SdkResource {
     /// The JWKS configuration's ID.
     public var id: String
     /// The Neon project ID. Returned as `id` from `GET /projects`.
@@ -155,7 +151,7 @@ extension JWKS {
 /// A list of IP addresses that are allowed to connect to the compute endpoint. If the list is empty or not set, all
 /// IP addresses are allowed. If protected_branches_only is true, the list will be applied only to protected
 /// branches.
-public struct AllowedIps: Codable {
+public struct AllowedIps: Codable, Sendable {
     /// A list of IP addresses that are allowed to connect to the endpoint.
     public var ips: [String]?
     /// If true, the list will be applied only to protected branches.
@@ -181,7 +177,7 @@ extension AllowedIps {
 }
 
 /// A collection of settings for a Neon endpoint
-public struct DefaultEndpointSettings: Codable {
+public struct DefaultEndpointSettings: Codable, Sendable {
     /// A raw representation of Postgres settings
     public var pgSettings: PgSettingsData?
     /// Deprecated. Use the endpoint-level connection pooler configuration instead. Removal scheduled for June 20,

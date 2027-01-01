@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ProjectList domain models
-
-/// Typed representation of the `ListSharedProjectsResponse` API schema.
-public struct ListSharedProjectsResponse: Codable, SdkResource {
+public struct ListSharedProjectsResponse: Codable, Sendable, SdkResource {
     /// List of projects accessible to the caller. Projects that exist but could not be retrieved are identified in
     /// `unavailable_project_ids`.
     public var projects: [ProjectListItem]
@@ -41,8 +38,7 @@ extension ListSharedProjectsResponse {
     }
 }
 
-/// Typed representation of the `ListProjectsResponse` API schema.
-public struct ListProjectsResponse: Codable, SdkResource {
+public struct ListProjectsResponse: Codable, Sendable, SdkResource {
     /// List of projects accessible to the caller. Projects that exist but could not be retrieved are identified in
     /// `unavailable_project_ids`.
     public var projects: [ProjectListItem]

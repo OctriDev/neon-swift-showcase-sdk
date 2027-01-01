@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class ConsumptionNamespace {
+public final class ConsumptionNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Retrieves consumption metrics for Scale, Business, and Enterprise plan projects. History begins at the time of
-/// upgrade. Results are ordered by time in ascending order (oldest to newest). Issuing a call to this API does not wake
-/// a project's compute endpoint.
+    /// Retrieves consumption metrics for Scale, Business, and Enterprise plan projects. History begins at the time of
+    /// upgrade. Results are ordered by time in ascending order (oldest to newest). Issuing a call to this API does not
+    /// wake a project's compute endpoint.
     public func getHistoryPerProject(
         options: ConsumptionMethods.GetConsumptionHistoryPerProjectOptions,
         requestOptions: RequestOptions? = nil
@@ -27,14 +27,14 @@ public class ConsumptionNamespace {
         )
     }
 
-/// Returns consumption metrics for up to `limit` projects per page. If `project_ids` is omitted, projects in the
-/// organization are included across pages (use `cursor`). If `project_ids` is provided, the response is limited to
-/// those projects (up to 100). Available for accounts on Launch, Scale, Agent, Business, and Enterprise plans. History
-/// starts when the account upgrades to an eligible plan. The `metrics` query parameter is required. Supported values:
-/// `compute_unit_seconds`, `root_branch_bytes_month`, `child_branch_bytes_month`, `instant_restore_bytes_month`,
-/// `public_network_transfer_bytes`, `private_network_transfer_bytes`, `extra_branches_month`,
-/// `snapshot_storage_bytes_month`. Consumption metrics within each project are returned in ascending time order (oldest
-/// first). This request does not wake project computes.
+    /// Returns consumption metrics for up to `limit` projects per page. If `project_ids` is omitted, projects in the
+    /// organization are included across pages (use `cursor`). If `project_ids` is provided, the response is limited to
+    /// those projects (up to 100). Available for accounts on Launch, Scale, Agent, Business, and Enterprise plans.
+    /// History starts when the account upgrades to an eligible plan. The `metrics` query parameter is required.
+    /// Supported values: `compute_unit_seconds`, `root_branch_bytes_month`, `child_branch_bytes_month`,
+    /// `instant_restore_bytes_month`, `public_network_transfer_bytes`, `private_network_transfer_bytes`,
+    /// `extra_branches_month`, `snapshot_storage_bytes_month`. Consumption metrics within each project are returned in
+    /// ascending time order (oldest first). This request does not wake project computes.
     public func getHistoryPerProjectV2(
         options: ConsumptionMethods.GetConsumptionHistoryPerProjectV2Options,
         requestOptions: RequestOptions? = nil
@@ -46,14 +46,14 @@ public class ConsumptionNamespace {
         )
     }
 
-/// Returns consumption metrics for each branch across one or more projects listed in `project_ids` (1 to 100 projects).
-/// Available for accounts on paid usage-based Launch, Scale, Agent, and Enterprise plans. History starts when the
-/// account first ingests branch-level consumption data. The `metrics` query parameter is required. Only these six
-/// values are supported on this endpoint: `compute_unit_seconds`, `root_branch_bytes_month`,
-/// `child_branch_bytes_month`, `instant_restore_bytes_month`, `public_network_transfer_bytes`,
-/// `private_network_transfer_bytes`. This endpoint does not support `extra_branches_month` or
-/// `snapshot_storage_bytes_month`. Use `GET /consumption_history/v2/projects` for those. Consumption metrics within
-/// each branch are returned in ascending time order (oldest first). This request does not wake project computes.
+    /// Returns consumption metrics for each branch across one or more projects listed in `project_ids` (1 to 100
+    /// projects). Available for accounts on paid usage-based Launch, Scale, Agent, and Enterprise plans. History starts
+    /// when the account first ingests branch-level consumption data. The `metrics` query parameter is required. Only
+    /// these six values are supported on this endpoint: `compute_unit_seconds`, `root_branch_bytes_month`,
+    /// `child_branch_bytes_month`, `instant_restore_bytes_month`, `public_network_transfer_bytes`,
+    /// `private_network_transfer_bytes`. This endpoint does not support `extra_branches_month` or
+    /// `snapshot_storage_bytes_month`. Use `GET /consumption_history/v2/projects` for those. Consumption metrics within
+    /// each branch are returned in ascending time order (oldest first). This request does not wake project computes.
     public func getHistoryPerBranchV2(
         options: ConsumptionMethods.GetConsumptionHistoryPerBranchV2Options,
         requestOptions: RequestOptions? = nil

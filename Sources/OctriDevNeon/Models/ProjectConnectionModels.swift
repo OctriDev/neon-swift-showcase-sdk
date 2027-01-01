@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ProjectConnection domain models
-
-/// Typed representation of the `ConnectionURIsResponse` API schema.
-public struct ConnectionURIsResponse: Codable {
+public struct ConnectionURIsResponse: Codable, Sendable {
     /// Connection URIs for the project. Each entry contains credentials and should be treated as sensitive.
     public var connectionUris: [ConnectionDetails]
 
@@ -26,8 +23,7 @@ extension ConnectionURIsResponse {
     }
 }
 
-/// Typed representation of the `ConnectionURIResponse` API schema.
-public struct ConnectionURIResponse: Codable, SdkResource {
+public struct ConnectionURIResponse: Codable, Sendable, SdkResource {
     /// The connection URI.
     public var uri: String
     public var sdkResource = SdkResourceContext()

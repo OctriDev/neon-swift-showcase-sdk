@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Branch domain models
-
 /// Properties of the role to create.
-public struct RoleCreateRequestRole: Codable {
+public struct RoleCreateRequestRole: Codable, Sendable {
     /// The role name. Cannot exceed 63 bytes in length.
     public var name: String
     /// Whether to create a role that cannot login.
@@ -31,8 +29,7 @@ extension RoleCreateRequestRole {
     }
 }
 
-/// Typed representation of the `RoleCreateRequest` API schema.
-public struct RoleCreateRequest: Codable {
+public struct RoleCreateRequest: Codable, Sendable {
     /// Properties of the role to create.
     public var role: RoleCreateRequestRole
 

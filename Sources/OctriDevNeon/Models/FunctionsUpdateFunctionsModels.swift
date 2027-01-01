@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Functions domain models
-
-/// Typed representation of the `NeonFunctionUpdateRequest` API schema.
-public struct NeonFunctionUpdateRequest: Codable {
+public struct NeonFunctionUpdateRequest: Codable, Sendable {
     /// New display name for the function. `null` clears the display name; the function's `name` then falls back to
     /// its slug. Leading and trailing whitespace is trimmed; a whitespace-only name is rejected.
     public var name: String?

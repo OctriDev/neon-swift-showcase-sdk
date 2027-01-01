@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Functions domain models
-
-/// Typed representation of the `ListFunctionsCustomDomainsResponse` API schema.
-public struct ListFunctionsCustomDomainsResponse: Codable, SdkResource {
-    /// Required array value serialized in the `custom_domains` wire field.
+public struct ListFunctionsCustomDomainsResponse: Codable, Sendable, SdkResource {
     public var customDomains: [CustomDomain]
     /// To paginate the response, issue an initial request with `limit` value. Then, add the value returned in the
     /// response `.pagination.next` attribute into the request under the `cursor` query parameter to the subsequent
@@ -35,9 +31,7 @@ extension ListFunctionsCustomDomainsResponse {
     }
 }
 
-/// Typed representation of the `CustomDomainsListResponse` API schema.
-public struct CustomDomainsListResponse: Codable {
-    /// Required array value serialized in the `custom_domains` wire field.
+public struct CustomDomainsListResponse: Codable, Sendable {
     public var customDomains: [CustomDomain]
 
     enum CodingKeys: String, CodingKey {

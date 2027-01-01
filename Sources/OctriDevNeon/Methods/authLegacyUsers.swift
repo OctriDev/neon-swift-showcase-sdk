@@ -16,6 +16,7 @@ extension AuthLegacyMethods {
     ///   - authUserId: The Neon user ID
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func deleteAuthLegacyUser(
         config: ClientConfig,
         projectId: String,

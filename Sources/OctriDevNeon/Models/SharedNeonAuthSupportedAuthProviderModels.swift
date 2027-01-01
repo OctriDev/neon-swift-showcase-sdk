@@ -3,18 +3,6 @@
 
 import Foundation
 
-// SharedNeon domain models
-
-/// Typed representation of the `NeonAuthProviderProjectOwnedBy` API schema.
-public struct NeonAuthProviderProjectOwnedBy: SdkOpenEnum {
-    public let rawValue: String
-
-    public init(rawValue: String) { self.rawValue = rawValue }
-
-    public static let user: Self = "user"
-    public static let neon: Self = "neon"
-}
-
 /// Authentication provider integrated with this Neon Auth configuration. `better_auth` integrates with Better
 /// Auth (the current, recommended provider). `stack` integrates with Stack Auth (deprecated). `mock` is a
 /// simulated provider for local development and testing only.

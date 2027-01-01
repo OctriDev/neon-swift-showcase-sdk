@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension AuthMethods {
-    public struct SendAuthTestEmailOptions: Codable {
+    public struct SendAuthTestEmailOptions: Codable, Sendable {
         public var projectId: String
         public var branchId: String
         public var host: String
@@ -63,6 +63,7 @@ extension AuthMethods {
     ///   - recipientEmail: The email address to send the test email to.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func sendAuthTestEmail(
         config: ClientConfig,
         options: SendAuthTestEmailOptions,

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Users domain models
-
-/// Typed representation of the `CurrentUserInfoResponse` API schema.
-public struct CurrentUserInfoResponse: Codable, SdkResource {
+public struct CurrentUserInfoResponse: Codable, Sendable, SdkResource {
     /// Control plane observes active endpoints of a user this amount of wall-clock time.
     public var activeSecondsLimit: Int
     /// Authentication provider accounts linked to the current user.
@@ -111,8 +108,7 @@ extension CurrentUserInfoResponse {
     }
 }
 
-/// Typed representation of the `BillingAccount` API schema.
-public struct BillingAccount: Codable {
+public struct BillingAccount: Codable, Sendable {
     /// State of the billing account. `UNKNOWN`: state is not determined. `active`: the account is active and in
     /// normal operation. `suspended`: the account has been suspended. `deactivated`: the account has been
     /// deactivated. `deleted`: the account has been deleted.
@@ -251,15 +247,13 @@ extension BillingAccount {
     }
 }
 
-/// Typed representation of the `AuthDetailsResponse` API schema.
-public struct AuthDetailsResponse: Codable, SdkResource {
+public struct AuthDetailsResponse: Codable, Sendable, SdkResource {
     /// The ID of the account associated with this authentication record.
     public var accountId: String
     /// Authentication method used for the request: - `keycloak`: Keycloak identity provider authentication. -
     /// `session_cookie`: Browser session cookie authentication. - `api_key_user`: API key scoped to a user account.
     /// - `api_key_org`: API key scoped to an organization. - `oauth`: OAuth-based authentication.
     public var authMethod: AuthDetailsResponseAuthMethod
-    /// Optional `string` value serialized in the `auth_data` wire field.
     public var authData: String?
     public var sdkResource = SdkResourceContext()
 
@@ -285,8 +279,7 @@ extension AuthDetailsResponse {
     }
 }
 
-/// Typed representation of the `PlanDetails` API schema.
-public struct PlanDetails: Codable {
+public struct PlanDetails: Codable, Sendable {
     /// Plan name, for example `free`, `launch`, or `scale`.
     public var name: String
     /// Version of the plan, expressed as `major` and `minor` components.
@@ -311,11 +304,8 @@ extension PlanDetails {
     }
 }
 
-/// Typed representation of the `PlanVersion` API schema.
-public struct PlanVersion: Codable {
-    /// Required `integer` value serialized in the `major` wire field.
+public struct PlanVersion: Codable, Sendable {
     public var major: Int
-    /// Required `integer` value serialized in the `minor` wire field.
     public var minor: Int
 
     enum CodingKeys: String, CodingKey {
@@ -337,8 +327,7 @@ extension PlanVersion {
     }
 }
 
-/// Typed representation of the `PaymentSourceBankCard` API schema.
-public struct PaymentSourceBankCard: Codable {
+public struct PaymentSourceBankCard: Codable, Sendable {
     /// Last 4 digits of the card.
     public var last4: String
     /// Card network reported by the payment processor. Set to `unknown` when the network cannot be determined.
@@ -373,8 +362,7 @@ extension PaymentSourceBankCard {
     }
 }
 
-/// Typed representation of the `CurrentUserAuthAccount` API schema.
-public struct CurrentUserAuthAccount: Codable {
+public struct CurrentUserAuthAccount: Codable, Sendable {
     /// Email address associated with this auth account.
     public var email: String
     /// URL of the user's profile picture as provided by the identity provider.
@@ -418,8 +406,7 @@ extension CurrentUserAuthAccount {
     }
 }
 
-/// Typed representation of the `OrganizationsResponse` API schema.
-public struct OrganizationsResponse: Codable, SdkResource {
+public struct OrganizationsResponse: Codable, Sendable, SdkResource {
     /// Organizations returned by the request. Each includes `id`, `name`, `handle`, and `plan`.
     public var organizations: [Organization]
     public var sdkResource = SdkResourceContext()
@@ -440,8 +427,7 @@ extension OrganizationsResponse {
     }
 }
 
-/// Typed representation of the `PaymentSource` API schema.
-public struct PaymentSource: Codable {
+public struct PaymentSource: Codable, Sendable {
     /// Type of payment source. E.g. "card".
     public var type: String
     /// Bank card details for this payment source.

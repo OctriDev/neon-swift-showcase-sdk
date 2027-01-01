@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Branch domain models
-
-/// Typed representation of the `MaskingRulesUpdateRequest` API schema.
-public struct MaskingRulesUpdateRequest: Codable {
+public struct MaskingRulesUpdateRequest: Codable, Sendable {
     /// List of masking rules to apply to the branch. This will replace all existing masking rules for the branch.
     public var maskingRules: [MaskingRule]
 

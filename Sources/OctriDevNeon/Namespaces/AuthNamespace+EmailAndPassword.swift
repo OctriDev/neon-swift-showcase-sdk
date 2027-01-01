@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension AuthNamespace {
-/// Retrieves the email and password authentication configuration for the specified branch's Neon Auth integration,
-/// including whether it is enabled and the email verification method.
+    /// Retrieves the email and password authentication configuration for the specified branch's Neon Auth integration,
+    /// including whether it is enabled and the email verification method.
     public func getEmailAndPasswordConfig(
         projectId: String,
         branchId: String,
@@ -23,8 +23,8 @@ extension AuthNamespace {
         )
     }
 
-/// Updates the email and password authentication configuration for the specified branch's Neon Auth integration. Only
-/// the fields provided in the request body are updated.
+    /// Updates the email and password authentication configuration for the specified branch's Neon Auth integration.
+    /// Only the fields provided in the request body are updated.
     public func updateEmailAndPasswordConfig(
         options: AuthMethods.UpdateAuthEmailAndPasswordConfigOptions,
         requestOptions: RequestOptions? = nil

@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension AuthNamespace {
-/// Lists the OAuth providers configured for the specified branch's Neon Auth integration.
+    /// Lists the OAuth providers configured for the specified branch's Neon Auth integration.
     public func listOauthProviders(
         projectId: String,
         branchId: String,
@@ -22,8 +22,8 @@ extension AuthNamespace {
         )
     }
 
-/// Adds an OAuth provider configuration to the specified branch's Neon Auth integration. After adding, users can
-/// authenticate using the configured provider.
+    /// Adds an OAuth provider configuration to the specified branch's Neon Auth integration. After adding, users can
+    /// authenticate using the configured provider.
     public func addOauthProvider(
         projectId: String,
         branchId: String,
@@ -45,7 +45,7 @@ extension AuthNamespace {
         )
     }
 
-/// Updates an OAuth provider for the specified project.
+    /// Updates an OAuth provider for the specified project.
     public func updateOauthProvider(
         projectId: String,
         branchId: String,
@@ -67,7 +67,7 @@ extension AuthNamespace {
         )
     }
 
-/// Deletes an OAuth provider from the specified project.
+    /// Deletes an OAuth provider from the specified project.
     @discardableResult
     public func deleteOauthProvider(
         projectId: String,

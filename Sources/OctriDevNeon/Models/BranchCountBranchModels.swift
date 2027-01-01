@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Branch domain models
-
-/// Typed representation of the `BranchesCountResponse` API schema.
-public struct BranchesCountResponse: Codable, SdkResource {
+public struct BranchesCountResponse: Codable, Sendable, SdkResource {
     /// Total number of branches in the project.
     public var count: Int
     public var sdkResource = SdkResourceContext()

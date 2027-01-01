@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ProjectProject domain models
-
 /// Configuration for the initial branch created with the project.
-public struct ProjectCreateRequestProjectBranch: Codable {
+public struct ProjectCreateRequestProjectBranch: Codable, Sendable {
     /// The default branch name. If not specified, the default branch name, `main`, will be used.
     public var name: String?
     /// The role name. If not specified, the default role name, `{database_name}_owner`, will be used.
@@ -54,7 +52,7 @@ extension ProjectCreateRequestProjectBranch {
 }
 
 /// Configuration for the new project, including name, region, and Postgres compute and storage settings.
-public struct ProjectCreateRequestProject: Codable {
+public struct ProjectCreateRequestProject: Codable, Sendable {
     /// Project-level settings applied at creation.
     public var settings: ProjectSettingsData?
     /// The project name. If not specified, the name will be identical to the generated project ID
@@ -259,8 +257,7 @@ extension ProjectCreateRequestProject {
     }
 }
 
-/// Typed representation of the `ProjectCreateRequest` API schema.
-public struct ProjectCreateRequest: Codable {
+public struct ProjectCreateRequest: Codable, Sendable {
     /// Configuration for the new project, including name, region, and Postgres compute and storage settings.
     public var project: ProjectCreateRequestProject
 

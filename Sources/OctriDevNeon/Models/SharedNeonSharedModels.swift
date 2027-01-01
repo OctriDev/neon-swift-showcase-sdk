@@ -3,9 +3,7 @@
 
 import Foundation
 
-// SharedNeon domain models
-
-public indirect enum NeonAuthEmailServerConfig {
+public indirect enum NeonAuthEmailServerConfig: Sendable {
     case standardEmailServer(StandardEmailServer)
     case sharedEmailServer(SharedEmailServer)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -67,7 +65,7 @@ extension NeonAuthEmailServerConfig {
     }
 }
 
-public indirect enum NeonAuthEmailServerConfigResponse {
+public indirect enum NeonAuthEmailServerConfigResponse: Sendable {
     case standardEmailServerResponse(StandardEmailServerResponse)
     case sharedEmailServer(SharedEmailServer)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -131,8 +129,7 @@ extension NeonAuthEmailServerConfigResponse {
     }
 }
 
-/// Typed representation of the `NeonAuthDeleteDomainFromRedirectURIWhitelistRequest` API schema.
-public struct NeonAuthDeleteDomainFromRedirectURIAllowlistRequest: Codable {
+public struct NeonAuthDeleteDomainFromRedirectURIAllowlistRequest: Codable, Sendable {
     /// Authentication provider integrated with this Neon Auth configuration. `better_auth` integrates with Better
     /// Auth (the current, recommended provider). `stack` integrates with Stack Auth (deprecated). `mock` is a
     /// simulated provider for local development and testing only.
@@ -162,8 +159,7 @@ extension NeonAuthDeleteDomainFromRedirectURIAllowlistRequest {
     }
 }
 
-/// Typed representation of the `NeonAuthAddOAuthProviderRequest` API schema.
-public struct NeonAuthAddOAuthProviderRequest: Codable {
+public struct NeonAuthAddOAuthProviderRequest: Codable, Sendable {
     /// OAuth provider to configure for Neon Auth. Known values: `google`, `github`, `microsoft`, `vercel`.
     public var id: NeonAuthOauthProviderId
     /// The client ID issued by the OAuth provider for your application. Used to identify the application during the
@@ -205,8 +201,7 @@ extension NeonAuthAddOAuthProviderRequest {
     }
 }
 
-/// Typed representation of the `NeonAuthCreateNewUserResponse` API schema.
-public struct NeonAuthCreateNewUserResponse: Codable, SdkResource {
+public struct NeonAuthCreateNewUserResponse: Codable, Sendable, SdkResource {
     /// ID of newly created user
     public var id: String
     public var sdkResource = SdkResourceContext()
@@ -227,8 +222,7 @@ extension NeonAuthCreateNewUserResponse {
     }
 }
 
-/// Typed representation of the `NeonAuthDeleteDomainFromRedirectURIWhitelistItem` API schema.
-public struct NeonAuthDeleteDomainFromRedirectURIAllowlistItem: Codable {
+public struct NeonAuthDeleteDomainFromRedirectURIAllowlistItem: Codable, Sendable {
     /// URI to remove from the redirect URI whitelist.
     public var domain: String
 
@@ -250,8 +244,7 @@ extension NeonAuthDeleteDomainFromRedirectURIAllowlistItem {
     }
 }
 
-/// Typed representation of the `NeonAuthIntegration` API schema.
-public struct NeonAuthIntegration: Codable, SdkResource {
+public struct NeonAuthIntegration: Codable, Sendable, SdkResource {
     /// Authentication provider integrated with this Neon Auth configuration. `better_auth` integrates with Better
     /// Auth (the current, recommended provider). `stack` integrates with Stack Auth (deprecated). `mock` is a
     /// simulated provider for local development and testing only.
@@ -345,8 +338,7 @@ extension NeonAuthIntegration {
     }
 }
 
-/// Typed representation of the `NeonAuthAddDomainToRedirectURIWhitelistRequest` API schema.
-public struct NeonAuthAddDomainToRedirectURIAllowlistRequest: Codable {
+public struct NeonAuthAddDomainToRedirectURIAllowlistRequest: Codable, Sendable {
     /// URI to add to the redirect URI allowlist for the auth provider.
     public var domain: String
     /// Authentication provider integrated with this Neon Auth configuration. `better_auth` integrates with Better
@@ -375,8 +367,7 @@ extension NeonAuthAddDomainToRedirectURIAllowlistRequest {
     }
 }
 
-/// Typed representation of the `NeonAuthRedirectURIWhitelistDomain` API schema.
-public struct NeonAuthRedirectURIAllowlistDomain: Codable {
+public struct NeonAuthRedirectURIAllowlistDomain: Codable, Sendable {
     /// Allowed redirect URI domain for the auth provider.
     public var domain: String
     /// Authentication provider integrated with this Neon Auth configuration. `better_auth` integrates with Better
@@ -403,8 +394,7 @@ extension NeonAuthRedirectURIAllowlistDomain {
     }
 }
 
-/// Typed representation of the `NeonAuthRedirectURIWhitelistResponse` API schema.
-public struct NeonAuthRedirectURIAllowlistResponse: Codable, SdkResource {
+public struct NeonAuthRedirectURIAllowlistResponse: Codable, Sendable, SdkResource {
     /// Domains permitted as redirect URI targets in the whitelist.
     public var domains: [NeonAuthRedirectURIAllowlistDomain]
     public var sdkResource = SdkResourceContext()
@@ -425,8 +415,7 @@ extension NeonAuthRedirectURIAllowlistResponse {
     }
 }
 
-/// Typed representation of the `NeonAuthOauthProvider` API schema.
-public struct NeonAuthOauthProvider: Codable, SdkResource {
+public struct NeonAuthOauthProvider: Codable, Sendable, SdkResource {
     /// The OAuth provider's ID.
     public var id: NeonAuthOauthProviderId
     /// OAuth provider key type. `standard` uses your own OAuth credentials. `shared` uses Neon-managed keys
@@ -469,8 +458,7 @@ extension NeonAuthOauthProvider {
     }
 }
 
-/// Typed representation of the `NeonAuthUpdateOAuthProviderRequest` API schema.
-public struct NeonAuthUpdateOAuthProviderRequest: Codable {
+public struct NeonAuthUpdateOAuthProviderRequest: Codable, Sendable {
     /// The OAuth client ID registered with the provider. Omit to keep the currently configured value.
     public var clientId: String?
     /// OAuth client secret for the provider. Omit to leave the existing secret unchanged.
@@ -501,8 +489,7 @@ extension NeonAuthUpdateOAuthProviderRequest {
     }
 }
 
-/// Typed representation of the `NeonAuthCreateIntegrationResponse` API schema.
-public struct NeonAuthCreateIntegrationResponse: Codable, SdkResource {
+public struct NeonAuthCreateIntegrationResponse: Codable, Sendable, SdkResource {
     /// Authentication provider integrated with this Neon Auth configuration. `better_auth` integrates with Better
     /// Auth (the current, recommended provider). `stack` integrates with Stack Auth (deprecated). `mock` is a
     /// simulated provider for local development and testing only.
@@ -572,7 +559,6 @@ extension NeonAuthCreateIntegrationResponse {
     }
 }
 
-/// Typed representation of the `NeonAuthOauthProviderType` API schema.
 public struct NeonAuthOauthProviderType: SdkOpenEnum {
     public let rawValue: String
 
@@ -582,7 +568,6 @@ public struct NeonAuthOauthProviderType: SdkOpenEnum {
     public static let shared: Self = "shared"
 }
 
-/// Typed representation of the `NeonAuthOauthProviderId` API schema.
 public struct NeonAuthOauthProviderId: SdkOpenEnum {
     public let rawValue: String
 
@@ -594,7 +579,6 @@ public struct NeonAuthOauthProviderId: SdkOpenEnum {
     public static let vercel: Self = "vercel"
 }
 
-/// Typed representation of the `NeonAuthProviderProjectTransferStatus` API schema.
 public struct NeonAuthProviderProjectTransferStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -602,4 +586,13 @@ public struct NeonAuthProviderProjectTransferStatus: SdkOpenEnum {
 
     public static let initiated: Self = "initiated"
     public static let finished: Self = "finished"
+}
+
+public struct NeonAuthProviderProjectOwnedBy: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let user: Self = "user"
+    public static let neon: Self = "neon"
 }

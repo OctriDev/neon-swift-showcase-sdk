@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedStandard domain models
-
-/// Typed representation of the `StandardEmailServerResponse` API schema.
-public struct StandardEmailServerResponse: Codable {
+public struct StandardEmailServerResponse: Codable, Sendable {
     /// Hostname of the email server.
     public var host: String
     /// TCP port of the SMTP server. Common values: 25 (SMTP), 465 (SMTPS), 587 (submission).
@@ -22,7 +19,6 @@ public struct StandardEmailServerResponse: Codable {
     public var senderEmail: String
     /// Display name shown as the sender in outgoing emails.
     public var senderName: String
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: StandardEmailServerResponseType?
 
     enum CodingKeys: String, CodingKey {
@@ -73,8 +69,7 @@ extension StandardEmailServerResponse {
     }
 }
 
-/// Typed representation of the `StandardEmailServer` API schema.
-public struct StandardEmailServer: Codable {
+public struct StandardEmailServer: Codable, Sendable {
     /// Hostname of the email server.
     public var host: String?
     /// TCP port of the SMTP server. Common values: 25 (SMTP), 465 (SMTPS), 587 (submission).
@@ -87,7 +82,6 @@ public struct StandardEmailServer: Codable {
     public var senderEmail: String?
     /// Display name shown as the sender in outgoing emails.
     public var senderName: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: StandardEmailServerType?
 
     enum CodingKeys: String, CodingKey {
@@ -138,8 +132,7 @@ extension StandardEmailServer {
     }
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
-public enum StandardEmailServerType: String, CaseIterable, Codable {
+public enum StandardEmailServerType: String, CaseIterable, Codable, Sendable {
     case standard
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -156,8 +149,7 @@ public enum StandardEmailServerType: String, CaseIterable, Codable {
     }
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
-public enum StandardEmailServerResponseType: String, CaseIterable, Codable {
+public enum StandardEmailServerResponseType: String, CaseIterable, Codable, Sendable {
     case standard
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Organizations domain models
-
-/// Typed representation of the `OrgApiKeysListResponseItem` API schema.
-public struct OrgApiKeysListResponseItem: Codable, SdkResource {
+public struct OrgApiKeysListResponseItem: Codable, Sendable, SdkResource {
     /// The API key's unique numeric ID. Distinct from the API key token (`key`).
     public var id: Int
     /// The user-specified API key name

@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ConsumptionMethods {
-    public struct GetConsumptionHistoryPerProjectV2Options: Codable {
+    public struct GetConsumptionHistoryPerProjectV2Options: Codable, Sendable {
         public var from: Date
         public var to: Date
         public var granularity: ConsumptionHistoryGranularity

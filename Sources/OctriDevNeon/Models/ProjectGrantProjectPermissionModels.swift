@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Project domain models
-
-/// Typed representation of the `GrantPermissionToProjectRequest` API schema.
-public struct GrantPermissionToProjectRequest: Codable {
+public struct GrantPermissionToProjectRequest: Codable, Sendable {
     /// Email address of the user to grant project access to.
     public var email: String
 

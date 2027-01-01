@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Functions domain models
-
-/// Typed representation of the `TriggersListResponse` API schema.
-public struct TriggersListResponse: Codable, SdkResource {
-    /// Required array value serialized in the `triggers` wire field.
+public struct TriggersListResponse: Codable, Sendable, SdkResource {
     public var triggers: [Trigger]
     public var sdkResource = SdkResourceContext()
 

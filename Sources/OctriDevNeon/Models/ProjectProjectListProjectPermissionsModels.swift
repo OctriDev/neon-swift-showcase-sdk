@@ -3,11 +3,7 @@
 
 import Foundation
 
-// ProjectProject domain models
-
-/// Typed representation of the `ProjectPermissions` API schema.
-public struct ProjectPermissions: Codable, SdkResource {
-    /// Required array value serialized in the `project_permissions` wire field.
+public struct ProjectPermissions: Codable, Sendable, SdkResource {
     public var projectPermissions: [ProjectPermission]
     public var sdkResource = SdkResourceContext()
 

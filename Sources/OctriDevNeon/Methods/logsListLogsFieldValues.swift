@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension LogsMethods {
-    public struct ListLogsFieldValuesOptions: Codable {
+    public struct ListLogsFieldValuesOptions: Codable, Sendable {
         public var projectId: String
         public var branchId: String
         public var fieldName: String

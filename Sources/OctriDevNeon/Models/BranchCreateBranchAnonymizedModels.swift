@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Branch domain models
-
-/// Typed representation of the `BranchAnonymizedCreateRequest` API schema.
-public struct BranchAnonymizedCreateRequest: Codable {
+public struct BranchAnonymizedCreateRequest: Codable, Sendable {
     /// A free-form map of string key-value pairs for attaching metadata to a resource (for example, a git commit
     /// reference). Maximum 50 entries.
     /// - Example: {"github-commit-ref":"github-branch-name"}
@@ -47,8 +44,7 @@ extension BranchAnonymizedCreateRequest {
     }
 }
 
-/// Typed representation of the `BranchCreateRequest` API schema.
-public struct BranchCreateRequest: Codable {
+public struct BranchCreateRequest: Codable, Sendable {
     /// Compute endpoints to create together with the branch. If omitted, the branch is created without any compute
     /// endpoint. Endpoints can be added to the branch separately after creation.
     public var endpoints: [BranchCreateRequestEndpointOptions]?
@@ -77,7 +73,7 @@ extension BranchCreateRequest {
 
 /// Optional configuration for the new branch, for example `name`, `parent_id` (fork from a branch), `parent_lsn` or
 /// `parent_timestamp` (point-in-time branching), and `protected`.
-public struct BranchCreateRequestBranch: Codable {
+public struct BranchCreateRequestBranch: Codable, Sendable {
     /// The `branch_id` of the parent branch. If omitted or empty, the branch will be created from the project's
     /// default branch.
     public var parentId: String?

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Auth domain models
-
-/// Typed representation of the `NeonAuthOrganizationConfigUpdate` API schema.
-public struct NeonAuthOrganizationConfigUpdate: Codable {
+public struct NeonAuthOrganizationConfigUpdate: Codable, Sendable {
     /// Controls whether the organization plugin is active for the organization.
     public var enabled: Bool?
     /// Maximum organizations a user can belong to (created or joined). At the limit, the user cannot create or join

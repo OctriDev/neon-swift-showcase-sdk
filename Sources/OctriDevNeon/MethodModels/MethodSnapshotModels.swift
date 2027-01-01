@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct ListSnapshotsResponse: Codable {
+public struct ListSnapshotsResponse: Codable, Sendable {
     public var snapshots: [Snapshot]
 
     enum CodingKeys: String, CodingKey {
@@ -26,7 +26,7 @@ extension ListSnapshotsResponse {
     }
 }
 
-public struct CreateSnapshotResponse: Codable {
+public struct CreateSnapshotResponse: Codable, Sendable {
     public var snapshot: Snapshot
     public var operations: [Operation]
 
@@ -49,7 +49,7 @@ extension CreateSnapshotResponse {
     }
 }
 
-public struct UpdateSnapshotResponse: Codable {
+public struct UpdateSnapshotResponse: Codable, Sendable {
     public var snapshot: Snapshot
 
     enum CodingKeys: String, CodingKey {

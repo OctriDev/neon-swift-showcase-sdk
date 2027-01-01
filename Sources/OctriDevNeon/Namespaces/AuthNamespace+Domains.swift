@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension AuthNamespace {
-/// Lists the trusted domains in the redirect URI whitelist for the specified branch. Only domains in this list are
-/// permitted as redirect targets after authentication.
+    /// Lists the trusted domains in the redirect URI whitelist for the specified branch. Only domains in this list are
+    /// permitted as redirect targets after authentication.
     public func listTrustedDomains(
         projectId: String,
         branchId: String,
@@ -23,8 +23,8 @@ extension AuthNamespace {
         )
     }
 
-/// Adds a domain to the redirect URI whitelist for the specified branch. Only domains in this list are permitted as
-/// redirect targets after authentication.
+    /// Adds a domain to the redirect URI whitelist for the specified branch. Only domains in this list are permitted as
+    /// redirect targets after authentication.
     @discardableResult
     public func addTrustedDomain(
         projectId: String,
@@ -43,8 +43,8 @@ extension AuthNamespace {
         )
     }
 
-/// Removes a domain from the redirect URI whitelist for the specified branch. After removal, the domain can no longer
-/// be used as a redirect target after authentication.
+    /// Removes a domain from the redirect URI whitelist for the specified branch. After removal, the domain can no
+    /// longer be used as a redirect target after authentication.
     @discardableResult
     public func deleteTrustedDomain(
         projectId: String,

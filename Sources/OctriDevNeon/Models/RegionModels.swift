@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Region domain models
-
-/// Typed representation of the `ActiveRegionsResponse` API schema.
-public struct ActiveRegionsResponse: Codable, SdkResource {
+public struct ActiveRegionsResponse: Codable, Sendable, SdkResource {
     /// The list of active regions
     public var regions: [RegionResponse]
     public var sdkResource = SdkResourceContext()
@@ -27,8 +24,7 @@ extension ActiveRegionsResponse {
     }
 }
 
-/// Typed representation of the `RegionResponse` API schema.
-public struct RegionResponse: Codable {
+public struct RegionResponse: Codable, Sendable {
     /// Cloud region where the resource's Postgres compute and storage reside (for example, `aws-us-east-1`). Valid
     /// values are returned by `GET /regions`.
     /// - Example: "aws-us-east-1"

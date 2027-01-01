@@ -6,6 +6,7 @@ import Foundation
 import XCTest
 
 extension SdkMethodTests {
+    @available(*, deprecated)
     func testSendAuthTestEmail() async throws {
         let client = try mockClient()
         let example = try MethodExample("sendAuthTestEmail")
@@ -25,6 +26,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testSendAuthTestEmail418() async throws {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("sendAuthTestEmail", "418")

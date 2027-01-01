@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Auth domain models
-
-/// Typed representation of the `NeonAuthMagicLinkConfigUpdate` API schema.
-public struct NeonAuthMagicLinkConfigUpdate: Codable {
+public struct NeonAuthMagicLinkConfigUpdate: Codable, Sendable {
     /// Whether to enable the magic link plugin.
     public var enabled: Bool?
     /// Minutes until the magic link expires.

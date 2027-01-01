@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Auth domain models
-
-/// Typed representation of the `EnableNeonAuthIntegrationRequest` API schema.
-public struct EnableNeonAuthIntegrationRequest: Codable {
+public struct EnableNeonAuthIntegrationRequest: Codable, Sendable {
     /// Authentication provider integrated with this Neon Auth configuration. `better_auth` integrates with Better
     /// Auth (the current, recommended provider). `stack` integrates with Stack Auth (deprecated). `mock` is a
     /// simulated provider for local development and testing only.

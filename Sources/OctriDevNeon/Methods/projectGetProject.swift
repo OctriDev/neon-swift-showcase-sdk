@@ -41,7 +41,6 @@ extension ProjectMethods {
     ///
     /// - Parameters:
     ///   - projectId: The Neon project ID
-    ///   - project: Required object value serialized in the `project` wire field.
     public static func updateProject(
         config: ClientConfig,
         projectId: String,

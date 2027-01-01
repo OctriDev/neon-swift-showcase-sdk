@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class SnapshotNamespace {
+public final class SnapshotNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Creates a snapshot from the specified branch. This operation may initiate an asynchronous process.
+    /// Creates a snapshot from the specified branch. This operation may initiate an asynchronous process.
     public func create(
         projectId: String,
         branchId: String,
@@ -35,7 +35,8 @@ public class SnapshotNamespace {
         )
     }
 
-/// Lists the snapshots for the specified project. Each snapshot represents a point-in-time backup of the project data.
+    /// Lists the snapshots for the specified project. Each snapshot represents a point-in-time backup of the project
+    /// data.
     public func list(projectId: String, requestOptions: RequestOptions? = nil) async throws -> ListSnapshotsResponse {
         return try await SnapshotMethods.listSnapshots(
             config: config,
@@ -44,8 +45,8 @@ public class SnapshotNamespace {
         )
     }
 
-/// Deletes a specified snapshot from a project. Use `project_id` and `snapshot_id` to identify the project and
-/// snapshot. Deletion is asynchronous; the response includes operation details for tracking progress.
+    /// Deletes a specified snapshot from a project. Use `project_id` and `snapshot_id` to identify the project and
+    /// snapshot. Deletion is asynchronous; the response includes operation details for tracking progress.
     ///
     /// Deletes the specified snapshot.
     public func delete(
@@ -61,9 +62,9 @@ public class SnapshotNamespace {
         )
     }
 
-/// Updates the name or expiration time of a project snapshot. Supply the `snapshot` object with the fields to change;
-/// omitting `expires_at` leaves the current expiration unchanged, while sending `null` clears it. A 200 response
-/// returns the updated snapshot.
+    /// Updates the name or expiration time of a project snapshot. Supply the `snapshot` object with the fields to
+    /// change; omitting `expires_at` leaves the current expiration unchanged, while sending `null` clears it. A 200
+    /// response returns the updated snapshot.
     ///
     /// Updates the specified snapshot.
     public func update(
@@ -81,8 +82,8 @@ public class SnapshotNamespace {
         )
     }
 
-/// Restores the specified snapshot to a new branch, and optionally finalizes the restore operation to replace the
-/// original branch.
+    /// Restores the specified snapshot to a new branch, and optionally finalizes the restore operation to replace the
+    /// original branch.
     public func restore(
         projectId: String,
         snapshotId: String,
@@ -104,7 +105,7 @@ public class SnapshotNamespace {
         )
     }
 
-/// Returns the backup schedule for the specified branch, including the configured snapshot frequencies.
+    /// Returns the backup schedule for the specified branch, including the configured snapshot frequencies.
     public func getSchedule(
         projectId: String,
         branchId: String,
@@ -118,8 +119,8 @@ public class SnapshotNamespace {
         )
     }
 
-/// Updates the backup schedule for the specified branch. The schedule defines how often automatic snapshots are created
-/// (for example, `daily` or `weekly`). Requires a paid plan.
+    /// Updates the backup schedule for the specified branch. The schedule defines how often automatic snapshots are
+    /// created (for example, `daily` or `weekly`). Requires a paid plan.
     public func setSchedule(
         projectId: String,
         branchId: String,

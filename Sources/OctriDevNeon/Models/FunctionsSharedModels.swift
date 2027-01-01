@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Functions domain models
-
-public indirect enum Trigger {
+public indirect enum Trigger: Sendable {
     case scheduleTrigger(ScheduleTrigger)
     case storageObjectCreatedTrigger(StorageObjectCreatedTrigger)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -52,8 +50,7 @@ extension Trigger {
 
 public typealias TriggerID = String
 
-/// Typed representation of the `NeonFunction` API schema.
-public struct NeonFunction: Codable {
+public struct NeonFunction: Codable, Sendable {
     /// Opaque, stable function identifier.
     public var id: String
     /// Branch-unique, lowercase DNS-label. Forms the invocation URL's host together with the branch id. Immutable.
@@ -64,7 +61,6 @@ public struct NeonFunction: Codable {
     /// Neon-managed functions domain, and the URL ends with a trailing slash so paths concatenate onto it. Empty
     /// string when the function has no servable invoke host (e.g. a deployment without an invocation front-door).
     public var invocationUrl: String
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
     /// The most recent deployment, regardless of build status. It may still be building or it may have failed.
     /// Omitted until the first deployment is created.
@@ -116,7 +112,7 @@ extension NeonFunction {
 }
 
 /// A numeric five-field cron schedule interpreted in UTC.
-public struct FunctionTriggerSchedule: Codable {
+public struct FunctionTriggerSchedule: Codable, Sendable {
     /// Numeric five-field cron expression (minute through day-of-week), interpreted in UTC.
     /// - Example: "0 9 * * 1-5"
     public var cron: String
@@ -139,8 +135,7 @@ extension FunctionTriggerSchedule {
     }
 }
 
-/// Typed representation of the `TriggerResponse` API schema.
-public struct TriggerResponse: Codable, SdkResource {
+public struct TriggerResponse: Codable, Sendable, SdkResource {
     /// A branch-effective trigger discriminated by `type`. The supported trigger types are `schedule` and
     /// `storage_object_created`.
     public var trigger: Trigger
@@ -162,17 +157,13 @@ extension TriggerResponse {
     }
 }
 
-/// Typed representation of the `NeonFunctionDeployment` API schema.
-public struct NeonFunctionDeployment: Codable {
+public struct NeonFunctionDeployment: Codable, Sendable {
     /// The deployment id, which is the platform version number (monotonic per function).
     public var id: Int
     /// Build lifecycle status of the deployment.
     public var status: NeonFunctionDeploymentStatus
-    /// Required `int32`-formatted value serialized in the `memory_mib` wire field.
     public var memoryMib: Int
-    /// Required `string` value serialized in the `runtime` wire field.
     public var runtime: String
-    /// Required `string` value serialized in the `created_at` wire field.
     public var createdAt: String
     /// The NAMES of the deployment's environment variables, sorted. Values are encrypted at rest and are never
     /// returned — they are write-only. To change a value, deploy the variable with the new value; to remove a
@@ -223,8 +214,7 @@ extension NeonFunctionDeployment {
     }
 }
 
-/// Typed representation of the `CustomDomain` API schema.
-public struct CustomDomain: Codable, SdkResource {
+public struct CustomDomain: Codable, Sendable, SdkResource {
     /// The registered custom domain (normalized, lowercase).
     public var domain: String
     /// The kind of branch entity the domain targets. Possible values: `function` (v1 supports only `function`). Not
@@ -302,7 +292,7 @@ extension CustomDomain {
 
 /// A branch-effective trigger that invokes a Function after a successful upload matching its exact bucket and
 /// optional object-key prefix.
-public struct StorageObjectCreatedTrigger: Codable {
+public struct StorageObjectCreatedTrigger: Codable, Sendable {
     /// Trigger type discriminator.
     public var type: StorageObjectCreatedTriggerType
     /// Opaque, server-minted project-wide trigger identifier.
@@ -317,7 +307,6 @@ public struct StorageObjectCreatedTrigger: Codable {
     /// receives a JSON request body with `type` set to `storage_object_created` and a `data` object containing
     /// exactly `bucket_name` and `object_key`.
     public var storageObjectCreated: FunctionTriggerStorageObjectCreated
-    /// Required `boolean` value serialized in the `enabled` wire field.
     public var enabled: Bool
     /// Monotonic configuration version.
     public var version: Int
@@ -401,7 +390,7 @@ extension StorageObjectCreatedTrigger {
 /// Matches successful uploads to one exact bucket and, when configured, an object-key prefix. The Function receives
 /// a JSON request body with `type` set to `storage_object_created` and a `data` object containing exactly
 /// `bucket_name` and `object_key`.
-public struct FunctionTriggerStorageObjectCreated: Codable {
+public struct FunctionTriggerStorageObjectCreated: Codable, Sendable {
     /// The exact object-storage bucket name to watch.
     public var bucketName: String
     /// Optional object-key prefix of at most 1024 UTF-8 bytes. When omitted, every key in the bucket matches. When
@@ -440,7 +429,7 @@ extension FunctionTriggerStorageObjectCreated {
 }
 
 /// A branch-effective schedule trigger for a Function.
-public struct ScheduleTrigger: Codable {
+public struct ScheduleTrigger: Codable, Sendable {
     /// Trigger type discriminator.
     public var type: ScheduleTriggerType
     /// Opaque, server-minted project-wide trigger identifier.
@@ -453,7 +442,6 @@ public struct ScheduleTrigger: Codable {
     public var functionPath: String
     /// A numeric five-field cron schedule interpreted in UTC.
     public var schedule: FunctionTriggerSchedule
-    /// Required `boolean` value serialized in the `enabled` wire field.
     public var enabled: Bool
     /// Monotonic configuration version.
     public var version: Int
@@ -541,9 +529,7 @@ extension ScheduleTrigger {
     }
 }
 
-/// Typed representation of the `NeonFunctionResponse` API schema.
-public struct NeonFunctionResponse: Codable, SdkResource {
-    /// Required object value serialized in the `function` wire field.
+public struct NeonFunctionResponse: Codable, Sendable, SdkResource {
     public var function: NeonFunction
     public var sdkResource = SdkResourceContext()
 
@@ -564,7 +550,7 @@ extension NeonFunctionResponse {
 }
 
 /// Trigger type discriminator.
-public enum ScheduleTriggerType: String, CaseIterable, Codable {
+public enum ScheduleTriggerType: String, CaseIterable, Codable, Sendable {
     case schedule
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -594,7 +580,7 @@ public struct NeonFunctionDeploymentStatus: SdkOpenEnum {
 }
 
 /// Trigger type discriminator.
-public enum StorageObjectCreatedTriggerType: String, CaseIterable, Codable {
+public enum StorageObjectCreatedTriggerType: String, CaseIterable, Codable, Sendable {
     case storageObjectCreated = "storage_object_created"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

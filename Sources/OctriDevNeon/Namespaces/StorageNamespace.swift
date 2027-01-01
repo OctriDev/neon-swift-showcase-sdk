@@ -7,15 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class StorageNamespace {
+public final class StorageNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Returns whether branchable object storage is usable for the specified branch. A 200 response means the branch is
-/// registered in the object storage service and the S3 data plane will accept requests for it. A 404 response includes
-/// a `reason` field indicating why object storage is unavailable. **Note**: This endpoint is currently in Beta.
+    /// Returns whether branchable object storage is usable for the specified branch. A 200 response means the branch is
+    /// registered in the object storage service and the S3 data plane will accept requests for it. A 404 response
+    /// includes a `reason` field indicating why object storage is unavailable. **Note**: This endpoint is currently in
+    /// Beta.
     public func get(
         projectId: String,
         branchId: String,

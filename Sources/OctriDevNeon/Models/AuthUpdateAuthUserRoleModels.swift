@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Auth domain models
-
-/// Typed representation of the `UpdateNeonAuthUserRoleResponse` API schema.
-public struct UpdateNeonAuthUserRoleResponse: Codable, SdkResource {
+public struct UpdateNeonAuthUserRoleResponse: Codable, Sendable, SdkResource {
     /// ID of the updated user
     public var id: String
     public var sdkResource = SdkResourceContext()
@@ -27,8 +24,7 @@ extension UpdateNeonAuthUserRoleResponse {
     }
 }
 
-/// Typed representation of the `UpdateNeonAuthUserRoleRequest` API schema.
-public struct UpdateNeonAuthUserRoleRequest: Codable {
+public struct UpdateNeonAuthUserRoleRequest: Codable, Sendable {
     /// Roles to assign to the user in the Neon Auth (Better Auth) directory. `user` and `admin` are the built-in
     /// roles; custom role strings are also supported.
     /// - Example: ["admin"]

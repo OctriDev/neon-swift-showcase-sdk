@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension AuthNamespace {
-/// Lists the OAuth clients registered for the branch's Neon Auth OAuth provider. Client secrets are never returned.
+    /// Lists the OAuth clients registered for the branch's Neon Auth OAuth provider. Client secrets are never returned.
     public func listOAuthClients(
         projectId: String,
         branchId: String,
@@ -22,9 +22,9 @@ extension AuthNamespace {
         )
     }
 
-/// Registers an OAuth client with the branch's Neon Auth OAuth provider. For `confidential` clients the response
-/// includes the `client_secret`, which is shown only once. Every entry in `resources` must be configured on the OAuth
-/// provider plugin.
+    /// Registers an OAuth client with the branch's Neon Auth OAuth provider. For `confidential` clients the response
+    /// includes the `client_secret`, which is shown only once. Every entry in `resources` must be configured on the
+    /// OAuth provider plugin.
     public func createOAuthClient(
         projectId: String,
         branchId: String,
@@ -48,7 +48,8 @@ extension AuthNamespace {
         )
     }
 
-/// Returns an OAuth client registered with the branch's Neon Auth OAuth provider. The client secret is never returned.
+    /// Returns an OAuth client registered with the branch's Neon Auth OAuth provider. The client secret is never
+    /// returned.
     public func getOAuthClient(
         projectId: String,
         branchId: String,
@@ -64,8 +65,8 @@ extension AuthNamespace {
         )
     }
 
-/// Updates an OAuth client. Only the fields provided in the request body are updated. A provided `resources` list
-/// replaces the client's stored list. The client `type` cannot be changed.
+    /// Updates an OAuth client. Only the fields provided in the request body are updated. A provided `resources` list
+    /// replaces the client's stored list. The client `type` cannot be changed.
     public func updateOAuthClient(
         options: AuthMethods.UpdateAuthOAuthClientOptions,
         requestOptions: RequestOptions? = nil
@@ -77,7 +78,7 @@ extension AuthNamespace {
         )
     }
 
-/// Deletes an OAuth client. Tokens already issued to the client are not revoked.
+    /// Deletes an OAuth client. Tokens already issued to the client are not revoked.
     @discardableResult
     public func deleteOAuthClient(
         projectId: String,
@@ -94,8 +95,8 @@ extension AuthNamespace {
         )
     }
 
-/// Generates a new secret for a confidential OAuth client and invalidates the previous one. The new secret is shown
-/// only once.
+    /// Generates a new secret for a confidential OAuth client and invalidates the previous one. The new secret is shown
+    /// only once.
     public func rotateOAuthClientSecret(
         projectId: String,
         branchId: String,

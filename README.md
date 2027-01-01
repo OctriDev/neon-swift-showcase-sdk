@@ -60,7 +60,7 @@ High-level operation methods return the typed response body directly. The low-le
 
 ## Examples
 
-They use the `client` of the quickstart. A bare name such as `messages` stands for a value of your own.
+They use the `client` of the quickstart.
 
 ### Read a list
 
@@ -136,7 +136,7 @@ Pagination follows the cursor, offset, page-number, or next-URL contract declare
 Wrap any call in `withRawResponse` to read the HTTP response it came back in. `data` is the decoded result; `statusCode`, `headers`, `requestId`, `latency`, `attempt`, and `body` (the bytes as the server sent them) describe the response. It works the same for every client style and argument style:
 
 ```swift
-let response = try await withRawResponse { try await <call> }
+let response = try await withRawResponse { try await client.project.getAdvisorSecurityIssues(projectId: "a") }
 print(response.statusCode, response.requestId)
 ```
 

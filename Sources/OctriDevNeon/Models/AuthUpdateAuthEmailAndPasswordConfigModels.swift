@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Auth domain models
-
-/// Typed representation of the `NeonAuthEmailAndPasswordConfigUpdate` API schema.
-public struct NeonAuthEmailAndPasswordConfigUpdate: Codable {
+public struct NeonAuthEmailAndPasswordConfigUpdate: Codable, Sendable {
     /// Controls whether email and password authentication is enabled for this project. When omitted from an update
     /// request, the current value is unchanged.
     public var enabled: Bool?

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsDataApi domain models
-
 /// Update Neon Data API
-public struct DataAPIUpdateRequest: Codable {
+public struct DataAPIUpdateRequest: Codable, Sendable {
     /// Configuration settings for the Neon Data API.
     public var settings: DataAPISettings?
 
@@ -27,7 +25,7 @@ extension DataAPIUpdateRequest {
 }
 
 /// Create Neon Data API
-public struct DataAPICreateRequest: Codable {
+public struct DataAPICreateRequest: Codable, Sendable {
     /// Authentication provider for the Neon Data API. `neon_auth`: use Neon's built-in managed authentication (no
     /// JWKS configuration required). `external`: use an external JWT provider, which requires `jwks_url`. When
     /// omitted, no auth provider is configured (existing setup is kept).
@@ -97,7 +95,7 @@ extension DataAPICreateRequest {
 }
 
 /// Neon Data API created successfully
-public struct DataAPICreateResponse: Codable, SdkResource {
+public struct DataAPICreateResponse: Codable, Sendable, SdkResource {
     /// URL of the created Data API endpoint.
     public var url: String
     public var sdkResource = SdkResourceContext()
@@ -121,7 +119,7 @@ extension DataAPICreateResponse {
 }
 
 /// Neon Data API response
-public struct DataAPIReponse: Codable, SdkResource {
+public struct DataAPIReponse: Codable, Sendable, SdkResource {
     /// The URL of the Neon Data API
     public var url: String
     /// The status of the Neon Data API deployment
@@ -179,7 +177,7 @@ extension DataAPIReponse {
 }
 
 /// Configuration settings for the Neon Data API
-public struct DataAPISettings: Codable {
+public struct DataAPISettings: Codable, Sendable {
     /// Enable aggregates feature
     public var dbAggregatesEnabled: Bool?
     /// Database role to use for anonymous requests

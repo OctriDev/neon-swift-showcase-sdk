@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ProjectProject domain models
-
-/// Typed representation of the `ProjectTransferRequestResponse` API schema.
-public struct ProjectTransferRequestResponse: Codable, SdkResource {
+public struct ProjectTransferRequestResponse: Codable, Sendable, SdkResource {
     /// The unique identifier for the transfer request
     public var id: String
     /// The ID of the project that is being transferred

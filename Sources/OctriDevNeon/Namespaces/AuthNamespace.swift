@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class AuthNamespace {
+public final class AuthNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Retrieves the Neon Auth integration details for the specified branch, including the auth provider type and
-/// integration status.
+    /// Retrieves the Neon Auth integration details for the specified branch, including the auth provider type and
+    /// integration status.
     public func get(
         projectId: String,
         branchId: String,
@@ -28,9 +28,9 @@ public class AuthNamespace {
         )
     }
 
-/// Enables Neon Auth for the specified branch by connecting it to an authentication provider. Creating the integration
-/// provisions the `neon_auth` schema in the branch database, which stores user identity data synchronized from the
-/// provider.
+    /// Enables Neon Auth for the specified branch by connecting it to an authentication provider. Creating the
+    /// integration provisions the `neon_auth` schema in the branch database, which stores user identity data
+    /// synchronized from the provider.
     public func create(
         projectId: String,
         branchId: String,
@@ -48,9 +48,10 @@ public class AuthNamespace {
         )
     }
 
-/// Disables the Neon Auth integration for the specified branch, removing the connection to the authentication provider.
-/// If `delete_data` is `true`, also deletes the `neon_auth` schema and all associated tables from the branch database.
-/// The integration can be re-enabled by calling `POST /projects/{project_id}/branches/{branch_id}/auth`.
+    /// Disables the Neon Auth integration for the specified branch, removing the connection to the authentication
+    /// provider. If `delete_data` is `true`, also deletes the `neon_auth` schema and all associated tables from the
+    /// branch database. The integration can be re-enabled by calling `POST
+    /// /projects/{project_id}/branches/{branch_id}/auth`.
     @discardableResult
     public func disable(
         projectId: String,

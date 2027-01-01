@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Organizations domain models
-
-/// Typed representation of the `OrganizationMemberUpdateRequest` API schema.
-public struct OrganizationMemberUpdateRequest: Codable {
+public struct OrganizationMemberUpdateRequest: Codable, Sendable {
     /// Organization member's role. `admin`: full administrative access. `editor` (and its legacy alias `member`):
     /// standard access governed by project permissions. `viewer` and `collaborator`: additional scoped project
     /// roles. Some values may not be available for all organizations.

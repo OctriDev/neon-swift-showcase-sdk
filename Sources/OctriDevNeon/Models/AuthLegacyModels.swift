@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AuthLegacy domain models
-
-/// Typed representation of the `ListNeonAuthIntegrationsResponse` API schema.
-public struct ListNeonAuthIntegrationsResponse: Codable, SdkResource {
+public struct ListNeonAuthIntegrationsResponse: Codable, Sendable, SdkResource {
     /// Neon Auth integrations configured for the project.
     public var data: [NeonAuthIntegration]
     public var sdkResource = SdkResourceContext()
@@ -27,8 +24,7 @@ extension ListNeonAuthIntegrationsResponse {
     }
 }
 
-/// Typed representation of the `NeonAuthTransferAuthProviderProjectRequest` API schema.
-public struct NeonAuthTransferAuthProviderProjectRequest: Codable {
+public struct NeonAuthTransferAuthProviderProjectRequest: Codable, Sendable {
     /// The Neon project ID. Returned as `id` from `GET /projects`.
     public var projectId: String
     /// Authentication provider integrated with this Neon Auth configuration. `better_auth` integrates with Better
@@ -57,8 +53,7 @@ extension NeonAuthTransferAuthProviderProjectRequest {
     }
 }
 
-/// Typed representation of the `NeonAuthCreateAuthProviderSDKKeysRequest` API schema.
-public struct NeonAuthCreateAuthProviderSDKKeysRequest: Codable {
+public struct NeonAuthCreateAuthProviderSDKKeysRequest: Codable, Sendable {
     /// The Neon project ID. Returned as `id` from `GET /projects`.
     /// - Example: "wispy-forest-12345678"
     public var projectId: String
@@ -88,8 +83,7 @@ extension NeonAuthCreateAuthProviderSDKKeysRequest {
     }
 }
 
-/// Typed representation of the `NeonAuthCreateIntegrationRequest` API schema.
-public struct NeonAuthCreateIntegrationRequest: Codable {
+public struct NeonAuthCreateIntegrationRequest: Codable, Sendable {
     /// Authentication provider integrated with this Neon Auth configuration. `better_auth` integrates with Better
     /// Auth (the current, recommended provider). `stack` integrates with Stack Auth (deprecated). `mock` is a
     /// simulated provider for local development and testing only.
@@ -144,8 +138,7 @@ extension NeonAuthCreateIntegrationRequest {
     }
 }
 
-/// Typed representation of the `NeonAuthTransferAuthProviderProjectResponse` API schema.
-public struct NeonAuthTransferAuthProviderProjectResponse: Codable, SdkResource {
+public struct NeonAuthTransferAuthProviderProjectResponse: Codable, Sendable, SdkResource {
     /// URL for completing the process of ownership transfer
     public var url: String
     public var sdkResource = SdkResourceContext()
@@ -166,8 +159,7 @@ extension NeonAuthTransferAuthProviderProjectResponse {
     }
 }
 
-/// Typed representation of the `NeonAuthCreateNewUserRequest` API schema.
-public struct NeonAuthCreateNewUserRequest: Codable {
+public struct NeonAuthCreateNewUserRequest: Codable, Sendable {
     /// The Neon project ID. Returned as `id` from `GET /projects`.
     public var projectId: String
     /// Authentication provider integrated with this Neon Auth configuration. `better_auth` integrates with Better

@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class DataApiNamespace {
+public final class DataApiNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Creates a new instance of Neon Data API in the specified branch. The Data API exposes a REST interface over the
-/// branch database. The `database_name` path parameter determines which database the API serves.
+    /// Creates a new instance of Neon Data API in the specified branch. The Data API exposes a REST interface over the
+    /// branch database. The `database_name` path parameter determines which database the API serves.
     public func create(
         options: DataApiMethods.CreateDataApiOptions,
         requestOptions: RequestOptions? = nil
@@ -22,8 +22,8 @@ public class DataApiNamespace {
         return try await DataApiMethods.createDataApi(config: config, options: options, requestOptions: requestOptions)
     }
 
-/// Updates the Neon Data API configuration for the specified branch. You can optionally provide settings to update the
-/// Data API configuration. The schema cache is always refreshed as part of this operation.
+    /// Updates the Neon Data API configuration for the specified branch. You can optionally provide settings to update
+    /// the Data API configuration. The schema cache is always refreshed as part of this operation.
     public func update(
         projectId: String,
         branchId: String,
@@ -41,8 +41,8 @@ public class DataApiNamespace {
         )
     }
 
-/// Deletes the Neon Data API for the specified branch. Existing connections using the Data API endpoint will fail after
-/// deletion.
+    /// Deletes the Neon Data API for the specified branch. Existing connections using the Data API endpoint will fail
+    /// after deletion.
     public func delete(
         projectId: String,
         branchId: String,
@@ -58,8 +58,8 @@ public class DataApiNamespace {
         )
     }
 
-/// Retrieves the Neon Data API configuration for the specified branch, including endpoint URL, enabled state, and
-/// database settings.
+    /// Retrieves the Neon Data API configuration for the specified branch, including endpoint URL, enabled state, and
+    /// database settings.
     public func get(
         projectId: String,
         branchId: String,

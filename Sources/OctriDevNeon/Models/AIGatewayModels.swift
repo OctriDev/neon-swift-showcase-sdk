@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AIGateway domain models
-
-/// Typed representation of the `BranchAiGateway` API schema.
-public struct BranchAiGateway: Codable, SdkResource {
+public struct BranchAiGateway: Codable, Sendable, SdkResource {
     /// Always `true` in 200 responses. Present for forward compatibility, mirroring BranchStorage.enabled.
     public var enabled: Bool
     /// The AI-gateway endpoint root for this branch — an OpenAI-compatible base URL. No dialect path is included;
@@ -36,12 +33,9 @@ extension BranchAiGateway {
     }
 }
 
-/// Typed representation of the `BranchAiGatewayNotEnabled` API schema.
-public struct BranchAiGatewayNotEnabled: Codable {
-    /// Required `string` value serialized in the `code` wire field.
+public struct BranchAiGatewayNotEnabled: Codable, Sendable {
     /// - Example: "AI_GATEWAY_NOT_ENABLED"
     public var code: String
-    /// Required `string` value serialized in the `message` wire field.
     public var message: String
     /// Machine-readable reason why the AI gateway is unavailable: - `ai_gateway_unavailable`: the project's
     /// region/cell has no AI gateway configured. - `branch_not_found`: the project or branch does not exist, or the

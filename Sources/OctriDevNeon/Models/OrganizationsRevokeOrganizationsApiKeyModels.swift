@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Organizations domain models
-
-/// Typed representation of the `OrgApiKeyRevokeResponse` API schema.
-public struct OrgApiKeyRevokeResponse: Codable, SdkResource {
+public struct OrgApiKeyRevokeResponse: Codable, Sendable, SdkResource {
     /// The API key's unique numeric ID. Distinct from the API key token (`key`).
     public var id: Int
     /// The user-specified API key name

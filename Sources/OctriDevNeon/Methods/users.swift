@@ -51,6 +51,7 @@ public enum UsersMethods {
     ///     ids
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func transferUsersProjects(
         config: ClientConfig,
         destinationOrgId: String,

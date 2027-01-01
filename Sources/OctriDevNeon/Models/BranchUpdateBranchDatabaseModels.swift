@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Branch domain models
-
 /// Properties to update on the database.
-public struct DatabaseUpdateRequestDatabase: Codable {
+public struct DatabaseUpdateRequestDatabase: Codable, Sendable {
     /// Name of the database to update.
     public var name: String?
     /// The name of the role that owns the database
@@ -31,8 +29,7 @@ extension DatabaseUpdateRequestDatabase {
     }
 }
 
-/// Typed representation of the `DatabaseUpdateRequest` API schema.
-public struct DatabaseUpdateRequest: Codable {
+public struct DatabaseUpdateRequest: Codable, Sendable {
     /// Properties to update on the database.
     public var database: DatabaseUpdateRequestDatabase
 

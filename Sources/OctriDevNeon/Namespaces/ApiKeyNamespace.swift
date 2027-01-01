@@ -7,28 +7,30 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class ApiKeyNamespace {
+public final class ApiKeyNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Retrieves the API keys for your Neon account. The response does not include API key tokens. A token is only provided
-/// when creating an API key. API keys can also be managed in the Neon Console. For more information, see [Manage API
-/// keys](https://neon.com/docs/manage/api-keys/).
+    /// Retrieves the API keys for your Neon account. The response does not include API key tokens. A token is only
+    /// provided when creating an API key. API keys can also be managed in the Neon Console. For more information, see
+    /// [Manage API keys](https://neon.com/docs/manage/api-keys/).
     public func list(requestOptions: RequestOptions? = nil) async throws -> [ApiKeysListResponseItem] {
         return try await ApiKeyMethods.listApiKey(config: config, requestOptions: requestOptions)
     }
 
-/// Creates an API key. The `key_name` is a user-specified name for the key. Returns an `id` and `key`; the `key` is a
-/// randomly generated, 64-bit token required to access the Neon API. Store the key securely — it is only returned once.
-/// API keys can also be managed in the Neon Console. See [Manage API keys](https://neon.com/docs/manage/api-keys/).
+    /// Creates an API key. The `key_name` is a user-specified name for the key. Returns an `id` and `key`; the `key` is
+    /// a randomly generated, 64-bit token required to access the Neon API. Store the key securely — it is only returned
+    /// once. API keys can also be managed in the Neon Console. See [Manage API
+    /// keys](https://neon.com/docs/manage/api-keys/).
     public func create(keyName: String, requestOptions: RequestOptions? = nil) async throws -> ApiKeyCreateResponse {
         return try await ApiKeyMethods.createApiKey(config: config, keyName: keyName, requestOptions: requestOptions)
     }
 
-/// Revokes the specified API key. An API key that is no longer needed can be revoked. This action cannot be reversed.
-/// API keys can also be managed in the Neon Console. See [Manage API keys](https://neon.com/docs/manage/api-keys/).
+    /// Revokes the specified API key. An API key that is no longer needed can be revoked. This action cannot be
+    /// reversed. API keys can also be managed in the Neon Console. See [Manage API
+    /// keys](https://neon.com/docs/manage/api-keys/).
     public func revoke(keyId: Int, requestOptions: RequestOptions? = nil) async throws -> ApiKeyRevokeResponse {
         return try await ApiKeyMethods.revokeApiKey(config: config, keyId: keyId, requestOptions: requestOptions)
     }

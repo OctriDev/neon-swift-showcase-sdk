@@ -28,6 +28,7 @@ extension AuthLegacyMethods {
     ///     this field; it is ignored.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func createAuthLegacyIntegration(
         config: ClientConfig,
         authProvider: NeonAuthSupportedAuthProvider,

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Auth domain models
-
-/// Typed representation of the `NeonAuthOAuthClientSecret` API schema.
-public struct NeonAuthOAuthClientSecret: Codable, SdkResource {
+public struct NeonAuthOAuthClientSecret: Codable, Sendable, SdkResource {
     /// The OAuth client ID.
     public var clientId: String
     /// The new client secret. Shown only once.

@@ -3,8 +3,6 @@
 
 import Foundation
 
-// Project domain models
-
 /// Type of application integration
 public struct ApplicationType: SdkOpenEnum {
     public let rawValue: String

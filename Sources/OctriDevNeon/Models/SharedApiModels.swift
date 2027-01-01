@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedApi domain models
-
-/// Typed representation of the `ApiKeysListResponseItem` API schema.
-public struct ApiKeysListResponseItem: Codable, SdkResource {
+public struct ApiKeysListResponseItem: Codable, Sendable, SdkResource {
     /// The API key's unique numeric ID. Distinct from the API key token (`key`).
     public var id: Int
     /// The user-specified API key name
@@ -67,8 +64,7 @@ extension ApiKeysListResponseItem {
     }
 }
 
-/// Typed representation of the `ApiKeyRevokeResponse` API schema.
-public struct ApiKeyRevokeResponse: Codable, SdkResource {
+public struct ApiKeyRevokeResponse: Codable, Sendable, SdkResource {
     /// The API key's unique numeric ID. Distinct from the API key token (`key`).
     public var id: Int
     /// The user-specified API key name
@@ -137,8 +133,7 @@ extension ApiKeyRevokeResponse {
     }
 }
 
-/// Typed representation of the `ApiKeyCreateRequest` API schema.
-public struct ApiKeyCreateRequest: Codable {
+public struct ApiKeyCreateRequest: Codable, Sendable {
     /// A user-specified API key name. This value is required when creating an API key.
     public var keyName: String
 
@@ -161,7 +156,7 @@ extension ApiKeyCreateRequest {
 }
 
 /// The user data of the user that created this API key.
-public struct ApiKeyCreatorData: Codable {
+public struct ApiKeyCreatorData: Codable, Sendable {
     /// ID of the user who created this API key
     public var id: String
     /// Display name of the user who created the API key.
@@ -193,8 +188,7 @@ extension ApiKeyCreatorData {
     }
 }
 
-/// Typed representation of the `ApiKeyCreateResponse` API schema.
-public struct ApiKeyCreateResponse: Codable, SdkResource {
+public struct ApiKeyCreateResponse: Codable, Sendable, SdkResource {
     /// The API key's unique numeric ID. Distinct from the API key token (`key`).
     public var id: Int
     /// The generated 64-bit token required to access the Neon API

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Auth domain models
-
-/// Typed representation of the `NeonAuthOAuthProviderMcpUpdate` API schema.
-public struct NeonAuthOAuthProviderMcpUpdate: Codable {
+public struct NeonAuthOAuthProviderMcpUpdate: Codable, Sendable {
     /// The MCP server URL that dynamically registered clients are linked to.
     public var resource: String
     /// Whether MCP clients may register themselves via dynamic client registration (RFC 7591). When omitted, the
@@ -32,8 +29,7 @@ extension NeonAuthOAuthProviderMcpUpdate {
     }
 }
 
-/// Typed representation of the `NeonAuthOAuthProviderConfigUpdate` API schema.
-public struct NeonAuthOAuthProviderConfigUpdate: Codable {
+public struct NeonAuthOAuthProviderConfigUpdate: Codable, Sendable {
     /// Whether the OAuth provider plugin is enabled.
     public var enabled: Bool?
     /// URL of the page that authorization requests redirect to for sign-in.

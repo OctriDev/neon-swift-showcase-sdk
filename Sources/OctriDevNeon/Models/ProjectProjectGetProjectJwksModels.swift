@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ProjectProject domain models
-
 /// The list of configured JWKS definitions for a project
-public struct ProjectJWKSResponse: Codable, SdkResource {
+public struct ProjectJWKSResponse: Codable, Sendable, SdkResource {
     /// JWKS configurations associated with the project.
     public var jwks: [JWKS]
     public var sdkResource = SdkResourceContext()

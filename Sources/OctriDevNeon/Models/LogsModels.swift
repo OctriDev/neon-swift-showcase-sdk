@@ -3,16 +3,11 @@
 
 import Foundation
 
-// Logs domain models
-
 public typealias ProjectBranchLogDuration = String
 
-/// Typed representation of the `ProjectBranchLogsNotAvailable` API schema.
-public struct ProjectBranchLogsNotAvailable: Codable {
-    /// Required `string` value serialized in the `code` wire field.
+public struct ProjectBranchLogsNotAvailable: Codable, Sendable {
     /// - Example: "LOGS_NOT_AVAILABLE"
     public var code: String
-    /// Required `string` value serialized in the `message` wire field.
     public var message: String
     /// Machine-readable reason why logs cannot be read: - `branch_not_found`: the project or branch does not exist,
     /// or the caller does not have access to it. - `telemetry_not_enabled`: the branch exists but is not collecting
@@ -41,8 +36,7 @@ extension ProjectBranchLogsNotAvailable {
     }
 }
 
-/// Typed representation of the `ProjectBranchLogRecord` API schema.
-public struct ProjectBranchLogRecord: Codable {
+public struct ProjectBranchLogRecord: Codable, Sendable {
     /// The OpenTelemetry record timestamp in UTC.
     public var timestamp: Date
     /// The OpenTelemetry log body rendered as text. A body that is already a string is returned verbatim. Any other
@@ -151,12 +145,9 @@ extension ProjectBranchLogRecord {
     }
 }
 
-/// Typed representation of the `ProjectBranchLogsInvalidQuery` API schema.
-public struct ProjectBranchLogsInvalidQuery: Codable {
-    /// Required `string` value serialized in the `code` wire field.
+public struct ProjectBranchLogsInvalidQuery: Codable, Sendable {
     /// - Example: "LOGS_INVALID_QUERY"
     public var code: String
-    /// Required `string` value serialized in the `message` wire field.
     public var message: String
     /// Machine-readable reason why the request was rejected: - `time_range_too_large`: the requested window spans
     /// more than seven days. - `invalid_time_range`: `end_time` is not after `start_time`. -
@@ -187,8 +178,7 @@ extension ProjectBranchLogsInvalidQuery {
     }
 }
 
-/// Typed representation of the `ProjectBranchLogFieldsResponse` API schema.
-public struct ProjectBranchLogFieldsResponse: Codable, SdkResource {
+public struct ProjectBranchLogFieldsResponse: Codable, Sendable, SdkResource {
     /// Log field names observed on this branch, each usable as `field_name` on the log field-values endpoint.
     /// Computed per branch rather than fixed by this specification, so clients should not assume a particular set.
     public var fields: [String]
@@ -210,9 +200,7 @@ extension ProjectBranchLogFieldsResponse {
     }
 }
 
-/// Typed representation of the `ProjectBranchLogFieldValuesResponse` API schema.
-public struct ProjectBranchLogFieldValuesResponse: Codable, SdkResource {
-    /// Required array value serialized in the `values` wire field.
+public struct ProjectBranchLogFieldValuesResponse: Codable, Sendable, SdkResource {
     public var values: [String]
     /// True when more distinct values exist than were returned, because either the requested `limit` or the
     /// server's own scan cap was reached. A caller that filters on a partial list is choosing from an arbitrary
@@ -239,8 +227,7 @@ extension ProjectBranchLogFieldValuesResponse {
     }
 }
 
-/// Typed representation of the `ProjectBranchLogsQueryRequest` API schema.
-public struct ProjectBranchLogsQueryRequest: Codable {
+public struct ProjectBranchLogsQueryRequest: Codable, Sendable {
     /// Length of the query window, ending at `end_time` or at the current time when `end_time` is omitted. Mutually
     /// exclusive with `start_time`. Prefer this over computing absolute bounds when the caller only means "the last
     /// hour".
@@ -397,9 +384,7 @@ extension ProjectBranchLogsQueryRequest {
     }
 }
 
-/// Typed representation of the `ProjectBranchLogsQueryResponse` API schema.
-public struct ProjectBranchLogsQueryResponse: Codable, SdkResource {
-    /// Required array value serialized in the `logs` wire field.
+public struct ProjectBranchLogsQueryResponse: Codable, Sendable, SdkResource {
     public var logs: [ProjectBranchLogRecord]
     /// True when more records matched than were returned.
     public var isTruncated: Bool

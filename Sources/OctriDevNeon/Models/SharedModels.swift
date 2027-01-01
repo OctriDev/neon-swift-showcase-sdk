@@ -3,8 +3,6 @@
 
 import Foundation
 
-// Shared domain models
-
 public typealias ComputeUnit = Double
 
 public typealias EmptyResponse = [String: JSONValue]
@@ -19,8 +17,7 @@ public typealias Provisioner = String
 
 public typealias SuspendTimeoutSeconds = Int
 
-/// Typed representation of the `Role` API schema.
-public struct Role: Codable {
+public struct Role: Codable, Sendable {
     /// The ID of the branch this role belongs to.
     public var branchId: String
     /// Postgres role name within the branch.
@@ -85,13 +82,11 @@ extension Role {
     }
 }
 
-/// Typed representation of the `SharedEmailServer` API schema.
-public struct SharedEmailServer: Codable {
+public struct SharedEmailServer: Codable, Sendable {
     /// Email address used as the sender for outgoing messages from this shared email server.
     public var senderEmail: String?
     /// Display name shown as the sender in outgoing emails.
     public var senderName: String?
-    /// Optional enumerated value serialized in the `type` wire field.
     public var type: SharedEmailServerType?
 
     enum CodingKeys: String, CodingKey {
@@ -122,8 +117,7 @@ extension SharedEmailServer {
     }
 }
 
-/// Typed representation of the `LimitsUnsatisfiedResponse` API schema.
-public struct LimitsUnsatisfiedResponse: Codable {
+public struct LimitsUnsatisfiedResponse: Codable, Sendable {
     /// Plan limits that were not satisfied by the request.
     public var limits: [LimitsUnsatisfiedResponseLimitsItem]
 
@@ -143,8 +137,7 @@ extension LimitsUnsatisfiedResponse {
     }
 }
 
-/// Typed representation of the `DatabasesResponse` API schema.
-public struct DatabasesResponse: Codable, SdkResource {
+public struct DatabasesResponse: Codable, Sendable, SdkResource {
     /// Databases on the branch. Each includes `id`, `name`, `owner_name`, and `created_at`.
     public var databases: [Database]
     public var sdkResource = SdkResourceContext()
@@ -165,8 +158,7 @@ extension DatabasesResponse {
     }
 }
 
-/// Typed representation of the `Database` API schema.
-public struct Database: Codable {
+public struct Database: Codable, Sendable {
     /// The database ID
     public var id: Int
     /// The ID of the branch this database belongs to.
@@ -217,8 +209,7 @@ extension Database {
     }
 }
 
-/// Typed representation of the `RealtimeOptions` API schema.
-public struct RealtimeOptions: Codable {
+public struct RealtimeOptions: Codable, Sendable {
     /// The browser origins allowed to connect, each `http` or `https` with a host and optional port and no path. An
     /// empty list, or `*` alone, allows any origin. Omitted keeps the current or inherited value.
     public var allowedOrigins: [String]?
@@ -245,9 +236,7 @@ extension RealtimeOptions {
     }
 }
 
-/// Typed representation of the `OperationsResponse` API schema.
-public struct OperationsResponse: Codable, SdkResource {
-    /// Required array value serialized in the `operations` wire field.
+public struct OperationsResponse: Codable, Sendable, SdkResource {
     public var operations: [Operation]
     public var sdkResource = SdkResourceContext()
 
@@ -267,8 +256,7 @@ extension OperationsResponse {
     }
 }
 
-/// Typed representation of the `TransferProjectsToOrganizationRequest` API schema.
-public struct TransferProjectsToOrganizationRequest: Codable {
+public struct TransferProjectsToOrganizationRequest: Codable, Sendable {
     /// The destination organization identifier
     public var destinationOrgId: String
     /// The list of projects ids to transfer. Maximum of 400 project ids
@@ -297,8 +285,7 @@ extension TransferProjectsToOrganizationRequest {
     }
 }
 
-/// Typed representation of the `Organization` API schema.
-public struct Organization: Codable, SdkResource {
+public struct Organization: Codable, Sendable, SdkResource {
     /// The Neon organization ID. Use as the `org_id` path parameter in other endpoints.
     public var id: String
     /// Human-readable display name of the organization.
@@ -376,8 +363,7 @@ extension Organization {
     }
 }
 
-/// Required object value serialized in the `projects[]` wire field.
-public struct ProjectsWithIntegrationResponseProjectsItem: Codable {
+public struct ProjectsWithIntegrationResponseProjectsItem: Codable, Sendable {
     /// The Neon project ID. Use as the `project_id` path parameter in other endpoints.
     public var id: String
     /// Name of the external integration associated with the project.
@@ -404,8 +390,7 @@ extension ProjectsWithIntegrationResponseProjectsItem {
     }
 }
 
-/// Typed representation of the `GeneralError` API schema.
-public struct GeneralError: Codable {
+public struct GeneralError: Codable, Sendable {
     /// Machine-readable code classifying the error type. See `message` for a human-readable explanation.
     public var code: ErrorCode
     /// Error message
@@ -436,8 +421,7 @@ extension GeneralError {
     }
 }
 
-/// Typed representation of the `RolesResponse` API schema.
-public struct RolesResponse: Codable, SdkResource {
+public struct RolesResponse: Codable, Sendable, SdkResource {
     /// Roles belonging to the branch. Each role includes fields such as `branch_id`, `name`, `protected`,
     /// `created_at`, and `updated_at`.
     public var roles: [Role]
@@ -459,8 +443,7 @@ extension RolesResponse {
     }
 }
 
-/// Required object value serialized in the `limits[]` wire field.
-public struct LimitsUnsatisfiedResponseLimitsItem: Codable {
+public struct LimitsUnsatisfiedResponseLimitsItem: Codable, Sendable {
     /// Identifier of the unsatisfied limit. Possible values are: - subscription_type - projects_count -
     /// project_region
     public var name: String
@@ -491,8 +474,7 @@ extension LimitsUnsatisfiedResponseLimitsItem {
     }
 }
 
-/// Typed representation of the `EndpointsResponse` API schema.
-public struct EndpointsResponse: Codable, SdkResource {
+public struct EndpointsResponse: Codable, Sendable, SdkResource {
     /// Compute endpoints in the project. Each includes `id`, `branch_id`, `host`, and `type`.
     public var endpoints: [Endpoint]
     public var sdkResource = SdkResourceContext()
@@ -513,8 +495,7 @@ extension EndpointsResponse {
     }
 }
 
-/// Typed representation of the `VPCEndpointsResponse` API schema.
-public struct VPCEndpointsResponse: Codable, SdkResource {
+public struct VPCEndpointsResponse: Codable, Sendable, SdkResource {
     /// List of VPC endpoints returned by the request.
     public var endpoints: [VPCEndpoint]
     public var sdkResource = SdkResourceContext()
@@ -536,7 +517,7 @@ extension VPCEndpointsResponse {
 }
 
 /// The shared libraries to preload into the project's compute instances.
-public struct PreloadLibraries: Codable {
+public struct PreloadLibraries: Codable, Sendable {
     /// When true, the project's preload libraries include the platform default set in addition to any libraries
     /// listed in `enabled_libraries`.
     public var useDefaults: Bool?
@@ -562,8 +543,7 @@ extension PreloadLibraries {
     }
 }
 
-/// Typed representation of the `ProjectsWithIntegrationResponse` API schema.
-public struct ProjectsWithIntegrationResponse: Codable {
+public struct ProjectsWithIntegrationResponse: Codable, Sendable {
     /// Projects that have the requested integration, each including the project details and associated integration
     /// metadata.
     public var projects: [ProjectsWithIntegrationResponseProjectsItem]
@@ -584,8 +564,7 @@ extension ProjectsWithIntegrationResponse {
     }
 }
 
-/// Typed representation of the `BranchesResponse` API schema.
-public struct BranchesResponse: Codable {
+public struct BranchesResponse: Codable, Sendable {
     /// Branches in the project. Each includes `id`, `name`, `current_state`, and `created_at`.
     public var branches: [Branch]
 
@@ -602,5 +581,43 @@ extension BranchesResponse {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.branches = try container.sdkDecodeRequired(.branches)
+    }
+}
+
+/// Type of subscription to Neon Cloud. Notice that for users without billing account this will be "UNKNOWN"
+public struct BillingSubscriptionType: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let unknown: Self = "UNKNOWN"
+    public static let directSales: Self = "direct_sales"
+    public static let directSalesV3: Self = "direct_sales_v3"
+    public static let awsMarketplace: Self = "aws_marketplace"
+    public static let freeV2: Self = "free_v2"
+    public static let freeV3: Self = "free_v3"
+    public static let build: Self = "build"
+    public static let launch: Self = "launch"
+    public static let launchV3: Self = "launch_v3"
+    public static let scale: Self = "scale"
+    public static let scaleV3: Self = "scale_v3"
+    public static let business: Self = "business"
+    public static let vercelPgLegacy: Self = "vercel_pg_legacy"
+}
+
+public enum SharedEmailServerType: String, CaseIterable, Codable, Sendable {
+    case shared
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        let rawValue = try container.decode(String.self)
+        guard let value = Self(rawValue: rawValue) else {
+            let field = decoder.codingPath.last?.stringValue ?? "\(Self.self)"
+            throw SdkValidationError(
+                field: field,
+                code: "enum",
+                message: "Validation failed for '\(field)': enum value '\(rawValue)' is not declared"
+            )
+        }
+        self = value
     }
 }

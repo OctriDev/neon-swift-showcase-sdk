@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Organizations domain models
-
-/// Typed representation of the `OrganizationInviteCreateRequest` API schema.
-public struct OrganizationInviteCreateRequest: Codable {
+public struct OrganizationInviteCreateRequest: Codable, Sendable {
     /// Email address of the person to invite to the organization.
     public var email: String
     /// Organization member's role. `admin`: full administrative access. `editor` (and its legacy alias `member`):
@@ -37,8 +34,7 @@ extension OrganizationInviteCreateRequest {
     }
 }
 
-/// Typed representation of the `OrganizationInvitesCreateRequest` API schema.
-public struct OrganizationInvitesCreateRequest: Codable {
+public struct OrganizationInvitesCreateRequest: Codable, Sendable {
     /// Invitations to create for the organization.
     public var invitations: [OrganizationInviteCreateRequest]
 

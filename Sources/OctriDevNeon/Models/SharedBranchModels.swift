@@ -3,14 +3,12 @@
 
 import Foundation
 
-// SharedBranch domain models
-
 public typealias BranchRestoreStatus = String
 
 public typealias BranchState = String
 
 /// An action that is currently restricted for the branch and the reason why.
-public struct BranchRestrictedAction: Codable {
+public struct BranchRestrictedAction: Codable, Sendable {
     /// The name of a restricted action on a branch. `restore`: the branch cannot be used as a restore target.
     /// `delete-rw-endpoint`: the read-write endpoint for the branch cannot be deleted.
     /// - Example: "restore"
@@ -40,7 +38,7 @@ extension BranchRestrictedAction {
 /// The resolved user model that contains details of the user/org/integration/api_key used for branch creation. This
 /// field is filled only in listing/get/create/get/update/delete methods, if it is empty when calling other
 /// handlers, it does not mean that it is empty in the system.
-public struct BranchCreatedBy: Codable {
+public struct BranchCreatedBy: Codable, Sendable {
     /// Display name of the user who created the branch.
     public var name: String?
     /// The URL to the user's avatar image.
@@ -65,15 +63,10 @@ extension BranchCreatedBy {
     }
 }
 
-/// Typed representation of the `BranchResponse` API schema.
-public struct BranchResponse: Codable {
+public struct BranchResponse: Codable, Sendable {
     /// Branch returned by the request.
     /// - Example:
-    /// {"id":"br-wispy-meadow-118737","project_id":"spring-example-302709","parent_id":"br-aged-salad-637688","pare
-    /// nt_lsn":"0/1DE2850","name":"dev2","protected":false,"current_state":"ready","state_changed_at":"2022-11-30T2
-    /// 0:09:48Z","creation_source":"console","created_at":"2022-11-30T19:09:48Z","updated_at":"2022-12-01T19:53:05Z
-    /// ","default":true,"init_source":"parent-data","data_transfer_bytes":72911987,"written_data_bytes":542998300,"
-    /// compute_time_seconds":823880990,"active_time_seconds":922200,"cpu_used_sec":461100}
+    /// {"id":"br-wispy-meadow-118737","project_id":"spring-example-302709","parent_id":"br-aged-salad-637688","parent_lsn":"0/1DE2850","name":"dev2","protected":false,"current_state":"ready","state_changed_at":"2022-11-30T20:09:48Z","creation_source":"console","created_at":"2022-11-30T19:09:48Z","updated_at":"2022-12-01T19:53:05Z","default":true,"init_source":"parent-data","data_transfer_bytes":72911987,"written_data_bytes":542998300,"compute_time_seconds":823880990,"active_time_seconds":922200,"cpu_used_sec":461100}
     public var branch: Branch
 
     enum CodingKeys: String, CodingKey {
@@ -95,7 +88,7 @@ extension BranchResponse {
 /// Recovery information for a deleted branch. Only present when listing deleted branches with
 /// `include_deleted=true`. This is part of the Branch Recovery feature, which is in preview and not available to
 /// all users.
-public struct BranchRecoveryInfo: Codable {
+public struct BranchRecoveryInfo: Codable, Sendable {
     /// Timestamp when the branch was deleted
     public var deletedAt: Date
     /// Timestamp when the recovery window expires and the branch will be permanently deleted
@@ -129,8 +122,7 @@ extension BranchRecoveryInfo {
     }
 }
 
-/// Typed representation of the `Branch` API schema.
-public struct Branch: Codable {
+public struct Branch: Codable, Sendable {
     /// The branch ID. This value is generated when a branch is created. A `branch_id` value has a `br` prefix. For
     /// example: `br-small-term-683261`.
     public var id: String

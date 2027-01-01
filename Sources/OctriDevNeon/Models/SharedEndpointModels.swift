@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SharedEndpoint domain models
-
 /// A collection of settings for a compute endpoint
-public struct EndpointSettingsData: Codable {
+public struct EndpointSettingsData: Codable, Sendable {
     /// A raw representation of Postgres settings
     public var pgSettings: PgSettingsData?
     /// Deprecated. PgBouncer settings for the compute endpoint. Removal scheduled for June 20, 2026.
@@ -40,8 +38,7 @@ extension EndpointSettingsData {
     }
 }
 
-/// Typed representation of the `Endpoint` API schema.
-public struct Endpoint: Codable {
+public struct Endpoint: Codable, Sendable {
     /// The hostname of the compute endpoint. This is the hostname specified when connecting to a Neon database.
     public var host: String
     /// The compute endpoint ID. Compute endpoint IDs have an `ep-` prefix. For example: `ep-little-smoke-851426`

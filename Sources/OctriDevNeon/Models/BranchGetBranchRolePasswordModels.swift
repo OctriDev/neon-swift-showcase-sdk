@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Branch domain models
-
-/// Typed representation of the `RolePasswordResponse` API schema.
-public struct RolePasswordResponse: Codable, SdkResource {
+public struct RolePasswordResponse: Codable, Sendable, SdkResource {
     /// The role password
     public var password: String
     public var sdkResource = SdkResourceContext()

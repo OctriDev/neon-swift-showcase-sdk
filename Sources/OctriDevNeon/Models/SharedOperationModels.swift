@@ -3,11 +3,9 @@
 
 import Foundation
 
-// SharedOperation domain models
-
 /// An asynchronous action Neon performs on your resources (for example, starting a compute or creating a branch).
 /// Fields such as `action`, `status`, and `total_duration_ms` describe the operation and its progress.
-public struct Operation: Codable {
+public struct Operation: Codable, Sendable {
     /// The operation ID
     public var id: String
     /// The ID of the project this operation ran on.

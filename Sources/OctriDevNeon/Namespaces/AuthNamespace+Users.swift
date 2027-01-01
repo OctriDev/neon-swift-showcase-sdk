@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension AuthNamespace {
-/// Creates a new user in the Neon Auth user directory for the specified branch. The user is created in the
-/// `neon_auth.users_sync` table and can immediately authenticate using the branch's configured auth providers.
+    /// Creates a new user in the Neon Auth user directory for the specified branch. The user is created in the
+    /// `neon_auth.users_sync` table and can immediately authenticate using the branch's configured auth providers.
     public func createUser(
         projectId: String,
         branchId: String,
@@ -27,8 +27,8 @@ extension AuthNamespace {
         )
     }
 
-/// Deletes the specified user from the Neon Auth user directory for the specified branch. Removes the user record from
-/// `neon_auth.users_sync`. This action cannot be undone.
+    /// Deletes the specified user from the Neon Auth user directory for the specified branch. Removes the user record
+    /// from `neon_auth.users_sync`. This action cannot be undone.
     @discardableResult
     public func deleteUser(
         projectId: String,
@@ -45,8 +45,8 @@ extension AuthNamespace {
         )
     }
 
-/// Updates the role of a user in the Neon Auth user directory for the specified branch. The role controls the user's
-/// level of access within the Neon Auth integration.
+    /// Updates the role of a user in the Neon Auth user directory for the specified branch. The role controls the
+    /// user's level of access within the Neon Auth integration.
     public func updateUserRole(
         projectId: String,
         branchId: String,

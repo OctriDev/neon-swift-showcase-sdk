@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ProjectAdvisor domain models
-
-/// Typed representation of the `AdvisorIssue` API schema.
-public struct AdvisorIssue: Codable {
+public struct AdvisorIssue: Codable, Sendable {
     /// Unique identifier for the issue type
     /// - Example: "rls_disabled_in_public"
     public var name: String

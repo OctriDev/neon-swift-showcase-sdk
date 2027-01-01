@@ -15,6 +15,7 @@ extension AuthLegacyMethods {
     ///   - projectId: The Neon project ID
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func listAuthLegacyRedirectUriAllowlistDomains(
         config: ClientConfig,
         projectId: String,
@@ -46,6 +47,7 @@ extension AuthLegacyMethods {
     ///     `mock` is a simulated provider for local development and testing only.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func addAuthLegacyDomainToRedirectUriAllowlist(
         config: ClientConfig,
         projectId: String,

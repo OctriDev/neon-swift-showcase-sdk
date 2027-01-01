@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ProjectAvailable domain models
-
-/// Typed representation of the `AvailablePreloadLibraries` API schema.
-public struct AvailablePreloadLibraries: Codable, SdkResource {
+public struct AvailablePreloadLibraries: Codable, Sendable, SdkResource {
     /// Preload libraries available for the project's Postgres version. Each entry includes `library_name`,
     /// `description`, `is_default`, `is_experimental`, and `version`.
     public var libraries: [AvailablePreloadLibrary]?
@@ -28,8 +25,7 @@ extension AvailablePreloadLibraries {
     }
 }
 
-/// Typed representation of the `AvailablePreloadLibrary` API schema.
-public struct AvailablePreloadLibrary: Codable {
+public struct AvailablePreloadLibrary: Codable, Sendable {
     /// Name of the Postgres shared preload library as it appears in the `shared_preload_libraries` parameter (for
     /// example, `pg_stat_statements`).
     public var libraryName: String

@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class FunctionsNamespace {
+public final class FunctionsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Lists functions on the specified branch. **Note**: This endpoint is currently in Beta.
+    /// Lists functions on the specified branch. **Note**: This endpoint is currently in Beta.
     public func list(
         projectId: String,
         branchId: String,
@@ -31,7 +31,7 @@ public class FunctionsNamespace {
         )
     }
 
-/// Returns the function identified by its slug. **Note**: This endpoint is currently in Beta.
+    /// Returns the function identified by its slug. **Note**: This endpoint is currently in Beta.
     public func get(
         projectId: String,
         branchId: String,
@@ -47,12 +47,12 @@ public class FunctionsNamespace {
         )
     }
 
-/// Updates the function's mutable metadata — currently only the display `name`. A string sets the display name; `null`
-/// clears it, after which the function's `name` falls back to its slug. Leading and trailing whitespace is trimmed; a
-/// whitespace-only name is rejected. Acts only on a function owned by the branch: a slug that is only inherited from an
-/// ancestor branch returns 404 — rename it on the branch that owns it. Like every other change on a branch, a rename is
-/// isolated per branch: a branch forked before the rename keeps the name it had at fork time. **Note**: This endpoint
-/// is currently in Beta.
+    /// Updates the function's mutable metadata — currently only the display `name`. A string sets the display name;
+    /// `null` clears it, after which the function's `name` falls back to its slug. Leading and trailing whitespace is
+    /// trimmed; a whitespace-only name is rejected. Acts only on a function owned by the branch: a slug that is only
+    /// inherited from an ancestor branch returns 404 — rename it on the branch that owns it. Like every other change on
+    /// a branch, a rename is isolated per branch: a branch forked before the rename keeps the name it had at fork time.
+    /// **Note**: This endpoint is currently in Beta.
     public func update(
         projectId: String,
         branchId: String,
@@ -70,7 +70,7 @@ public class FunctionsNamespace {
         )
     }
 
-/// Deletes the function identified by its slug. **Note**: This endpoint is currently in Beta.
+    /// Deletes the function identified by its slug. **Note**: This endpoint is currently in Beta.
     @discardableResult
     public func delete(
         projectId: String,
@@ -87,9 +87,9 @@ public class FunctionsNamespace {
         )
     }
 
-/// Creates a deployment for a function on a branch. Supply at least one of `zip`, `environment`, or `runtime`; omitted
-/// fields inherit the function's latest version. The first deployment must include `zip`, and the newest deployment
-/// becomes active.
+    /// Creates a deployment for a function on a branch. Supply at least one of `zip`, `environment`, or `runtime`;
+    /// omitted fields inherit the function's latest version. The first deployment must include `zip`, and the newest
+    /// deployment becomes active.
     ///
     /// Creates a deployment for the function. Supply any subset of zip, environment, and runtime; omitted fields
     /// inherit the function's latest version. At least one field must be supplied. The first deployment of a function
@@ -115,10 +115,11 @@ public class FunctionsNamespace {
         )
     }
 
-/// Lists the complete project-bounded set of triggers visible on the branch, ordered by `trigger_id`. An inherited
-/// trigger keeps its project-wide ID and configuration, and is disabled on the child until explicitly enabled there.
-/// The supported trigger types are `schedule` and `storage_object_created`. A storage-object-created trigger watches
-/// one exact bucket and fires only after an object upload succeeds. **Note**: This endpoint is currently in Beta.
+    /// Lists the complete project-bounded set of triggers visible on the branch, ordered by `trigger_id`. An inherited
+    /// trigger keeps its project-wide ID and configuration, and is disabled on the child until explicitly enabled
+    /// there. The supported trigger types are `schedule` and `storage_object_created`. A storage-object-created trigger
+    /// watches one exact bucket and fires only after an object upload succeeds. **Note**: This endpoint is currently in
+    /// Beta.
     public func listTriggers(
         projectId: String,
         branchId: String,
@@ -132,9 +133,9 @@ public class FunctionsNamespace {
         )
     }
 
-/// Creates a trigger for a function visible on a branch. Set `type` to `schedule` or `storage_object_created` and
-/// provide the matching configuration; schedule expressions use five numeric cron fields interpreted in UTC. The
-/// trigger name must be unique among triggers visible on the branch, including inherited triggers.
+    /// Creates a trigger for a function visible on a branch. Set `type` to `schedule` or `storage_object_created` and
+    /// provide the matching configuration; schedule expressions use five numeric cron fields interpreted in UTC. The
+    /// trigger name must be unique among triggers visible on the branch, including inherited triggers.
     ///
     /// Creates a trigger for a Function visible on the branch. The required `type` discriminator selects the
     /// trigger-specific configuration. The supported types are `schedule` and `storage_object_created`. A schedule
@@ -157,8 +158,8 @@ public class FunctionsNamespace {
         )
     }
 
-/// Returns the trigger visible on the branch. The supported trigger types are `schedule` and `storage_object_created`.
-/// **Note**: This endpoint is currently in Beta.
+    /// Returns the trigger visible on the branch. The supported trigger types are `schedule` and
+    /// `storage_object_created`. **Note**: This endpoint is currently in Beta.
     public func getTrigger(
         projectId: String,
         branchId: String,
@@ -176,10 +177,10 @@ public class FunctionsNamespace {
 }
 
 extension FunctionsNamespace {
-/// Updates a branch trigger using a partial configuration. Set `type` to the existing trigger kind and provide at least
-/// one other field to change; supported kinds are `schedule` and `storage_object_created`. Editing an inherited trigger
-/// creates a child-local shadow that remains disabled unless you explicitly enable it; disabling a trigger does not
-/// cancel occurrences already committed for delivery.
+    /// Updates a branch trigger using a partial configuration. Set `type` to the existing trigger kind and provide at
+    /// least one other field to change; supported kinds are `schedule` and `storage_object_created`. Editing an
+    /// inherited trigger creates a child-local shadow that remains disabled unless you explicitly enable it; disabling
+    /// a trigger does not cancel occurrences already committed for delivery.
     ///
     /// Applies a partial update. The required `type` discriminator must identify the existing trigger kind. The
     /// supported types are `schedule` and `storage_object_created`. Editing an inherited trigger creates a child-local
@@ -206,10 +207,10 @@ extension FunctionsNamespace {
         )
     }
 
-/// Deletes a branch-local trigger or writes a branch-local tombstone for an inherited trigger so it does not reappear.
-/// Deletion stops future scheduling or storage-event matching but does not cancel invocations already committed for
-/// delivery. The supported trigger types are `schedule` and `storage_object_created`. **Note**: This endpoint is
-/// currently in Beta.
+    /// Deletes a branch-local trigger or writes a branch-local tombstone for an inherited trigger so it does not
+    /// reappear. Deletion stops future scheduling or storage-event matching but does not cancel invocations already
+    /// committed for delivery. The supported trigger types are `schedule` and `storage_object_created`. **Note**: This
+    /// endpoint is currently in Beta.
     @discardableResult
     public func deleteTrigger(
         projectId: String,
@@ -226,13 +227,13 @@ extension FunctionsNamespace {
         )
     }
 
-/// Registers a customer-owned domain (for example `dashboard.acme.com`) on the branch and points it at a target entity,
-/// chosen by `entity_type` + `entity_id`. In v1 only `entity_type: function` is supported (an unsupported type is
-/// rejected with `400`), where `entity_id` is the function slug and the function must already exist on the branch (else
-/// `404`). The response includes the `cname_target` the customer must point their domain at with a CNAME record; the
-/// domain goes live only once that DNS resolves and a certificate is issued on the first request. A domain already
-/// registered to another resource is rejected with `409` and no detail about the owner. Re-registering the same domain
-/// for the same entity is idempotent. **Note**: This endpoint is currently in Beta.
+    /// Registers a customer-owned domain (for example `dashboard.acme.com`) on the branch and points it at a target
+    /// entity, chosen by `entity_type` + `entity_id`. In v1 only `entity_type: function` is supported (an unsupported
+    /// type is rejected with `400`), where `entity_id` is the function slug and the function must already exist on the
+    /// branch (else `404`). The response includes the `cname_target` the customer must point their domain at with a
+    /// CNAME record; the domain goes live only once that DNS resolves and a certificate is issued on the first request.
+    /// A domain already registered to another resource is rejected with `409` and no detail about the owner.
+    /// Re-registering the same domain for the same entity is idempotent. **Note**: This endpoint is currently in Beta.
     public func registerCustomDomain(
         projectId: String,
         branchId: String,
@@ -252,8 +253,8 @@ extension FunctionsNamespace {
         )
     }
 
-/// Lists all custom domains registered on the branch, across every target entity. **Note**: This endpoint is currently
-/// in Beta.
+    /// Lists all custom domains registered on the branch, across every target entity. **Note**: This endpoint is
+    /// currently in Beta.
     public func listCustomDomains(
         projectId: String,
         branchId: String,
@@ -271,7 +272,8 @@ extension FunctionsNamespace {
         )
     }
 
-/// Removes a custom domain registered on the branch and stops routing it. **Note**: This endpoint is currently in Beta.
+    /// Removes a custom domain registered on the branch and stops routing it. **Note**: This endpoint is currently in
+    /// Beta.
     @discardableResult
     public func deleteCustomDomain(
         projectId: String,

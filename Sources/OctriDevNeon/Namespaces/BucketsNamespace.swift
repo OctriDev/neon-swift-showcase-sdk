@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BucketsNamespace {
+public final class BucketsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Creates a new branchable object storage bucket on the specified branch. Buckets are managed by the Neon Platform
-/// branchable object storage service. **Note**: This endpoint is currently in Beta.
+    /// Creates a new branchable object storage bucket on the specified branch. Buckets are managed by the Neon Platform
+    /// branchable object storage service. **Note**: This endpoint is currently in Beta.
     public func create(
         projectId: String,
         branchId: String,
@@ -32,8 +32,8 @@ public class BucketsNamespace {
         )
     }
 
-/// Lists branchable object storage buckets visible on the specified branch, including those inherited from ancestor
-/// branches. **Note**: This endpoint is currently in Beta.
+    /// Lists branchable object storage buckets visible on the specified branch, including those inherited from ancestor
+    /// branches. **Note**: This endpoint is currently in Beta.
     public func list(
         projectId: String,
         branchId: String,
@@ -47,7 +47,7 @@ public class BucketsNamespace {
         )
     }
 
-/// Deletes the named bucket from the specified branch. **Note**: This endpoint is currently in Beta.
+    /// Deletes the named bucket from the specified branch. **Note**: This endpoint is currently in Beta.
     @discardableResult
     public func delete(
         projectId: String,
@@ -64,11 +64,11 @@ public class BucketsNamespace {
         )
     }
 
-/// Lists objects visible in the named bucket on the specified branch, including those inherited from ancestor branches.
-/// Listing is served by the user's session (no customer S3 credentials required). When `delimiter` is supplied
-/// (typically `/`), keys are collapsed into common prefixes (`folders`) so callers can render a folder-style browser;
-/// keys that do not contain the delimiter after `prefix` are returned as `objects`. **Note**: This endpoint is
-/// currently in Beta.
+    /// Lists objects visible in the named bucket on the specified branch, including those inherited from ancestor
+    /// branches. Listing is served by the user's session (no customer S3 credentials required). When `delimiter` is
+    /// supplied (typically `/`), keys are collapsed into common prefixes (`folders`) so callers can render a
+    /// folder-style browser; keys that do not contain the delimiter after `prefix` are returned as `objects`. **Note**:
+    /// This endpoint is currently in Beta.
     public func listObjects(
         projectId: String,
         branchId: String,
@@ -92,11 +92,11 @@ public class BucketsNamespace {
         )
     }
 
-/// Lists objects visible in the named bucket on the specified branch, including those inherited from ancestor branches.
-/// Listing is served by the user's session (no customer S3 credentials required). When `delimiter` is supplied
-/// (typically `/`), keys are collapsed into common prefixes (`folders`) so callers can render a folder-style browser;
-/// keys that do not contain the delimiter after `prefix` are returned as `objects`. **Note**: This endpoint is
-/// currently in Beta.
+    /// Lists objects visible in the named bucket on the specified branch, including those inherited from ancestor
+    /// branches. Listing is served by the user's session (no customer S3 credentials required). When `delimiter` is
+    /// supplied (typically `/`), keys are collapsed into common prefixes (`folders`) so callers can render a
+    /// folder-style browser; keys that do not contain the delimiter after `prefix` are returned as `objects`. **Note**:
+    /// This endpoint is currently in Beta.
     public func listObjectsPaginated(
         projectId: String,
         branchId: String,
@@ -120,8 +120,8 @@ public class BucketsNamespace {
         )
     }
 
-/// Deletes the named object from the bucket on the specified branch. Served by the user's session (no customer S3
-/// credentials required). **Note**: This endpoint is currently in Beta.
+    /// Deletes the named object from the bucket on the specified branch. Served by the user's session (no customer S3
+    /// credentials required). **Note**: This endpoint is currently in Beta.
     @discardableResult
     public func deleteObject(
         projectId: String,
@@ -140,14 +140,14 @@ public class BucketsNamespace {
         )
     }
 
-/// Streams the raw bytes of the named object from the bucket on the specified branch, including objects inherited from
-/// ancestor branches. Served by the user's session (no customer S3 credentials required). The body is returned as
-/// `application/octet-stream` so a browser treats it as a download; the `Content-Length` and `ETag` response headers
-/// echo the stored object metadata. BINARY-STREAM EXCEPTION TO THE BUILD-GENERATED-TYPES RULE (#7029): the successful
-/// 200 body is the raw object stream, proxied verbatim from the platform object storage admin endpoint. It is modeled
-/// as an `application/octet-stream` binary body (not a JSON response schema) and is streamed without buffering the
-/// whole object in memory. Error responses still use the generated `GeneralError` shape. **Note**: This endpoint is
-/// currently in Beta.
+    /// Streams the raw bytes of the named object from the bucket on the specified branch, including objects inherited
+    /// from ancestor branches. Served by the user's session (no customer S3 credentials required). The body is returned
+    /// as `application/octet-stream` so a browser treats it as a download; the `Content-Length` and `ETag` response
+    /// headers echo the stored object metadata. BINARY-STREAM EXCEPTION TO THE BUILD-GENERATED-TYPES RULE (#7029): the
+    /// successful 200 body is the raw object stream, proxied verbatim from the platform object storage admin endpoint.
+    /// It is modeled as an `application/octet-stream` binary body (not a JSON response schema) and is streamed without
+    /// buffering the whole object in memory. Error responses still use the generated `GeneralError` shape. **Note**:
+    /// This endpoint is currently in Beta.
     public func getObject(
         projectId: String,
         branchId: String,
@@ -165,14 +165,14 @@ public class BucketsNamespace {
         )
     }
 
-/// Soft-deletes every object on the specified branch whose key starts with `prefix`, in a single call. Intended to back
-/// a "delete folder" action in an object browser: a `prefix` of `app/avatars/` removes every object beneath that
-/// folder. Served by the user's session (no customer S3 credentials required). `prefix` must be non-empty, end with
-/// `/`, be at most 1024 bytes, and contain no control characters - a partial-segment prefix cannot accidentally delete
-/// sibling keys. Returns the number of objects soft-deleted (`deleted`), which may be 0 when no live object matched the
-/// prefix on this branch. Only objects physically present on this branch are tombstoned; objects inherited from an
-/// ancestor branch via copy-on-write (not materialized on this branch) are out of scope. **Note**: This endpoint is
-/// currently in Beta.
+    /// Soft-deletes every object on the specified branch whose key starts with `prefix`, in a single call. Intended to
+    /// back a "delete folder" action in an object browser: a `prefix` of `app/avatars/` removes every object beneath
+    /// that folder. Served by the user's session (no customer S3 credentials required). `prefix` must be non-empty, end
+    /// with `/`, be at most 1024 bytes, and contain no control characters - a partial-segment prefix cannot
+    /// accidentally delete sibling keys. Returns the number of objects soft-deleted (`deleted`), which may be 0 when no
+    /// live object matched the prefix on this branch. Only objects physically present on this branch are tombstoned;
+    /// objects inherited from an ancestor branch via copy-on-write (not materialized on this branch) are out of scope.
+    /// **Note**: This endpoint is currently in Beta.
     public func deleteObjectsByPrefix(
         projectId: String,
         branchId: String,
@@ -192,14 +192,14 @@ public class BucketsNamespace {
 }
 
 extension BucketsNamespace {
-/// Returns a presigned URL that transfers bytes directly to or from the object's bucket on the specified branch,
-/// without the caller ever handling S3 credentials. The `operation` field selects the direction: - `upload` returns a
-/// presigned `PUT` URL (the caller `PUT`s the file bytes straight to `url` with the returned `headers`). Authorized
-/// with project write access. - `download` returns a presigned `GET` URL (the caller `GET`s the bytes straight from
-/// `url`). Authorized with project read access. The platform mints a short-lived credential and builds the SigV4-signed
-/// URL against the branch's S3 data-plane host, returning it together with the HTTP method, any headers the caller must
-/// echo, and the URL's expiry. Served by the user's session (no customer S3 credentials required). **Note**: This
-/// endpoint is currently in Beta.
+    /// Returns a presigned URL that transfers bytes directly to or from the object's bucket on the specified branch,
+    /// without the caller ever handling S3 credentials. The `operation` field selects the direction: - `upload` returns
+    /// a presigned `PUT` URL (the caller `PUT`s the file bytes straight to `url` with the returned `headers`).
+    /// Authorized with project write access. - `download` returns a presigned `GET` URL (the caller `GET`s the bytes
+    /// straight from `url`). Authorized with project read access. The platform mints a short-lived credential and
+    /// builds the SigV4-signed URL against the branch's S3 data-plane host, returning it together with the HTTP method,
+    /// any headers the caller must echo, and the URL's expiry. Served by the user's session (no customer S3 credentials
+    /// required). **Note**: This endpoint is currently in Beta.
     public func presignObject(
         projectId: String,
         branchId: String,

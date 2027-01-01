@@ -7,31 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class Neon {
-    var config: ClientConfig
-    public internal(set) lazy var project: ProjectNamespace = ProjectNamespace(config: config)
-    public internal(set) lazy var apiKey: ApiKeyNamespace = ApiKeyNamespace(config: config)
-    public internal(set) lazy var operation: OperationNamespace = OperationNamespace(config: config)
-    public internal(set) lazy var dataApi: DataApiNamespace = DataApiNamespace(config: config)
-    public internal(set) lazy var authLegacy: AuthLegacyNamespace = AuthLegacyNamespace(config: config)
-    public internal(set) lazy var auth: AuthNamespace = AuthNamespace(config: config)
-    public internal(set) lazy var branch: BranchNamespace = BranchNamespace(config: config)
-    public internal(set) lazy var realtime: RealtimeNamespace = RealtimeNamespace(config: config)
-    public internal(set) lazy var endpoint: EndpointNamespace = EndpointNamespace(config: config)
-    public internal(set) lazy var consumption: ConsumptionNamespace = ConsumptionNamespace(config: config)
-    public internal(set) lazy var organizations: OrganizationsNamespace = OrganizationsNamespace(config: config)
-    public internal(set) lazy var region: RegionNamespace = RegionNamespace(config: config)
-    public internal(set) lazy var users: UsersNamespace = UsersNamespace(config: config)
-    public internal(set) lazy var snapshot: SnapshotNamespace = SnapshotNamespace(config: config)
-    public internal(set) lazy var buckets: BucketsNamespace = BucketsNamespace(config: config)
-    public internal(set) lazy var storage: StorageNamespace = StorageNamespace(config: config)
-    public internal(set) lazy var aiGateway: AiGatewayNamespace = AiGatewayNamespace(config: config)
-    public internal(set) lazy var logs: LogsNamespace = LogsNamespace(config: config)
-    public internal(set) lazy var credentials: CredentialsNamespace = CredentialsNamespace(config: config)
-    public internal(set) lazy var functions: FunctionsNamespace = FunctionsNamespace(config: config)
+public final class Neon: Sendable {
+    private let sdkSettings: SdkLocked<ClientConfig>
+    var config: ClientConfig { sdkSettings.value }
+
     public init(config: ClientConfig) {
-        self.config = config
-        sdkRebuildNamespaces()
+        sdkSettings = SdkLocked(config)
     }
 
     /// Turns SDK logging on and configures it. Logging is OFF by default — this
@@ -41,44 +22,27 @@ public class Neon {
     /// sent. Pass `LoggingConfig(enabled: false)` to turn logging back off.
     @discardableResult
     public func setLoggingConfig(_ logging: LoggingConfig? = nil) -> LoggingConfig {
-        var current = config.logging ?? LoggingConfig()
-        if let overrides = logging {
-            if let endpoint = overrides.endpoint { current.endpoint = endpoint }
-            if let apiKey = overrides.apiKey { current.apiKey = apiKey }
-            if let environment = overrides.environment { current.environment = environment }
-            if let release = overrides.release { current.release = release }
-            if let user = overrides.user { current.user = user }
-            if let tags = overrides.tags { current.tags = tags }
-            current.filterPii = overrides.filterPii
-        }
-        // Opting in IS the point of this call, so enabled flips to true unless the
-        // caller explicitly said false — which makes this the off switch too.
-        current.enabled = logging?.enabled ?? true
-        config.logging = current
-        sdkRebuildNamespaces()
-        return current
+        sdkSettings.update { $0.changeLogging(logging) }
     }
 
-    private func sdkRebuildNamespaces() {
-        self.project = ProjectNamespace(config: self.config)
-        self.apiKey = ApiKeyNamespace(config: self.config)
-        self.operation = OperationNamespace(config: self.config)
-        self.dataApi = DataApiNamespace(config: self.config)
-        self.authLegacy = AuthLegacyNamespace(config: self.config)
-        self.auth = AuthNamespace(config: self.config)
-        self.branch = BranchNamespace(config: self.config)
-        self.realtime = RealtimeNamespace(config: self.config)
-        self.endpoint = EndpointNamespace(config: self.config)
-        self.consumption = ConsumptionNamespace(config: self.config)
-        self.organizations = OrganizationsNamespace(config: self.config)
-        self.region = RegionNamespace(config: self.config)
-        self.users = UsersNamespace(config: self.config)
-        self.snapshot = SnapshotNamespace(config: self.config)
-        self.buckets = BucketsNamespace(config: self.config)
-        self.storage = StorageNamespace(config: self.config)
-        self.aiGateway = AiGatewayNamespace(config: self.config)
-        self.logs = LogsNamespace(config: self.config)
-        self.credentials = CredentialsNamespace(config: self.config)
-        self.functions = FunctionsNamespace(config: self.config)
-    }
+    public var project: ProjectNamespace { ProjectNamespace(config: config) }
+    public var apiKey: ApiKeyNamespace { ApiKeyNamespace(config: config) }
+    public var operation: OperationNamespace { OperationNamespace(config: config) }
+    public var dataApi: DataApiNamespace { DataApiNamespace(config: config) }
+    public var authLegacy: AuthLegacyNamespace { AuthLegacyNamespace(config: config) }
+    public var auth: AuthNamespace { AuthNamespace(config: config) }
+    public var branch: BranchNamespace { BranchNamespace(config: config) }
+    public var realtime: RealtimeNamespace { RealtimeNamespace(config: config) }
+    public var endpoint: EndpointNamespace { EndpointNamespace(config: config) }
+    public var consumption: ConsumptionNamespace { ConsumptionNamespace(config: config) }
+    public var organizations: OrganizationsNamespace { OrganizationsNamespace(config: config) }
+    public var region: RegionNamespace { RegionNamespace(config: config) }
+    public var users: UsersNamespace { UsersNamespace(config: config) }
+    public var snapshot: SnapshotNamespace { SnapshotNamespace(config: config) }
+    public var buckets: BucketsNamespace { BucketsNamespace(config: config) }
+    public var storage: StorageNamespace { StorageNamespace(config: config) }
+    public var aiGateway: AiGatewayNamespace { AiGatewayNamespace(config: config) }
+    public var logs: LogsNamespace { LogsNamespace(config: config) }
+    public var credentials: CredentialsNamespace { CredentialsNamespace(config: config) }
+    public var functions: FunctionsNamespace { FunctionsNamespace(config: config) }
 }

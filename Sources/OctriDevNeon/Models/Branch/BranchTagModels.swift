@@ -3,12 +3,9 @@
 
 import Foundation
 
-// TaggedModelsBranch domain models
-
 public typealias AnnotationValueData = [String: String]
 
-/// Typed representation of the `AnnotationData` API schema.
-public struct AnnotationData: Codable {
+public struct AnnotationData: Codable, Sendable {
     /// Resource that this annotation is attached to.
     public var object: AnnotationObjectData
     /// A free-form map of string key-value pairs for attaching metadata to a resource (for example, a git commit
@@ -64,8 +61,7 @@ extension AnnotationData {
     }
 }
 
-/// Typed representation of the `AnnotationObjectData` API schema.
-public struct AnnotationObjectData: Codable {
+public struct AnnotationObjectData: Codable, Sendable {
     /// Kind of resource the annotation is attached to, for example "branch" or "endpoint".
     public var type: String
     /// The annotated object's ID.
@@ -90,8 +86,7 @@ extension AnnotationObjectData {
     }
 }
 
-/// Typed representation of the `AnnotationCreateValueRequest` API schema.
-public struct AnnotationCreateValueRequest: Codable {
+public struct AnnotationCreateValueRequest: Codable, Sendable {
     /// A free-form map of string key-value pairs for attaching metadata to a resource (for example, a git commit
     /// reference). Maximum 50 entries.
     /// - Example: {"github-commit-ref":"github-branch-name"}
@@ -113,8 +108,7 @@ extension AnnotationCreateValueRequest {
     }
 }
 
-/// Typed representation of the `AnnotationResponse` API schema.
-public struct AnnotationResponse: Codable {
+public struct AnnotationResponse: Codable, Sendable {
     /// Annotation data associated with the annotated object.
     public var annotation: AnnotationData
 
@@ -134,8 +128,7 @@ extension AnnotationResponse {
     }
 }
 
-/// Typed representation of the `AnnotationsMapResponse` API schema.
-public struct AnnotationsMapResponse: Codable {
+public struct AnnotationsMapResponse: Codable, Sendable {
     /// Map of annotations keyed by resource identifier, where each value contains the annotation data for that
     /// resource.
     public var annotations: [String: AnnotationData]

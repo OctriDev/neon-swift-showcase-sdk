@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension BranchMethods {
-    public struct CompareBranchSchemaOptions: Codable {
+    public struct CompareBranchSchemaOptions: Codable, Sendable {
         public var projectId: String
         public var branchId: String
         public var dbName: String

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Project domain models
-
-/// Typed representation of the `SetProjectMemberRoleRequest` API schema.
-public struct SetProjectMemberRoleRequest: Codable {
+public struct SetProjectMemberRoleRequest: Codable, Sendable {
     /// Per-project role. `viewer` maps to `VIEWER`, `editor` maps to `EDITOR`, and `admin` maps to `ADMIN`.
     public var role: ProjectRole
 

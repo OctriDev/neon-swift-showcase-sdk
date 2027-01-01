@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedList domain models
-
-/// Typed representation of the `ListNeonAuthOauthProvidersResponse` API schema.
-public struct ListNeonAuthOauthProvidersResponse: Codable, SdkResource {
+public struct ListNeonAuthOauthProvidersResponse: Codable, Sendable, SdkResource {
     /// OAuth providers configured for Neon Auth on the project.
     public var providers: [NeonAuthOauthProvider]
     public var sdkResource = SdkResourceContext()

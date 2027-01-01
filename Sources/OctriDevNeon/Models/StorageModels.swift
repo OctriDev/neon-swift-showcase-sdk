@@ -3,14 +3,9 @@
 
 import Foundation
 
-// Storage domain models
-
-/// Typed representation of the `BranchStorageNotEnabled` API schema.
-public struct BranchStorageNotEnabled: Codable {
-    /// Required `string` value serialized in the `code` wire field.
+public struct BranchStorageNotEnabled: Codable, Sendable {
     /// - Example: "STORAGE_NOT_ENABLED"
     public var code: String
-    /// Required `string` value serialized in the `message` wire field.
     public var message: String
     /// Machine-readable reason why object storage is unavailable: - `org_not_entitled`: the org's
     /// `PlatformBranchableStorage` feature flag is off. - `region_unavailable`: the project's region has no object
@@ -41,8 +36,7 @@ extension BranchStorageNotEnabled {
     }
 }
 
-/// Typed representation of the `BranchStorage` API schema.
-public struct BranchStorage: Codable, SdkResource {
+public struct BranchStorage: Codable, Sendable, SdkResource {
     /// Always `true` in 200 responses. Present for forward compatibility: a future version may add intermediate
     /// states; callers should treat `true` as "object storage is usable for this branch right now."
     public var enabled: Bool

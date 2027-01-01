@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class OrganizationsNamespace {
+public final class OrganizationsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Retrieves details for the specified organization, including its name, plan, and configuration.
+    /// Retrieves details for the specified organization, including its name, plan, and configuration.
     public func get(orgId: String, requestOptions: RequestOptions? = nil) async throws -> Organization {
         return try await OrganizationsMethods.getOrganization(
             config: config,
@@ -22,9 +22,9 @@ public class OrganizationsNamespace {
         )
     }
 
-/// Retrieves the API keys for the specified organization. The response does not include API key tokens. A token is only
-/// provided when creating an API key. API keys can also be managed in the Neon Console. For more information, see
-/// [Manage API keys](https://neon.com/docs/manage/api-keys/).
+    /// Retrieves the API keys for the specified organization. The response does not include API key tokens. A token is
+    /// only provided when creating an API key. API keys can also be managed in the Neon Console. For more information,
+    /// see [Manage API keys](https://neon.com/docs/manage/api-keys/).
     public func listApiKeys(
         orgId: String,
         requestOptions: RequestOptions? = nil
@@ -36,10 +36,10 @@ public class OrganizationsNamespace {
         )
     }
 
-/// Creates an API key for the specified organization. The `key_name` is a user-specified name for the key. Returns an
-/// `id` and `key`; the `key` is a randomly generated, 64-bit token required to access the Neon API. Store the key
-/// securely — it is only returned once. API keys can also be managed in the Neon Console. See [Manage API
-/// keys](https://neon.com/docs/manage/api-keys/).
+    /// Creates an API key for the specified organization. The `key_name` is a user-specified name for the key. Returns
+    /// an `id` and `key`; the `key` is a randomly generated, 64-bit token required to access the Neon API. Store the
+    /// key securely — it is only returned once. API keys can also be managed in the Neon Console. See [Manage API
+    /// keys](https://neon.com/docs/manage/api-keys/).
     public func createApiKey(
         orgId: String,
         body: OrgApiKeyCreateRequest,
@@ -53,9 +53,9 @@ public class OrganizationsNamespace {
         )
     }
 
-/// Revokes the specified organization API key. An API key that is no longer needed can be revoked. This action cannot
-/// be reversed. API keys can also be managed in the Neon Console. See [Manage API
-/// keys](https://neon.com/docs/manage/api-keys/).
+    /// Revokes the specified organization API key. An API key that is no longer needed can be revoked. This action
+    /// cannot be reversed. API keys can also be managed in the Neon Console. See [Manage API
+    /// keys](https://neon.com/docs/manage/api-keys/).
     public func revokeApiKey(
         orgId: String,
         keyId: Int,
@@ -69,8 +69,9 @@ public class OrganizationsNamespace {
         )
     }
 
-/// Returns the configured monthly spending limit for the specified organization. `spending_limit_cents: null` indicates
-/// that no limit is currently set. Available to organization members with read access on Launch and Scale plans only.
+    /// Returns the configured monthly spending limit for the specified organization. `spending_limit_cents: null`
+    /// indicates that no limit is currently set. Available to organization members with read access on Launch and Scale
+    /// plans only.
     public func getSpendingLimit(
         orgId: String,
         requestOptions: RequestOptions? = nil
@@ -82,10 +83,10 @@ public class OrganizationsNamespace {
         )
     }
 
-/// Sets the monthly spending limit for the specified organization. To remove a previously configured limit, send a
-/// DELETE request to this endpoint. When a limit is configured, email notifications are sent at 80% and 100% of the
-/// limit. Computes are not suspended when the limit is reached. Available to organization admins on Launch and Scale
-/// plans only.
+    /// Sets the monthly spending limit for the specified organization. To remove a previously configured limit, send a
+    /// DELETE request to this endpoint. When a limit is configured, email notifications are sent at 80% and 100% of the
+    /// limit. Computes are not suspended when the limit is reached. Available to organization admins on Launch and
+    /// Scale plans only.
     public func setSpendingLimit(
         orgId: String,
         spendingLimitCents: Int,
@@ -99,8 +100,8 @@ public class OrganizationsNamespace {
         )
     }
 
-/// Removes the configured monthly spending limit for the specified organization. Idempotent — removing an already-unset
-/// limit still succeeds. Available to organization admins on Launch and Scale plans only.
+    /// Removes the configured monthly spending limit for the specified organization. Idempotent — removing an
+    /// already-unset limit still succeeds. Available to organization admins on Launch and Scale plans only.
     public func deleteSpendingLimit(
         orgId: String,
         requestOptions: RequestOptions? = nil
@@ -112,7 +113,7 @@ public class OrganizationsNamespace {
         )
     }
 
-/// Retrieves a paginated list of members for the specified organization.
+    /// Retrieves a paginated list of members for the specified organization.
     public func listMembers(
         orgId: String,
         sortBy: ListOrganizationsMembersSortBy? = nil,
@@ -134,7 +135,7 @@ public class OrganizationsNamespace {
 }
 
 extension OrganizationsNamespace {
-/// Retrieves information about the specified organization member.
+    /// Retrieves information about the specified organization member.
     public func getMember(
         orgId: String,
         memberId: String,
@@ -148,8 +149,8 @@ extension OrganizationsNamespace {
         )
     }
 
-/// Updates the role of an existing member in the specified organization. The requested role must be valid for the
-/// organization. Only organization admins can call this endpoint.
+    /// Updates the role of an existing member in the specified organization. The requested role must be valid for the
+    /// organization. Only organization admins can call this endpoint.
     public func updateMember(
         orgId: String,
         memberId: String,
@@ -165,8 +166,8 @@ extension OrganizationsNamespace {
         )
     }
 
-/// Removes the specified member from the organization. Only organization admins can perform this action. The last admin
-/// in an organization cannot be removed.
+    /// Removes the specified member from the organization. Only organization admins can perform this action. The last
+    /// admin in an organization cannot be removed.
     public func removeMember(
         orgId: String,
         memberId: String,
@@ -180,7 +181,7 @@ extension OrganizationsNamespace {
         )
     }
 
-/// Retrieves pending and accepted invitations for the specified organization.
+    /// Retrieves pending and accepted invitations for the specified organization.
     public func listInvitations(
         orgId: String,
         requestOptions: RequestOptions? = nil
@@ -192,9 +193,9 @@ extension OrganizationsNamespace {
         )
     }
 
-/// Creates invitations for a specific organization. If the invited user has an existing account, they automatically
-/// join as a member. If they don't yet have an account, they are invited to create one, after which they become a
-/// member. Each invited user receives an email notification.
+    /// Creates invitations for a specific organization. If the invited user has an existing account, they automatically
+    /// join as a member. If they don't yet have an account, they are invited to create one, after which they become a
+    /// member. Each invited user receives an email notification.
     public func createInvitations(
         orgId: String,
         invitations: [OrganizationInviteCreateRequest],
@@ -208,7 +209,7 @@ extension OrganizationsNamespace {
         )
     }
 
-/// Transfers selected projects, identified by their IDs, from your organization to another specified organization.
+    /// Transfers selected projects, identified by their IDs, from your organization to another specified organization.
     public func transferProjects(
         sourceOrgId: String,
         destinationOrgId: String,
@@ -224,7 +225,7 @@ extension OrganizationsNamespace {
         )
     }
 
-/// Retrieves the list of VPC endpoints for the specified Neon organization across all regions.
+    /// Retrieves the list of VPC endpoints for the specified Neon organization across all regions.
     public func listVpcEndpointsAllRegions(
         orgId: String,
         requestOptions: RequestOptions? = nil
@@ -236,7 +237,7 @@ extension OrganizationsNamespace {
         )
     }
 
-/// Retrieves the list of VPC endpoints for the specified Neon organization.
+    /// Retrieves the list of VPC endpoints for the specified Neon organization.
     public func listVpcEndpoints(
         orgId: String,
         regionId: String,
@@ -252,7 +253,7 @@ extension OrganizationsNamespace {
 }
 
 extension OrganizationsNamespace {
-/// Retrieves the current state and configuration details of a specified VPC endpoint.
+    /// Retrieves the current state and configuration details of a specified VPC endpoint.
     public func getVpcEndpoint(
         orgId: String,
         regionId: String,
@@ -268,7 +269,7 @@ extension OrganizationsNamespace {
         )
     }
 
-/// Assigns a VPC endpoint to a Neon organization or updates its existing assignment.
+    /// Assigns a VPC endpoint to a Neon organization or updates its existing assignment.
     @discardableResult
     public func assignVpcEndpoint(
         orgId: String,
@@ -287,8 +288,8 @@ extension OrganizationsNamespace {
         )
     }
 
-/// Deletes the VPC endpoint from the specified Neon organization. If you delete a VPC endpoint from a Neon
-/// organization, that VPC endpoint cannot be added back to the Neon organization.
+    /// Deletes the VPC endpoint from the specified Neon organization. If you delete a VPC endpoint from a Neon
+    /// organization, that VPC endpoint cannot be added back to the Neon organization.
     @discardableResult
     public func deleteVpcEndpoint(
         orgId: String,

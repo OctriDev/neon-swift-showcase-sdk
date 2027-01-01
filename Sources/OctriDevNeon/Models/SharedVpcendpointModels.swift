@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedVpcendpoint domain models
-
-/// Typed representation of the `VPCEndpointAssignment` API schema.
-public struct VPCEndpointAssignment: Codable {
+public struct VPCEndpointAssignment: Codable, Sendable {
     /// Human-readable name for the VPC endpoint assignment, used to identify it within the organization.
     public var label: String
 
@@ -26,8 +23,7 @@ extension VPCEndpointAssignment {
     }
 }
 
-/// Typed representation of the `VPCEndpoint` API schema.
-public struct VPCEndpoint: Codable {
+public struct VPCEndpoint: Codable, Sendable {
     /// Cloud provider identifier for the VPC endpoint.
     public var vpcEndpointId: String
     /// A descriptive label for the VPC endpoint

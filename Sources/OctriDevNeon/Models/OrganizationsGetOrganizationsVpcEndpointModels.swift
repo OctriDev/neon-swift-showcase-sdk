@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Organizations domain models
-
-/// Typed representation of the `VPCEndpointDetails` API schema.
-public struct VPCEndpointDetails: Codable, SdkResource {
+public struct VPCEndpointDetails: Codable, Sendable, SdkResource {
     /// Cloud provider identifier for the VPC endpoint.
     public var vpcEndpointId: String
     /// A descriptive label for the VPC endpoint

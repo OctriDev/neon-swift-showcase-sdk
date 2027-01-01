@@ -9,7 +9,7 @@ import Foundation
 
 /// Optional configuration for the new branch, for example `name`, `parent_id` (fork from a branch), `parent_lsn` or
 /// `parent_timestamp` (point-in-time branching), and `protected`.
-public struct CreateBranchRequestBodyBranch: Codable {
+public struct CreateBranchRequestBodyBranch: Codable, Sendable {
     /// The `branch_id` of the parent branch. If omitted or empty, the branch will be created from the project's
     /// default branch.
     public var parentId: String?

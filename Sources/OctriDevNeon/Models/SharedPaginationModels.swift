@@ -3,11 +3,9 @@
 
 import Foundation
 
-// SharedPagination domain models
-
 /// Cursor-based pagination. The `cursor` value reflects the endpoint's sort field (for example, an ID or
 /// timestamp), so pass it back unchanged.
-public struct Pagination: Codable {
+public struct Pagination: Codable, Sendable {
     /// Cursor marking the last item in this response. Pass it unchanged as the `cursor` query parameter to fetch
     /// the next page.
     public var cursor: String
@@ -30,8 +28,7 @@ extension Pagination {
     }
 }
 
-/// Typed representation of the `PaginationResponse` API schema.
-public struct PaginationResponse: Codable {
+public struct PaginationResponse: Codable, Sendable {
     /// Cursor-based pagination. The `cursor` value reflects the endpoint's sort field (for example, an ID or
     /// timestamp), so pass it back unchanged.
     /// - Example: {"cursor":"2022-12-07T00:45:05.262011Z"}

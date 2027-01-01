@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Auth domain models
-
-/// Typed representation of the `NeonAuthOAuthClientCreateRequest` API schema.
-public struct NeonAuthOAuthClientCreateRequest: Codable {
+public struct NeonAuthOAuthClientCreateRequest: Codable, Sendable {
     /// Display name of the client.
     public var name: String
     /// Redirect URIs the client may use. Must be https, or http on loopback hosts when localhost is allowed.
@@ -59,8 +56,7 @@ extension NeonAuthOAuthClientCreateRequest {
     }
 }
 
-/// Typed representation of the `NeonAuthOAuthClientCreated` API schema.
-public struct NeonAuthOAuthClientCreated: Codable, SdkResource {
+public struct NeonAuthOAuthClientCreated: Codable, Sendable, SdkResource {
     /// The OAuth client ID.
     public var clientId: String
     /// Display name of the client.

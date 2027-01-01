@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedConnection domain models
-
-/// Typed representation of the `ConnectionParameters` API schema.
-public struct ConnectionParameters: Codable {
+public struct ConnectionParameters: Codable, Sendable {
     /// Name of the Postgres database used in the connection URI.
     public var database: String
     /// Authentication password for the role, used in the connection URI.
@@ -47,8 +44,7 @@ extension ConnectionParameters {
     }
 }
 
-/// Typed representation of the `ConnectionDetails` API schema.
-public struct ConnectionDetails: Codable {
+public struct ConnectionDetails: Codable, Sendable {
     /// The connection URI is defined as specified here: Connection URIs The connection URI can be used to connect
     /// to a Postgres database with psql or defined in a DATABASE_URL environment variable. When creating a branch
     /// from a parent with more than one role or database, the response body does not include a connection URI.

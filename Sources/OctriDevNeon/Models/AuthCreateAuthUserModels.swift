@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Auth domain models
-
-/// Typed representation of the `CreateBranchNeonAuthNewUserRequest` API schema.
-public struct CreateBranchNeonAuthNewUserRequest: Codable {
+public struct CreateBranchNeonAuthNewUserRequest: Codable, Sendable {
     /// Email address of the new Neon Auth user to create.
     public var email: String
     /// Display name for the new user. Optional. Pair with the required email field when creating a new user.

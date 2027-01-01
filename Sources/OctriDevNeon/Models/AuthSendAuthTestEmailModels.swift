@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Auth domain models
-
-/// Typed representation of the `SendNeonAuthTestEmailRequest` API schema.
-public struct SendNeonAuthTestEmailRequest: Codable {
+public struct SendNeonAuthTestEmailRequest: Codable, Sendable {
     /// Hostname of the email server.
     public var host: String
     /// TCP port of the SMTP server. Common values: 25 (SMTP), 465 (SMTPS), 587 (submission).

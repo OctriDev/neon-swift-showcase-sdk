@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Credentials domain models
-
-/// Typed representation of the `ListCredentialsResponse` API schema.
-public struct ListCredentialsResponse: Codable, SdkResource {
-    /// Required array value serialized in the `credentials` wire field.
+public struct ListCredentialsResponse: Codable, Sendable, SdkResource {
     public var credentials: [CredentialMeta]
     public var sdkResource = SdkResourceContext()
 
@@ -27,27 +23,18 @@ extension ListCredentialsResponse {
     }
 }
 
-/// Typed representation of the `CredentialMeta` API schema.
-public struct CredentialMeta: Codable {
+public struct CredentialMeta: Codable, Sendable {
     /// Opaque credential id (e.g. nak_live_<32hex>).
     public var tokenId: String
-    /// Required `string` value serialized in the `token_id_short` wire field.
     public var tokenIdShort: String
-    /// Required array value serialized in the `scopes` wire field.
     public var scopes: [GrantedCredentialScope]
-    /// Required `string` value serialized in the `principal_type` wire field.
     public var principalType: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
     /// Customer-supplied label; absent when not provided at issuance.
     public var name: String?
-    /// Optional `string` value serialized in the `branch_id` wire field.
     public var branchId: String?
-    /// Optional `string` value serialized in the `function_id` wire field.
     public var functionId: String?
-    /// Optional `date-time`-formatted value serialized in the `last_used_at` wire field.
     public var lastUsedAt: Date?
-    /// Optional `date-time`-formatted value serialized in the `revoked_at` wire field.
     public var revokedAt: Date?
     /// When the credential expires; absent means never expires. The verifier refuses to authenticate after
     /// `expires_at <= now()`.
@@ -140,7 +127,7 @@ extension CredentialMeta {
 /// The replacement secret material for an existing credential, returned exactly once. `token_id`, `scopes`,
 /// `branch_id` and `created_at` are unchanged by the rotation — only `api_token` and `s3_secret_access_key` are
 /// new.
-public struct RotateCredentialResponse: Codable, SdkResource {
+public struct RotateCredentialResponse: Codable, Sendable, SdkResource {
     /// Opaque credential id (e.g. nak_live_<32hex>), unchanged by the rotation. Doubles as the `AWS_ACCESS_KEY_ID`
     /// for SigV4.
     public var tokenId: String
@@ -150,9 +137,7 @@ public struct RotateCredentialResponse: Codable, SdkResource {
     public var apiToken: String
     /// The new nsk_live_<64 hex> AWS_SECRET_ACCESS_KEY; returned exactly once.
     public var s3SecretAccessKey: String
-    /// Required array value serialized in the `scopes` wire field.
     public var scopes: [GrantedCredentialScope]
-    /// Required `string` value serialized in the `branch_id` wire field.
     public var branchId: String
     /// Always `user`: only customer-managed credentials are rotatable through this endpoint.
     public var principalType: RotateCredentialResponsePrincipalType
@@ -228,8 +213,7 @@ extension RotateCredentialResponse {
     }
 }
 
-/// Typed representation of the `CreateCredentialResponse` API schema.
-public struct CreateCredentialResponse: Codable, SdkResource {
+public struct CreateCredentialResponse: Codable, Sendable, SdkResource {
     /// Opaque credential id (e.g. nak_live_<32hex>).
     public var tokenId: String
     /// First 12 hex chars of token_id; safe to log.
@@ -238,11 +222,8 @@ public struct CreateCredentialResponse: Codable, SdkResource {
     public var apiToken: String
     /// nsk_live_<64 hex>; the AWS_SECRET_ACCESS_KEY, returned exactly once.
     public var s3SecretAccessKey: String
-    /// Required array value serialized in the `scopes` wire field.
     public var scopes: [GrantedCredentialScope]
-    /// Required `string` value serialized in the `branch_id` wire field.
     public var branchId: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     public var createdAt: Date
     /// Customer-supplied label, echoed back from the request. Absent when not provided.
     public var name: String?
@@ -315,7 +296,7 @@ extension CreateCredentialResponse {
 /// than `CreateCredentialResponse`: it carries only what reveal can actually recover. `token_id_short`, `scopes`,
 /// `principal_type`, `created_at` and `expires_at` are metadata, not secrets — read them from the list endpoint
 /// instead. No `branch_id` is returned. Reveal…
-public struct CredentialSecret: Codable, SdkResource {
+public struct CredentialSecret: Codable, Sendable, SdkResource {
     /// Opaque credential id (e.g. nak_live_<32hex>).
     public var tokenId: String
     /// Bearer token.
@@ -346,9 +327,7 @@ extension CredentialSecret {
     }
 }
 
-/// Typed representation of the `CreateCredentialRequest` API schema.
-public struct CreateCredentialRequest: Codable {
-    /// Required array value serialized in the `scopes` wire field.
+public struct CreateCredentialRequest: Codable, Sendable {
     public var scopes: [CredentialScope]
     /// Principal type for the credential. Only `user` is customer-managed and accepted here. `function` and
     /// `system` credentials are platform-internal (e.g. function-serve auto-mint, presign signer) and are never

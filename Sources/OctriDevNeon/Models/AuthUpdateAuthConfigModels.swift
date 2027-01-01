@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Auth domain models
-
-/// Typed representation of the `NeonAuthConfigUpdate` API schema.
-public struct NeonAuthConfigUpdate: Codable {
+public struct NeonAuthConfigUpdate: Codable, Sendable {
     /// The application name used in auth emails and communications.
     public var name: String
 
@@ -28,8 +25,7 @@ extension NeonAuthConfigUpdate {
     }
 }
 
-/// Typed representation of the `NeonAuthConfigResponse` API schema.
-public struct NeonAuthConfigResponse: Codable, SdkResource {
+public struct NeonAuthConfigResponse: Codable, Sendable, SdkResource {
     /// The application name used in auth emails and communications.
     public var name: String
     public var sdkResource = SdkResourceContext()

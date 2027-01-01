@@ -10,7 +10,7 @@ import Foundation
 public enum LogsMethods {}
 
 extension LogsMethods {
-    public struct QueryLogsOptions: Codable {
+    public struct QueryLogsOptions: Codable, Sendable {
         public var projectId: String
         public var branchId: String
         public var since: ProjectBranchLogDuration?

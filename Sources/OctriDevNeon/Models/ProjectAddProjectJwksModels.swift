@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Project domain models
-
-/// Typed representation of the `JWKSResponse` API schema.
-public struct JWKSResponse: Codable {
+public struct JWKSResponse: Codable, Sendable {
     /// JWKS configuration associated with the project.
     public var jwks: JWKS
 
@@ -27,7 +24,7 @@ extension JWKSResponse {
 }
 
 /// Add a new JWKS to a specific endpoint of a project
-public struct AddProjectJWKSRequest: Codable {
+public struct AddProjectJWKSRequest: Codable, Sendable {
     /// URL of the provider's JWKS endpoint used to verify JWTs.
     public var jwksUrl: String
     /// The name of the authentication provider (e.g., Clerk, Stytch, Auth0)
@@ -93,11 +90,9 @@ extension AddProjectJWKSRequest {
     }
 }
 
-/// Typed representation of the `JWKSCreationOperation` API schema.
-public struct JWKSCreationOperation: Codable, SdkResource {
+public struct JWKSCreationOperation: Codable, Sendable, SdkResource {
     /// JWKS configuration associated with the project.
     public var jwks: JWKS
-    /// Required array value serialized in the `operations` wire field.
     public var operations: [Operation]
     public var sdkResource = SdkResourceContext()
 

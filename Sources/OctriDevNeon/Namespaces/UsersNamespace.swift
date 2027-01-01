@@ -7,28 +7,29 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class UsersNamespace {
+public final class UsersNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Retrieves information about the currently authenticated Neon user, including account identifiers, plan details, and
-/// linked auth accounts.
+    /// Retrieves information about the currently authenticated Neon user, including account identifiers, plan details,
+    /// and linked auth accounts.
     public func getCurrentInfo(requestOptions: RequestOptions? = nil) async throws -> CurrentUserInfoResponse {
         return try await UsersMethods.getCurrentUserInfo(config: config, requestOptions: requestOptions)
     }
 
-/// Retrieves the organizations that the currently authenticated user belongs to. When called with an organization- or
-/// project-scoped API key (which is not tied to a user), this returns the single organization that owns the key.
+    /// Retrieves the organizations that the currently authenticated user belongs to. When called with an organization-
+    /// or project-scoped API key (which is not tied to a user), this returns the single organization that owns the key.
     public func getCurrentOrganizations(requestOptions: RequestOptions? = nil) async throws -> OrganizationsResponse {
         return try await UsersMethods.getCurrentUserOrganizations(config: config, requestOptions: requestOptions)
     }
 
-/// Deprecated. Personal accounts have been migrated to organizations, so this operation no longer applies. Removal
-/// scheduled for July 1, 2026.
+    /// Deprecated. Personal accounts have been migrated to organizations, so this operation no longer applies. Removal
+    /// scheduled for July 1, 2026.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func transferProjects(
         destinationOrgId: String,
         projectIds: [String],
@@ -42,8 +43,8 @@ public class UsersNamespace {
         )
     }
 
-/// Returns authentication details for the credentials used in the request, including the credential type (API key,
-/// Bearer token, or OAuth session) and the associated identity.
+    /// Returns authentication details for the credentials used in the request, including the credential type (API key,
+    /// Bearer token, or OAuth session) and the associated identity.
     public func getAuthDetails(requestOptions: RequestOptions? = nil) async throws -> AuthDetailsResponse {
         return try await UsersMethods.getAuthDetails(config: config, requestOptions: requestOptions)
     }

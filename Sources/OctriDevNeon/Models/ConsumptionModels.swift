@@ -3,12 +3,9 @@
 
 import Foundation
 
-// Consumption domain models
-
 public typealias ConsumptionHistoryQueryMetrics = [String]
 
-/// Typed representation of the `GetConsumptionHistoryPerBranchV2Response` API schema.
-public struct GetConsumptionHistoryPerBranchV2Response: Codable, SdkResource {
+public struct GetConsumptionHistoryPerBranchV2Response: Codable, Sendable, SdkResource {
     /// Per-branch consumption history records returned for the requested time range.
     public var branches: [ConsumptionHistoryPerBranchV2]
     /// Cursor-based pagination. The `cursor` value reflects the endpoint's sort field (for example, an ID or
@@ -36,8 +33,7 @@ extension GetConsumptionHistoryPerBranchV2Response {
     }
 }
 
-/// Typed representation of the `ConsumptionHistoryPerTimeframeV2` API schema.
-public struct ConsumptionHistoryPerTimeframeV2: Codable {
+public struct ConsumptionHistoryPerTimeframeV2: Codable, Sendable {
     /// The specified start date-time for the reported consumption.
     public var timeframeStart: Date?
     /// The specified end date-time for the reported consumption.
@@ -83,8 +79,7 @@ extension ConsumptionHistoryPerTimeframeV2 {
     }
 }
 
-/// Typed representation of the `ConsumptionHistoryPerProject` API schema.
-public struct ConsumptionHistoryPerProject: Codable {
+public struct ConsumptionHistoryPerProject: Codable, Sendable {
     /// The Neon project ID. Returned as `id` from `GET /projects`.
     public var projectId: String
     /// Consumption periods for the project, each covering a discrete billing interval.
@@ -111,8 +106,7 @@ extension ConsumptionHistoryPerProject {
     }
 }
 
-/// Typed representation of the `GetConsumptionHistoryPerProjectResponse` API schema.
-public struct GetConsumptionHistoryPerProjectResponse: Codable, SdkResource {
+public struct GetConsumptionHistoryPerProjectResponse: Codable, Sendable, SdkResource {
     /// Per-project consumption history records included in the response.
     public var projects: [ConsumptionHistoryPerProject]
     /// Cursor-based pagination. The `cursor` value reflects the endpoint's sort field (for example, an ID or
@@ -140,8 +134,7 @@ extension GetConsumptionHistoryPerProjectResponse {
     }
 }
 
-/// Typed representation of the `ConsumptionMetricValue` API schema.
-public struct ConsumptionMetricValue: Codable {
+public struct ConsumptionMetricValue: Codable, Sendable {
     /// Name of the consumption metric, such as compute_time or data_storage_bytes_hour.
     public var metricName: String
     /// Measured quantity for the metric named by `metric_name`.
@@ -166,8 +159,7 @@ extension ConsumptionMetricValue {
     }
 }
 
-/// Typed representation of the `ConsumptionHistoryPerProjectV2Response` API schema.
-public struct ConsumptionHistoryPerProjectV2Response: Codable {
+public struct ConsumptionHistoryPerProjectV2Response: Codable, Sendable {
     /// Per-project consumption history entries for the requested time range.
     public var projects: [ConsumptionHistoryPerProjectV2]
 
@@ -187,8 +179,7 @@ extension ConsumptionHistoryPerProjectV2Response {
     }
 }
 
-/// Typed representation of the `ConsumptionHistoryPerBranchV2` API schema.
-public struct ConsumptionHistoryPerBranchV2: Codable {
+public struct ConsumptionHistoryPerBranchV2: Codable, Sendable {
     /// The ID of the project that owns this branch.
     public var projectId: String
     /// The Neon branch ID. Returned as `id` from `GET /projects/{project_id}/branches`.
@@ -223,8 +214,7 @@ extension ConsumptionHistoryPerBranchV2 {
     }
 }
 
-/// Typed representation of the `ConsumptionHistoryPerProjectV2` API schema.
-public struct ConsumptionHistoryPerProjectV2: Codable {
+public struct ConsumptionHistoryPerProjectV2: Codable, Sendable {
     /// The Neon project ID. Returned as `id` from `GET /projects`.
     public var projectId: String
     /// Consumption periods recorded for this project.
@@ -251,8 +241,7 @@ extension ConsumptionHistoryPerProjectV2 {
     }
 }
 
-/// Typed representation of the `ConsumptionHistoryPerPeriod` API schema.
-public struct ConsumptionHistoryPerPeriod: Codable {
+public struct ConsumptionHistoryPerPeriod: Codable, Sendable {
     /// The ID assigned to the specified billing period.
     public var periodId: String
     /// The billing plan applicable during the billing period.
@@ -308,8 +297,7 @@ extension ConsumptionHistoryPerPeriod {
     }
 }
 
-/// Typed representation of the `ConsumptionHistoryPerBranchV2Response` API schema.
-public struct ConsumptionHistoryPerBranchV2Response: Codable {
+public struct ConsumptionHistoryPerBranchV2Response: Codable, Sendable {
     /// Per-branch consumption history records returned for the requested time range.
     public var branches: [ConsumptionHistoryPerBranchV2]
 
@@ -329,8 +317,7 @@ extension ConsumptionHistoryPerBranchV2Response {
     }
 }
 
-/// Typed representation of the `ConsumptionHistoryPerTimeframe` API schema.
-public struct ConsumptionHistoryPerTimeframe: Codable {
+public struct ConsumptionHistoryPerTimeframe: Codable, Sendable {
     /// The specified start date-time for the reported consumption.
     public var timeframeStart: Date
     /// The specified end date-time for the reported consumption.
@@ -408,8 +395,7 @@ extension ConsumptionHistoryPerTimeframe {
     }
 }
 
-/// Typed representation of the `ConsumptionHistoryPerPeriodV2` API schema.
-public struct ConsumptionHistoryPerPeriodV2: Codable {
+public struct ConsumptionHistoryPerPeriodV2: Codable, Sendable {
     /// The ID assigned to the specified billing period.
     public var periodId: String
     /// The billing plan applicable during the billing period.
@@ -465,8 +451,7 @@ extension ConsumptionHistoryPerPeriodV2 {
     }
 }
 
-/// Typed representation of the `GetConsumptionHistoryPerProjectV2Response` API schema.
-public struct GetConsumptionHistoryPerProjectV2Response: Codable, SdkResource {
+public struct GetConsumptionHistoryPerProjectV2Response: Codable, Sendable, SdkResource {
     /// Per-project consumption history entries for the requested time range.
     public var projects: [ConsumptionHistoryPerProjectV2]
     /// Cursor-based pagination. The `cursor` value reflects the endpoint's sort field (for example, an ID or
@@ -494,8 +479,7 @@ extension GetConsumptionHistoryPerProjectV2Response {
     }
 }
 
-/// Typed representation of the `ConsumptionHistoryPerProjectResponse` API schema.
-public struct ConsumptionHistoryPerProjectResponse: Codable {
+public struct ConsumptionHistoryPerProjectResponse: Codable, Sendable {
     /// Per-project consumption history records included in the response.
     public var projects: [ConsumptionHistoryPerProject]
 
@@ -515,7 +499,6 @@ extension ConsumptionHistoryPerProjectResponse {
     }
 }
 
-/// Typed representation of the `ConsumptionHistoryGranularity` API schema.
 public struct ConsumptionHistoryGranularity: SdkOpenEnum {
     public let rawValue: String
 

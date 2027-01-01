@@ -3,17 +3,13 @@
 
 import Foundation
 
-// Functions domain models
-
-/// Typed representation of the `FunctionDeployRequest` API schema.
-public struct FunctionDeployRequest: Codable {
+public struct FunctionDeployRequest: Codable, Sendable {
     /// Optional ZIP archive of the function source code. Omit to reuse the latest version's bundle (a config-only
     /// change). Required for the first deployment of a function. Place `index.mjs` or `index.js` at the archive
     /// root, without a containing directory. If both exist, `index.mjs` is loaded. Export a request handler
     /// function or an object with a `fetch` method. Use `export default` for ESM or `module.exports` for CommonJS;
     /// prefer `index.mjs` for ESM. Upload JavaScript ready to run…
     public var zip: Data?
-    /// Optional enumerated value serialized in the `runtime` wire field.
     public var runtime: FunctionDeployRequestRuntime?
     /// Optional JSON object (a string-to-string map) of environment variables for the deployment, e.g.
     /// {"KEY":"VALUE"}. Carried as a JSON-encoded string because multipart form data does not support typed object
@@ -43,9 +39,7 @@ extension FunctionDeployRequest {
     }
 }
 
-/// Typed representation of the `NeonFunctionDeploymentResponse` API schema.
-public struct NeonFunctionDeploymentResponse: Codable, SdkResource {
-    /// Required object value serialized in the `deployment` wire field.
+public struct NeonFunctionDeploymentResponse: Codable, Sendable, SdkResource {
     public var deployment: NeonFunctionDeployment
     public var sdkResource = SdkResourceContext()
 
@@ -65,7 +59,6 @@ extension NeonFunctionDeploymentResponse {
     }
 }
 
-/// Optional enumerated value serialized in the `runtime` wire field.
 public struct FunctionDeployRequestRuntime: SdkOpenEnum {
     public let rawValue: String
 

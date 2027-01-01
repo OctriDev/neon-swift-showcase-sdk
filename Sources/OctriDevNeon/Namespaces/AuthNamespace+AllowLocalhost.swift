@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension AuthNamespace {
-/// Retrieves the localhost allow setting for the specified branch's Neon Auth integration. When enabled, authentication
-/// flows work from `localhost` without adding it to the redirect URI whitelist.
+    /// Retrieves the localhost allow setting for the specified branch's Neon Auth integration. When enabled,
+    /// authentication flows work from `localhost` without adding it to the redirect URI whitelist.
     public func getAllowLocalhost(
         projectId: String,
         branchId: String,
@@ -23,8 +23,8 @@ extension AuthNamespace {
         )
     }
 
-/// Updates the localhost allow setting for the specified branch's Neon Auth integration. When enabled, authentication
-/// flows work from `localhost` without adding it to the redirect URI whitelist.
+    /// Updates the localhost allow setting for the specified branch's Neon Auth integration. When enabled,
+    /// authentication flows work from `localhost` without adding it to the redirect URI whitelist.
     public func updateAllowLocalhost(
         projectId: String,
         branchId: String,

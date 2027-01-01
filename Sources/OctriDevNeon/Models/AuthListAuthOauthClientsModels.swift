@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Auth domain models
-
-/// Typed representation of the `ListNeonAuthOAuthClientsResponse` API schema.
-public struct ListNeonAuthOAuthClientsResponse: Codable, SdkResource {
+public struct ListNeonAuthOAuthClientsResponse: Codable, Sendable, SdkResource {
     /// OAuth clients registered for the branch.
     public var clients: [NeonAuthOAuthClient]
     public var sdkResource = SdkResourceContext()

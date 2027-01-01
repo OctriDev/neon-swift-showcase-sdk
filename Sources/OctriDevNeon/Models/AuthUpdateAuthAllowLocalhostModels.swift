@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Auth domain models
-
-/// Typed representation of the `UpdateNeonAuthAllowLocalhostRequest` API schema.
-public struct UpdateNeonAuthAllowLocalhostRequest: Codable {
+public struct UpdateNeonAuthAllowLocalhostRequest: Codable, Sendable {
     /// Whether to allow localhost connections
     public var allowLocalhost: Bool
 

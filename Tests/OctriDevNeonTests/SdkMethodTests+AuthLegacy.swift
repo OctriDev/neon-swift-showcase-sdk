@@ -6,6 +6,7 @@ import Foundation
 import XCTest
 
 extension SdkMethodTests {
+    @available(*, deprecated)
     func testAddAuthLegacyDomainToRedirectUriAllowlist() async throws {
         let client = try mockClient()
         let example = try MethodExample("addAuthLegacyDomainToRedirectUriWhitelist")
@@ -16,6 +17,7 @@ extension SdkMethodTests {
                 )
     }
 
+    @available(*, deprecated)
     func testAddAuthLegacyDomainToRedirectUriAllowlist418() async throws {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("addAuthLegacyDomainToRedirectUriWhitelist", "418")
@@ -28,6 +30,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testAddAuthLegacyOauthProvider() async throws {
         let client = try mockClient()
         let example = try MethodExample("addAuthLegacyOauthProvider")
@@ -41,6 +44,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testAddAuthLegacyOauthProvider418() async throws {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("addAuthLegacyOauthProvider", "418")
@@ -55,6 +59,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testCreateAuthLegacyIntegration() async throws {
         let client = try mockClient()
         let example = try MethodExample("createAuthLegacyIntegration")
@@ -68,6 +73,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testCreateAuthLegacyIntegration418() async throws {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("createAuthLegacyIntegration", "418")
@@ -103,6 +109,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testCreateAuthLegacyUser() async throws {
         let client = try mockClient()
         let example = try MethodExample("createAuthLegacyUser")
@@ -115,6 +122,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testCreateAuthLegacyUser418() async throws {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("createAuthLegacyUser", "418")
@@ -128,6 +136,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testDeleteAuthLegacyDomainFromRedirectUriAllowlist() async throws {
         let client = try mockClient()
         let example = try MethodExample("deleteAuthLegacyDomainFromRedirectUriWhitelist")
@@ -138,6 +147,7 @@ extension SdkMethodTests {
                 )
     }
 
+    @available(*, deprecated)
     func testDeleteAuthLegacyDomainFromRedirectUriAllowlist418() async throws {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("deleteAuthLegacyDomainFromRedirectUriWhitelist", "418")
@@ -150,6 +160,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testDeleteAuthLegacyIntegration() async throws {
         let client = try mockClient()
         let example = try MethodExample("deleteAuthLegacyIntegration")
@@ -160,6 +171,7 @@ extension SdkMethodTests {
                 )
     }
 
+    @available(*, deprecated)
     func testDeleteAuthLegacyIntegration418() async throws {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("deleteAuthLegacyIntegration", "418")
@@ -172,6 +184,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testDeleteAuthLegacyOauthProvider() async throws {
         let client = try mockClient()
         let example = try MethodExample("deleteAuthLegacyOauthProvider")
@@ -181,6 +194,7 @@ extension SdkMethodTests {
                 )
     }
 
+    @available(*, deprecated)
     func testDeleteAuthLegacyOauthProvider418() async throws {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("deleteAuthLegacyOauthProvider", "418")
@@ -192,6 +206,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testDeleteAuthLegacyUser() async throws {
         let client = try mockClient()
         _ = try await client.authLegacy.deleteUser(
@@ -200,6 +215,7 @@ extension SdkMethodTests {
                 )
     }
 
+    @available(*, deprecated)
     func testDeleteAuthLegacyUser418() async throws {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("deleteAuthLegacyUser", "418")
@@ -211,6 +227,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testGetAuthLegacyEmailServer() async throws {
         let client = try mockClient()
         let example = try MethodExample("getAuthLegacyEmailServer")
@@ -220,6 +237,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testGetAuthLegacyEmailServer418() async throws {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("getAuthLegacyEmailServer", "418")
@@ -230,6 +248,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testListAuthLegacyIntegrations() async throws {
         let client = try mockClient()
         let example = try MethodExample("listAuthLegacyIntegrations")
@@ -239,6 +258,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testListAuthLegacyIntegrations418() async throws {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("listAuthLegacyIntegrations", "418")
@@ -249,6 +269,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testListAuthLegacyOauthProviders() async throws {
         let client = try mockClient()
         let example = try MethodExample("listAuthLegacyOauthProviders")
@@ -258,6 +279,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testListAuthLegacyOauthProviders418() async throws {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("listAuthLegacyOauthProviders", "418")
@@ -268,6 +290,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testListAuthLegacyRedirectUriAllowlistDomains() async throws {
         let client = try mockClient()
         let example = try MethodExample("listAuthLegacyRedirectUriWhitelistDomains")
@@ -277,6 +300,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testListAuthLegacyRedirectUriAllowlistDomains418() async throws {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("listAuthLegacyRedirectUriWhitelistDomains", "418")
@@ -308,6 +332,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testUpdateAuthLegacyEmailServer() async throws {
         let client = try mockClient()
         let example = try MethodExample("updateAuthLegacyEmailServer")
@@ -318,6 +343,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testUpdateAuthLegacyEmailServer418() async throws {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("updateAuthLegacyEmailServer", "418")
@@ -329,6 +355,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testUpdateAuthLegacyOauthProvider() async throws {
         let client = try mockClient()
         let example = try MethodExample("updateAuthLegacyOauthProvider")
@@ -342,6 +369,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testUpdateAuthLegacyOauthProvider418() async throws {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("updateAuthLegacyOauthProvider", "418")

@@ -51,6 +51,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testTransferUsersProjects() async throws {
         let client = try mockClient()
         let example = try MethodExample("transferUsersProjects")
@@ -61,6 +62,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testTransferUsersProjects406() async throws {
         let client = try mockClient(answering: 406)
         let example = try MethodExample("transferUsersProjects", "406")

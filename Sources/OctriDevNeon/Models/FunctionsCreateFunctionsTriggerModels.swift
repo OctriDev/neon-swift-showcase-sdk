@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Functions domain models
-
-public indirect enum TriggerCreateRequest {
+public indirect enum TriggerCreateRequest: Sendable {
     case scheduleTriggerCreateRequest(ScheduleTriggerCreateRequest)
     case storageObjectCreatedTriggerCreateRequest(StorageObjectCreatedTriggerCreateRequest)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -49,8 +47,7 @@ extension TriggerCreateRequest {
     }
 }
 
-/// Typed representation of the `ScheduleTriggerCreateRequest` API schema.
-public struct ScheduleTriggerCreateRequest: Codable {
+public struct ScheduleTriggerCreateRequest: Codable, Sendable {
     /// Trigger type discriminator.
     public var type: ScheduleTriggerCreateRequestType
     /// The branch-local Function slug to invoke.
@@ -114,8 +111,7 @@ extension ScheduleTriggerCreateRequest {
     }
 }
 
-/// Typed representation of the `StorageObjectCreatedTriggerCreateRequest` API schema.
-public struct StorageObjectCreatedTriggerCreateRequest: Codable {
+public struct StorageObjectCreatedTriggerCreateRequest: Codable, Sendable {
     /// Trigger type discriminator.
     public var type: StorageObjectCreatedTriggerCreateRequestType
     /// The branch-local Function slug to invoke.
@@ -190,7 +186,7 @@ extension StorageObjectCreatedTriggerCreateRequest {
 }
 
 /// Trigger type discriminator.
-public enum StorageObjectCreatedTriggerCreateRequestType: String, CaseIterable, Codable {
+public enum StorageObjectCreatedTriggerCreateRequestType: String, CaseIterable, Codable, Sendable {
     case storageObjectCreated = "storage_object_created"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -208,7 +204,7 @@ public enum StorageObjectCreatedTriggerCreateRequestType: String, CaseIterable, 
 }
 
 /// Trigger type discriminator.
-public enum ScheduleTriggerCreateRequestType: String, CaseIterable, Codable {
+public enum ScheduleTriggerCreateRequestType: String, CaseIterable, Codable, Sendable {
     case schedule
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

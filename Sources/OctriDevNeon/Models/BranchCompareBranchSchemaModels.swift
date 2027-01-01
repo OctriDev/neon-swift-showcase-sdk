@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Branch domain models
-
-/// Typed representation of the `BranchSchemaCompareResponse` API schema.
-public struct BranchSchemaCompareResponse: Codable, SdkResource {
+public struct BranchSchemaCompareResponse: Codable, Sendable, SdkResource {
     /// Unified diff of the SQL schema changes between the compared branches.
     public var diff: String?
     public var sdkResource = SdkResourceContext()

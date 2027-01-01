@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Branch domain models
-
 /// Configuration for the new Postgres database.
-public struct DatabaseCreateRequestDatabase: Codable {
+public struct DatabaseCreateRequestDatabase: Codable, Sendable {
     /// Name of the database to create.
     public var name: String
     /// The name of the role that owns the database
@@ -31,8 +29,7 @@ extension DatabaseCreateRequestDatabase {
     }
 }
 
-/// Typed representation of the `DatabaseCreateRequest` API schema.
-public struct DatabaseCreateRequest: Codable {
+public struct DatabaseCreateRequest: Codable, Sendable {
     /// Configuration for the new Postgres database.
     public var database: DatabaseCreateRequestDatabase
 

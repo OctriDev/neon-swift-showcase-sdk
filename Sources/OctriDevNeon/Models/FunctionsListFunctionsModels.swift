@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Functions domain models
-
-/// Typed representation of the `NeonFunctionsListResponse` API schema.
-public struct NeonFunctionsListResponse: Codable {
-    /// Required array value serialized in the `functions` wire field.
+public struct NeonFunctionsListResponse: Codable, Sendable {
     public var functions: [NeonFunction]
 
     enum CodingKeys: String, CodingKey {
@@ -26,9 +22,7 @@ extension NeonFunctionsListResponse {
     }
 }
 
-/// Typed representation of the `ListFunctionsResponse` API schema.
-public struct ListFunctionsResponse: Codable, SdkResource {
-    /// Required array value serialized in the `functions` wire field.
+public struct ListFunctionsResponse: Codable, Sendable, SdkResource {
     public var functions: [NeonFunction]
     /// To paginate the response, issue an initial request with `limit` value. Then, add the value returned in the
     /// response `.pagination.next` attribute into the request under the `cursor` query parameter to the subsequent

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Branch domain models
-
 /// Branch attributes to update. Supply only the fields you want to change, for example `name` or `protected`.
-public struct BranchUpdateRequestBranch: Codable {
+public struct BranchUpdateRequestBranch: Codable, Sendable {
     /// New display name for the branch.
     public var name: String?
     /// Whether the branch is protected. Protected branches (and their computes) cannot be deleted, archived, or
@@ -30,7 +28,7 @@ public struct BranchUpdateRequestBranch: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case expiresAt = "expires_at"
     }
 
@@ -78,8 +76,7 @@ extension BranchUpdateRequestBranch {
     }
 }
 
-/// Typed representation of the `BranchUpdateRequest` API schema.
-public struct BranchUpdateRequest: Codable {
+public struct BranchUpdateRequest: Codable, Sendable {
     /// Branch attributes to update. Supply only the fields you want to change, for example `name` or `protected`.
     public var branch: BranchUpdateRequestBranch
 

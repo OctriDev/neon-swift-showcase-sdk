@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension AuthMethods {
-    public struct UpdateAuthEmailAndPasswordConfigOptions: Codable {
+    public struct UpdateAuthEmailAndPasswordConfigOptions: Codable, Sendable {
         public var projectId: String
         public var branchId: String
         public var enabled: Bool?

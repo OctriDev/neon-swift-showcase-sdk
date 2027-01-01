@@ -15,6 +15,7 @@ extension AuthLegacyMethods {
     ///   - projectId: The Neon project ID
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func listAuthLegacyOauthProviders(
         config: ClientConfig,
         projectId: String,

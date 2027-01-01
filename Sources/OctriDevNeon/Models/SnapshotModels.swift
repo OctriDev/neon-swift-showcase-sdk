@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Snapshot domain models
-
-/// Typed representation of the `SnapshotUpdateRequest` API schema.
-public struct SnapshotUpdateRequest: Codable {
+public struct SnapshotUpdateRequest: Codable, Sendable {
     /// Fields to update on the snapshot. Updatable fields include `name` and `expires_at`.
     public var snapshot: SnapshotUpdateRequestSnapshot
 
@@ -26,8 +23,7 @@ extension SnapshotUpdateRequest {
     }
 }
 
-/// Typed representation of the `EndpointsOptionalResponse` API schema.
-public struct EndpointsOptionalResponse: Codable {
+public struct EndpointsOptionalResponse: Codable, Sendable {
     /// Compute endpoints associated with the project.
     public var endpoints: [Endpoint]?
 
@@ -47,8 +43,7 @@ extension EndpointsOptionalResponse {
     }
 }
 
-/// Typed representation of the `BackupSchedule` API schema.
-public struct BackupSchedule: Codable, SdkResource {
+public struct BackupSchedule: Codable, Sendable, SdkResource {
     /// List of schedule entries defining the backup frequency. At least one entry is required.
     public var schedule: [BackupScheduleItem]
     public var sdkResource = SdkResourceContext()
@@ -69,8 +64,7 @@ extension BackupSchedule {
     }
 }
 
-/// Typed representation of the `Snapshot` API schema.
-public struct Snapshot: Codable {
+public struct Snapshot: Codable, Sendable {
     /// The snapshot ID.
     public var id: String
     /// Human-readable label for the snapshot.
@@ -162,8 +156,7 @@ extension Snapshot {
     }
 }
 
-/// Typed representation of the `BackupScheduleItem` API schema.
-public struct BackupScheduleItem: Codable {
+public struct BackupScheduleItem: Codable, Sendable {
     /// How often to take snapshots. Known values: `daily`, `weekly`, `monthly`.
     /// - Example: "daily"
     public var frequency: String
@@ -300,17 +293,11 @@ extension BackupScheduleItem {
     }
 }
 
-/// Typed representation of the `RestoreSnapshotResponse` API schema.
-public struct RestoreSnapshotResponse: Codable, SdkResource {
+public struct RestoreSnapshotResponse: Codable, Sendable, SdkResource {
     /// Branch returned by the request.
     /// - Example:
-    /// {"id":"br-wispy-meadow-118737","project_id":"spring-example-302709","parent_id":"br-aged-salad-637688","pare
-    /// nt_lsn":"0/1DE2850","name":"dev2","protected":false,"current_state":"ready","state_changed_at":"2022-11-30T2
-    /// 0:09:48Z","creation_source":"console","created_at":"2022-11-30T19:09:48Z","updated_at":"2022-12-01T19:53:05Z
-    /// ","default":true,"init_source":"parent-data","data_transfer_bytes":72911987,"written_data_bytes":542998300,"
-    /// compute_time_seconds":823880990,"active_time_seconds":922200,"cpu_used_sec":461100}
+    /// {"id":"br-wispy-meadow-118737","project_id":"spring-example-302709","parent_id":"br-aged-salad-637688","parent_lsn":"0/1DE2850","name":"dev2","protected":false,"current_state":"ready","state_changed_at":"2022-11-30T20:09:48Z","creation_source":"console","created_at":"2022-11-30T19:09:48Z","updated_at":"2022-12-01T19:53:05Z","default":true,"init_source":"parent-data","data_transfer_bytes":72911987,"written_data_bytes":542998300,"compute_time_seconds":823880990,"active_time_seconds":922200,"cpu_used_sec":461100}
     public var branch: Branch
-    /// Required array value serialized in the `operations` wire field.
     public var operations: [Operation]
     /// Compute endpoints associated with the project.
     public var endpoints: [Endpoint]?
@@ -339,7 +326,7 @@ extension RestoreSnapshotResponse {
 }
 
 /// Fields to update on the snapshot. Updatable fields include `name` and `expires_at`.
-public struct SnapshotUpdateRequestSnapshot: Codable {
+public struct SnapshotUpdateRequestSnapshot: Codable, Sendable {
     /// Human-readable label for the snapshot.
     public var name: String?
     /// The date and time when the snapshot will expire. Omit to leave the current expiration unchanged. Send `null`
@@ -355,7 +342,7 @@ public struct SnapshotUpdateRequestSnapshot: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case expiresAt = "expires_at"
     }
 

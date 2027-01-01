@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Realtime domain models
-
-/// Typed representation of the `RealtimeSecret` API schema.
-public struct RealtimeSecret: Codable, SdkResource {
+public struct RealtimeSecret: Codable, Sendable, SdkResource {
     /// The key the application backend issues Realtime tokens with, `nrt_live_1` followed by the unpadded base64url
     /// 32-byte AES-256-GCM key.
     public var secret: String
@@ -35,17 +32,13 @@ extension RealtimeSecret {
     }
 }
 
-/// Typed representation of the `Realtime` API schema.
-public struct Realtime: Codable, SdkResource {
+public struct Realtime: Codable, Sendable, SdkResource {
     /// Whether Realtime is enabled for the branch.
     public var enabled: Bool
     /// Whether a provisioning, settings, rotation or deprovisioning change is still being applied.
     public var pending: Bool
-    /// Optional `string` value serialized in the `invocation_url` wire field.
     public var invocationUrl: String?
-    /// Optional `int32`-formatted value serialized in the `revision` wire field.
     public var revision: Int?
-    /// Optional array value serialized in the `allowed_origins` wire field.
     public var allowedOrigins: [String]?
     public var sdkResource = SdkResourceContext()
 

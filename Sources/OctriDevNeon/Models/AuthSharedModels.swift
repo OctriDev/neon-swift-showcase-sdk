@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Auth domain models
-
-/// Typed representation of the `NeonAuthOAuthProviderResource` API schema.
-public struct NeonAuthOAuthProviderResource: Codable {
+public struct NeonAuthOAuthProviderResource: Codable, Sendable {
     /// Absolute URL identifying a protected resource. Issued access tokens carry it as their audience.
     public var identifier: String
 
@@ -26,8 +23,7 @@ extension NeonAuthOAuthProviderResource {
     }
 }
 
-/// Typed representation of the `NeonAuthMagicLinkConfig` API schema.
-public struct NeonAuthMagicLinkConfig: Codable, SdkResource {
+public struct NeonAuthMagicLinkConfig: Codable, Sendable, SdkResource {
     /// Whether the magic link plugin is enabled.
     public var enabled: Bool
     /// Minutes until the magic link expires.
@@ -76,8 +72,7 @@ extension NeonAuthMagicLinkConfig {
     }
 }
 
-/// Typed representation of the `NeonAuthOrganizationConfig` API schema.
-public struct NeonAuthOrganizationConfig: Codable, SdkResource {
+public struct NeonAuthOrganizationConfig: Codable, Sendable, SdkResource {
     /// Whether the organization plugin is enabled.
     public var enabled: Bool
     /// Maximum organizations a user can belong to (created or joined). At the limit, the user cannot create or join
@@ -162,8 +157,7 @@ extension NeonAuthOrganizationConfig {
     }
 }
 
-/// Typed representation of the `NeonAuthAllowLocalhostResponse` API schema.
-public struct NeonAuthAllowLocalhostResponse: Codable, SdkResource {
+public struct NeonAuthAllowLocalhostResponse: Codable, Sendable, SdkResource {
     /// Whether to allow localhost connections
     public var allowLocalhost: Bool
     public var sdkResource = SdkResourceContext()
@@ -184,8 +178,7 @@ extension NeonAuthAllowLocalhostResponse {
     }
 }
 
-/// Typed representation of the `NeonAuthOAuthProviderConfig` API schema.
-public struct NeonAuthOAuthProviderConfig: Codable, SdkResource {
+public struct NeonAuthOAuthProviderConfig: Codable, Sendable, SdkResource {
     /// Whether the OAuth provider plugin is enabled.
     public var enabled: Bool
     /// URL of the page that authorization requests redirect to for sign-in.
@@ -232,8 +225,7 @@ extension NeonAuthOAuthProviderConfig {
     }
 }
 
-/// Typed representation of the `SendNeonAuthTestEmailResponse` API schema.
-public struct SendNeonAuthTestEmailResponse: Codable, SdkResource {
+public struct SendNeonAuthTestEmailResponse: Codable, Sendable, SdkResource {
     /// Whether the test email was sent successfully.
     public var success: Bool
     /// The error message from the email server.
@@ -259,8 +251,7 @@ extension SendNeonAuthTestEmailResponse {
     }
 }
 
-/// Typed representation of the `NeonAuthEmailAndPasswordConfig` API schema.
-public struct NeonAuthEmailAndPasswordConfig: Codable, SdkResource {
+public struct NeonAuthEmailAndPasswordConfig: Codable, Sendable, SdkResource {
     /// Whether email and password authentication is enabled
     public var enabled: Bool
     /// Controls how email addresses are verified during sign-up or sign-in. - `link`: sends a verification link to
@@ -320,8 +311,7 @@ extension NeonAuthEmailAndPasswordConfig {
     }
 }
 
-/// Typed representation of the `NeonAuthWebhookConfig` API schema.
-public struct NeonAuthWebhookConfig: Codable, SdkResource {
+public struct NeonAuthWebhookConfig: Codable, Sendable, SdkResource {
     /// Whether the webhook is active.
     public var enabled: Bool
     /// Destination URL that receives webhook event payloads.
@@ -385,8 +375,7 @@ extension NeonAuthWebhookConfig {
     }
 }
 
-/// Typed representation of the `NeonAuthOAuthProviderMcp` API schema.
-public struct NeonAuthOAuthProviderMcp: Codable {
+public struct NeonAuthOAuthProviderMcp: Codable, Sendable {
     /// The MCP server URL that dynamically registered clients are linked to.
     public var resource: String?
     /// Whether MCP clients may register themselves via dynamic client registration (RFC 7591). Defaults to true,
@@ -413,8 +402,7 @@ extension NeonAuthOAuthProviderMcp {
     }
 }
 
-/// Typed representation of the `NeonAuthOAuthClient` API schema.
-public struct NeonAuthOAuthClient: Codable, SdkResource {
+public struct NeonAuthOAuthClient: Codable, Sendable, SdkResource {
     /// The OAuth client ID.
     public var clientId: String
     /// Display name of the client.
@@ -485,8 +473,7 @@ extension NeonAuthOAuthClient {
     }
 }
 
-/// Typed representation of the `NeonAuthPhoneNumberConfig` API schema.
-public struct NeonAuthPhoneNumberConfig: Codable, SdkResource {
+public struct NeonAuthPhoneNumberConfig: Codable, Sendable, SdkResource {
     /// Whether the phone number plugin is enabled.
     public var enabled: Bool
     /// Time in seconds before the OTP expires
@@ -566,7 +553,6 @@ public struct NeonAuthOrganizationConfigCreatorRole: SdkOpenEnum {
     public static let owner: Self = "owner"
 }
 
-/// Required enumerated value serialized in the `enabled_events[]` wire field.
 public struct NeonAuthWebhookConfigEnabledEventsItem: SdkOpenEnum {
     public let rawValue: String
 

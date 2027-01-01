@@ -3,10 +3,8 @@
 
 import Foundation
 
-// TaggedModelsProject domain models
-
 /// A map where key is a project ID and a value is a list of installed applications.
-public struct ProjectsApplicationsMapResponse: Codable {
+public struct ProjectsApplicationsMapResponse: Codable, Sendable {
     /// Map of project IDs to their installed applications. Each key is a project ID; each value is an array of
     /// application types (for example, `vercel`, `github`).
     public var applications: [String: [ApplicationType]]
@@ -28,7 +26,7 @@ extension ProjectsApplicationsMapResponse {
 }
 
 /// A map where key is a project ID and a value is a list of installed integrations.
-public struct ProjectsIntegrationsMapResponse: Codable {
+public struct ProjectsIntegrationsMapResponse: Codable, Sendable {
     /// Map of project IDs to their associated integration details.
     public var integrations: [String: [ApplicationType]]
 

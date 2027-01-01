@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Endpoint domain models
-
 /// Parameters for the compute endpoint update.
-public struct EndpointUpdateRequestEndpoint: Codable {
+public struct EndpointUpdateRequestEndpoint: Codable, Sendable {
     /// Deprecated. The destination branch ID; must not have an existing read-write endpoint.
     public var branchId: String?
     /// The minimum number of Compute Units. The minimum value is `0.25`. See Compute size and Autoscaling
@@ -174,17 +172,11 @@ extension EndpointUpdateRequestEndpoint {
     }
 }
 
-/// Typed representation of the `EndpointResponse` API schema.
-public struct EndpointResponse: Codable, SdkResource {
+public struct EndpointResponse: Codable, Sendable, SdkResource {
     /// Compute endpoint created or retrieved, including its current lifecycle state.
     /// - Example: {"host":"ep-silent-smoke-806639.us-east-2.aws.neon.tech","id":"ep-silent-smoke-806639","name":"My
     /// cool
-    /// compute","project_id":"spring-example-302709","branch_id":"br-wispy-meadow-118737","autoscaling_limit_min_cu
-    /// ":1,"autoscaling_limit_max_cu":1,"region_id":"aws-us-east-2","type":"read_write","current_state":"init","pen
-    /// ding_state":"active","settings":{"pg_settings":{}},"pooler_enabled":false,"pooler_mode":"transaction","disab
-    /// led":false,"passwordless_access":true,"creation_source":"console","created_at":"2022-12-03T15:37:07Z","updat
-    /// ed_at":"2022-12-03T15:37:07Z","proxy_host":"us-east-2.aws.neon.tech","suspend_timeout_seconds":0,"provisione
-    /// r":"k8s-neonvm"}
+    /// compute","project_id":"spring-example-302709","branch_id":"br-wispy-meadow-118737","autoscaling_limit_min_cu":1,"autoscaling_limit_max_cu":1,"region_id":"aws-us-east-2","type":"read_write","current_state":"init","pending_state":"active","settings":{"pg_settings":{}},"pooler_enabled":false,"pooler_mode":"transaction","disabled":false,"passwordless_access":true,"creation_source":"console","created_at":"2022-12-03T15:37:07Z","updated_at":"2022-12-03T15:37:07Z","proxy_host":"us-east-2.aws.neon.tech","suspend_timeout_seconds":0,"provisioner":"k8s-neonvm"}
     public var endpoint: Endpoint
     public var sdkResource = SdkResourceContext()
 
@@ -204,19 +196,12 @@ extension EndpointResponse {
     }
 }
 
-/// Typed representation of the `EndpointOperations` API schema.
-public struct EndpointOperations: Codable, SdkResource {
+public struct EndpointOperations: Codable, Sendable, SdkResource {
     /// Compute endpoint created or retrieved, including its current lifecycle state.
     /// - Example: {"host":"ep-silent-smoke-806639.us-east-2.aws.neon.tech","id":"ep-silent-smoke-806639","name":"My
     /// cool
-    /// compute","project_id":"spring-example-302709","branch_id":"br-wispy-meadow-118737","autoscaling_limit_min_cu
-    /// ":1,"autoscaling_limit_max_cu":1,"region_id":"aws-us-east-2","type":"read_write","current_state":"init","pen
-    /// ding_state":"active","settings":{"pg_settings":{}},"pooler_enabled":false,"pooler_mode":"transaction","disab
-    /// led":false,"passwordless_access":true,"creation_source":"console","created_at":"2022-12-03T15:37:07Z","updat
-    /// ed_at":"2022-12-03T15:37:07Z","proxy_host":"us-east-2.aws.neon.tech","suspend_timeout_seconds":0,"provisione
-    /// r":"k8s-neonvm"}
+    /// compute","project_id":"spring-example-302709","branch_id":"br-wispy-meadow-118737","autoscaling_limit_min_cu":1,"autoscaling_limit_max_cu":1,"region_id":"aws-us-east-2","type":"read_write","current_state":"init","pending_state":"active","settings":{"pg_settings":{}},"pooler_enabled":false,"pooler_mode":"transaction","disabled":false,"passwordless_access":true,"creation_source":"console","created_at":"2022-12-03T15:37:07Z","updated_at":"2022-12-03T15:37:07Z","proxy_host":"us-east-2.aws.neon.tech","suspend_timeout_seconds":0,"provisioner":"k8s-neonvm"}
     public var endpoint: Endpoint
-    /// Required array value serialized in the `operations` wire field.
     public var operations: [Operation]
     public var sdkResource = SdkResourceContext()
 
@@ -239,8 +224,7 @@ extension EndpointOperations {
     }
 }
 
-/// Typed representation of the `EndpointCreateRequest` API schema.
-public struct EndpointCreateRequest: Codable {
+public struct EndpointCreateRequest: Codable, Sendable {
     /// Configuration for the compute endpoint to create.
     public var endpoint: EndpointCreateRequestEndpoint
 
@@ -260,8 +244,7 @@ extension EndpointCreateRequest {
     }
 }
 
-/// Typed representation of the `EndpointUpdateRequest` API schema.
-public struct EndpointUpdateRequest: Codable {
+public struct EndpointUpdateRequest: Codable, Sendable {
     /// Parameters for the compute endpoint update.
     public var endpoint: EndpointUpdateRequestEndpoint
 
@@ -282,7 +265,7 @@ extension EndpointUpdateRequest {
 }
 
 /// Configuration for the compute endpoint to create.
-public struct EndpointCreateRequestEndpoint: Codable {
+public struct EndpointCreateRequestEndpoint: Codable, Sendable {
     /// The ID of the branch the compute endpoint will be associated with
     public var branchId: String
     /// Compute endpoint type. `read_write`: the primary read-write endpoint (one per branch). `read_only`: a read

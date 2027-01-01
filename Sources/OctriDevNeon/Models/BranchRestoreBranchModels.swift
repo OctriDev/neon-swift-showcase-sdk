@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Branch domain models
-
-/// Typed representation of the `BranchRestoreRequest` API schema.
-public struct BranchRestoreRequest: Codable {
+public struct BranchRestoreRequest: Codable, Sendable {
     /// The `branch_id` of the restore source branch. If `source_timestamp` and `source_lsn` are omitted, the branch
     /// will be restored to head. If `source_branch_id` is equal to the branch's id, `source_timestamp` or
     /// `source_lsn` is required.

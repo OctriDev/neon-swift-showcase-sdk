@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ProjectProject domain models
-
-/// Typed representation of the `ProjectSettingsData` API schema.
-public struct ProjectSettingsData: Codable {
+public struct ProjectSettingsData: Codable, Sendable {
     /// Per-project consumption quotas. If a quota is exceeded, all active computes are automatically suspended and
     /// cannot be started via API calls or incoming connections. The exception is `logical_size_bytes`, which is
     /// enforced per branch. If a branch exceeds its `logical_size_bytes` quota, computes can still be started, but
@@ -88,19 +85,11 @@ extension ProjectSettingsData {
     }
 }
 
-/// Typed representation of the `ProjectResponse` API schema.
-public struct ProjectResponse: Codable, SdkResource {
+public struct ProjectResponse: Codable, Sendable, SdkResource {
     /// Full details of the project, including configuration, consumption metrics, and ownership.
     /// - Example:
-    /// {"id":"spring-example-302709","platform_id":"aws","region_id":"aws-us-east-2","name":"spring-example-302709"
-    /// ,"provisioner":"k8s-pod","pg_version":15,"proxy_host":"us-east-2.aws.neon.tech","store_passwords":true,"crea
-    /// tion_source":"console","history_retention_seconds":604800,"created_at":"2022-12-13T01:30:55Z","updated_at":"
-    /// 2022-12-13T01:30:55Z","owner":{"name":"John
-    /// Smith","email":"some@email.com","branches_limit":10,"subscription_type":"scale"},"org_id":"org-morning-bread
-    /// -81040908","owner_id":"629982cc-de05-43db-ae16-28f2399c4910","data_storage_bytes_hour":2831928,"branch_logic
-    /// al_size_limit":10,"branch_logical_size_limit_bytes":10485760,"data_transfer_bytes":1000,"written_data_bytes"
-    /// :193990002,"compute_time_seconds":2485760,"active_time_seconds":621440,"cpu_used_sec":155350,"consumption_pe
-    /// riod_start":"2022-11-01T00:00:00Z","consumption_period_end":"2022-12-01T00:00:00Z"}
+    /// {"id":"spring-example-302709","platform_id":"aws","region_id":"aws-us-east-2","name":"spring-example-302709","provisioner":"k8s-pod","pg_version":15,"proxy_host":"us-east-2.aws.neon.tech","store_passwords":true,"creation_source":"console","history_retention_seconds":604800,"created_at":"2022-12-13T01:30:55Z","updated_at":"2022-12-13T01:30:55Z","owner":{"name":"John
+    /// Smith","email":"some@email.com","branches_limit":10,"subscription_type":"scale"},"org_id":"org-morning-bread-81040908","owner_id":"629982cc-de05-43db-ae16-28f2399c4910","data_storage_bytes_hour":2831928,"branch_logical_size_limit":10,"branch_logical_size_limit_bytes":10485760,"data_transfer_bytes":1000,"written_data_bytes":193990002,"compute_time_seconds":2485760,"active_time_seconds":621440,"cpu_used_sec":155350,"consumption_period_start":"2022-11-01T00:00:00Z","consumption_period_end":"2022-12-01T00:00:00Z"}
     public var project: Project
     public var sdkResource = SdkResourceContext()
 
@@ -120,8 +109,7 @@ extension ProjectResponse {
     }
 }
 
-/// Typed representation of the `ProjectOwnerData` API schema.
-public struct ProjectOwnerData: Codable {
+public struct ProjectOwnerData: Codable, Sendable {
     /// Email address of the project owner.
     public var email: String
     /// Display name of the project owner.
@@ -160,8 +148,7 @@ extension ProjectOwnerData {
     }
 }
 
-/// Typed representation of the `Project` API schema.
-public struct Project: Codable {
+public struct Project: Codable, Sendable {
     /// Deprecated: always returns 0. Use the consumption history v2 endpoints (`/consumption_history/v2/projects`,
     /// `/consumption_history/v2/branches`) instead. Bytes-Hour. Project consumed that much Postgres storage hourly
     /// during the billing period. The value has some lag. The value is reset at the beginning of each billing
@@ -255,7 +242,6 @@ public struct Project: Codable {
     public var maintenanceScheduledFor: Date?
     /// A timestamp indicating when HIPAA was enabled for this project
     public var hipaaEnabledAt: Date?
-    /// Optional `string` value serialized in the `effective_project_permission` wire field.
     public var effectiveProjectPermission: ProjectPermissionLevel?
 
     enum CodingKeys: String, CodingKey {
@@ -499,13 +485,9 @@ extension Project {
     }
 }
 
-/// Typed representation of the `ProjectMemberRoleResponse` API schema.
-public struct ProjectMemberRoleResponse: Codable, SdkResource {
-    /// Required `string` value serialized in the `project_id` wire field.
+public struct ProjectMemberRoleResponse: Codable, Sendable, SdkResource {
     public var projectId: String
-    /// Required `uuid`-formatted value serialized in the `member_id` wire field.
     public var memberId: String
-    /// Required `uuid`-formatted value serialized in the `user_id` wire field.
     public var userId: String
     /// Organization-level role used by project member role management.
     public var orgRole: ProjectMemberOrgRole

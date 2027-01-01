@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ProjectProject domain models
-
-/// Typed representation of the `ProjectMember` API schema.
-public struct ProjectMember: Codable {
+public struct ProjectMember: Codable, Sendable {
     /// The organization member ID.
     public var memberId: String
     /// The user ID for the organization member.
@@ -100,9 +97,7 @@ extension ProjectMember {
     }
 }
 
-/// Typed representation of the `ProjectMembers` API schema.
-public struct ProjectMembers: Codable, SdkResource {
-    /// Required array value serialized in the `project_members` wire field.
+public struct ProjectMembers: Codable, Sendable, SdkResource {
     public var projectMembers: [ProjectMember]
     /// To paginate the response, issue an initial request with `limit` value. Then, add the value returned in the
     /// response `.pagination.next` attribute into the request under the `cursor` query parameter to the subsequent

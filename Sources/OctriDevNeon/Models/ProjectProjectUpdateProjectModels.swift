@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ProjectProject domain models
-
-/// Required object value serialized in the `project` wire field.
-public struct ProjectUpdateRequestProject: Codable {
+public struct ProjectUpdateRequestProject: Codable, Sendable {
     /// Project-level settings, for example `quota`, `allowed_ips`, `enable_logical_replication`, and
     /// `maintenance_window`.
     public var settings: ProjectSettingsData?
@@ -77,9 +74,7 @@ extension ProjectUpdateRequestProject {
     }
 }
 
-/// Typed representation of the `ProjectUpdateRequest` API schema.
-public struct ProjectUpdateRequest: Codable {
-    /// Required object value serialized in the `project` wire field.
+public struct ProjectUpdateRequest: Codable, Sendable {
     public var project: ProjectUpdateRequestProject
 
     enum CodingKeys: String, CodingKey {

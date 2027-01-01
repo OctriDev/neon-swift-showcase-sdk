@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Organizations domain models
-
-/// Typed representation of the `OrgApiKeyCreateRequest` API schema.
-public struct OrgApiKeyCreateRequest: Codable {
+public struct OrgApiKeyCreateRequest: Codable, Sendable {
     /// A user-specified API key name. This value is required when creating an API key.
     public var keyName: String
     /// If set, the API key can access only this project
@@ -39,8 +36,7 @@ extension OrgApiKeyCreateRequest {
     }
 }
 
-/// Typed representation of the `OrgApiKeyCreateResponse` API schema.
-public struct OrgApiKeyCreateResponse: Codable, SdkResource {
+public struct OrgApiKeyCreateResponse: Codable, Sendable, SdkResource {
     /// The API key's unique numeric ID. Distinct from the API key token (`key`).
     public var id: Int
     /// The generated 64-bit token required to access the Neon API

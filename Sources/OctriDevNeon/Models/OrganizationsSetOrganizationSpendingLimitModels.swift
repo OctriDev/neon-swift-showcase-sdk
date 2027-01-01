@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Organizations domain models
-
-/// Typed representation of the `SpendingLimitUpdateRequest` API schema.
-public struct SpendingLimitUpdateRequest: Codable {
+public struct SpendingLimitUpdateRequest: Codable, Sendable {
     /// Monthly spending cap in cents. Must be positive. To remove a previously configured limit, send a DELETE
     /// request to the spending_limit endpoint — `0` and `null` are rejected here. The cap is alert-only:
     /// notifications fire at 80% and 100%, but computes are not suspended. Setting a cap below the period's

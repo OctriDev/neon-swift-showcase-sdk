@@ -8,7 +8,8 @@ import Foundation
 #endif
 
 extension AuthNamespace {
-/// Updates the auth configuration for the branch. Currently supports updating the application name used in auth emails.
+    /// Updates the auth configuration for the branch. Currently supports updating the application name used in auth
+    /// emails.
     public func updateConfig(
         projectId: String,
         branchId: String,

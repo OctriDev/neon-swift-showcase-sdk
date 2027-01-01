@@ -3,16 +3,12 @@
 
 import Foundation
 
-// Branch domain models
-
-/// Typed representation of the `RoleResponse` API schema.
-public struct RoleResponse: Codable, SdkResource {
+public struct RoleResponse: Codable, Sendable, SdkResource {
     /// Role details for the requested database role. The `password` field is included in the response when a role
     /// is created or its password is reset, and is not returned in subsequent read requests. Store it securely at
     /// that time.
     /// - Example:
-    /// {"branch_id":"br-wispy-meadow-118737","name":"casey","protected":false,"created_at":"2022-11-23T17:42:25Z","
-    /// updated_at":"2022-11-23T17:42:25Z"}
+    /// {"branch_id":"br-wispy-meadow-118737","name":"casey","protected":false,"created_at":"2022-11-23T17:42:25Z","updated_at":"2022-11-23T17:42:25Z"}
     public var role: Role
     public var sdkResource = SdkResourceContext()
 
@@ -32,12 +28,10 @@ extension RoleResponse {
     }
 }
 
-/// Typed representation of the `DatabaseResponse` API schema.
-public struct DatabaseResponse: Codable, SdkResource {
+public struct DatabaseResponse: Codable, Sendable, SdkResource {
     /// Database object returned by the operation.
     /// - Example:
-    /// {"id":834686,"branch_id":"br-wispy-meadow-118737","name":"neondb","owner_name":"casey","created_at":"2022-11
-    /// -30T18:25:15Z","updated_at":"2022-11-30T18:25:15Z"}
+    /// {"id":834686,"branch_id":"br-wispy-meadow-118737","name":"neondb","owner_name":"casey","created_at":"2022-11-30T18:25:15Z","updated_at":"2022-11-30T18:25:15Z"}
     public var database: Database
     public var sdkResource = SdkResourceContext()
 
@@ -57,19 +51,13 @@ extension DatabaseResponse {
     }
 }
 
-/// Typed representation of the `CreateBranchResponse` API schema.
-public struct CreateBranchResponse: Codable, SdkResource {
+public struct CreateBranchResponse: Codable, Sendable, SdkResource {
     /// Branch returned by the request.
     /// - Example:
-    /// {"id":"br-wispy-meadow-118737","project_id":"spring-example-302709","parent_id":"br-aged-salad-637688","pare
-    /// nt_lsn":"0/1DE2850","name":"dev2","protected":false,"current_state":"ready","state_changed_at":"2022-11-30T2
-    /// 0:09:48Z","creation_source":"console","created_at":"2022-11-30T19:09:48Z","updated_at":"2022-12-01T19:53:05Z
-    /// ","default":true,"init_source":"parent-data","data_transfer_bytes":72911987,"written_data_bytes":542998300,"
-    /// compute_time_seconds":823880990,"active_time_seconds":922200,"cpu_used_sec":461100}
+    /// {"id":"br-wispy-meadow-118737","project_id":"spring-example-302709","parent_id":"br-aged-salad-637688","parent_lsn":"0/1DE2850","name":"dev2","protected":false,"current_state":"ready","state_changed_at":"2022-11-30T20:09:48Z","creation_source":"console","created_at":"2022-11-30T19:09:48Z","updated_at":"2022-12-01T19:53:05Z","default":true,"init_source":"parent-data","data_transfer_bytes":72911987,"written_data_bytes":542998300,"compute_time_seconds":823880990,"active_time_seconds":922200,"cpu_used_sec":461100}
     public var branch: Branch
     /// Compute endpoints in the project. Each includes `id`, `branch_id`, `host`, and `type`.
     public var endpoints: [Endpoint]
-    /// Required array value serialized in the `operations` wire field.
     public var operations: [Operation]
     /// Roles belonging to the branch. Each role includes fields such as `branch_id`, `name`, `protected`,
     /// `created_at`, and `updated_at`.
@@ -118,8 +106,7 @@ extension CreateBranchResponse {
     }
 }
 
-/// Typed representation of the `MaskingRule` API schema.
-public struct MaskingRule: Codable {
+public struct MaskingRule: Codable, Sendable {
     /// The name of the database containing the table to be masked
     public var databaseName: String
     /// The name of the schema containing the table to be masked
@@ -173,8 +160,7 @@ extension MaskingRule {
     }
 }
 
-/// Typed representation of the `ConnectionURIsOptionalResponse` API schema.
-public struct ConnectionURIsOptionalResponse: Codable {
+public struct ConnectionURIsOptionalResponse: Codable, Sendable {
     /// Connection URIs for the compute endpoint, including credentials.
     public var connectionUris: [ConnectionDetails]?
 
@@ -194,15 +180,10 @@ extension ConnectionURIsOptionalResponse {
     }
 }
 
-/// Typed representation of the `BranchRecoverResponse` API schema.
-public struct BranchRecoverResponse: Codable {
+public struct BranchRecoverResponse: Codable, Sendable {
     /// Branch returned by the request.
     /// - Example:
-    /// {"id":"br-wispy-meadow-118737","project_id":"spring-example-302709","parent_id":"br-aged-salad-637688","pare
-    /// nt_lsn":"0/1DE2850","name":"dev2","protected":false,"current_state":"ready","state_changed_at":"2022-11-30T2
-    /// 0:09:48Z","creation_source":"console","created_at":"2022-11-30T19:09:48Z","updated_at":"2022-12-01T19:53:05Z
-    /// ","default":true,"init_source":"parent-data","data_transfer_bytes":72911987,"written_data_bytes":542998300,"
-    /// compute_time_seconds":823880990,"active_time_seconds":922200,"cpu_used_sec":461100}
+    /// {"id":"br-wispy-meadow-118737","project_id":"spring-example-302709","parent_id":"br-aged-salad-637688","parent_lsn":"0/1DE2850","name":"dev2","protected":false,"current_state":"ready","state_changed_at":"2022-11-30T20:09:48Z","creation_source":"console","created_at":"2022-11-30T19:09:48Z","updated_at":"2022-12-01T19:53:05Z","default":true,"init_source":"parent-data","data_transfer_bytes":72911987,"written_data_bytes":542998300,"compute_time_seconds":823880990,"active_time_seconds":922200,"cpu_used_sec":461100}
     public var branch: Branch
     /// Compute endpoints associated with the project.
     public var endpoints: [Endpoint]?
@@ -227,7 +208,7 @@ extension BranchRecoverResponse {
 }
 
 /// Metadata about the most recent anonymization attempt for the branch.
-public struct AnonymizationRunMetadata: Codable {
+public struct AnonymizationRunMetadata: Codable, Sendable {
     /// Timestamp indicating when the latest anonymization attempt started.
     public var startedAt: Date?
     /// Timestamp indicating when the latest anonymization attempt completed. Populated even if the attempt failed.
@@ -291,14 +272,11 @@ extension AnonymizationRunMetadata {
     }
 }
 
-/// Typed representation of the `DatabaseOperations` API schema.
-public struct DatabaseOperations: Codable, SdkResource {
+public struct DatabaseOperations: Codable, Sendable, SdkResource {
     /// Database object returned by the operation.
     /// - Example:
-    /// {"id":834686,"branch_id":"br-wispy-meadow-118737","name":"neondb","owner_name":"casey","created_at":"2022-11
-    /// -30T18:25:15Z","updated_at":"2022-11-30T18:25:15Z"}
+    /// {"id":834686,"branch_id":"br-wispy-meadow-118737","name":"neondb","owner_name":"casey","created_at":"2022-11-30T18:25:15Z","updated_at":"2022-11-30T18:25:15Z"}
     public var database: Database
-    /// Required array value serialized in the `operations` wire field.
     public var operations: [Operation]
     public var sdkResource = SdkResourceContext()
 
@@ -321,17 +299,11 @@ extension DatabaseOperations {
     }
 }
 
-/// Typed representation of the `BranchOperations` API schema.
-public struct BranchOperations: Codable, SdkResource {
+public struct BranchOperations: Codable, Sendable, SdkResource {
     /// Branch returned by the request.
     /// - Example:
-    /// {"id":"br-wispy-meadow-118737","project_id":"spring-example-302709","parent_id":"br-aged-salad-637688","pare
-    /// nt_lsn":"0/1DE2850","name":"dev2","protected":false,"current_state":"ready","state_changed_at":"2022-11-30T2
-    /// 0:09:48Z","creation_source":"console","created_at":"2022-11-30T19:09:48Z","updated_at":"2022-12-01T19:53:05Z
-    /// ","default":true,"init_source":"parent-data","data_transfer_bytes":72911987,"written_data_bytes":542998300,"
-    /// compute_time_seconds":823880990,"active_time_seconds":922200,"cpu_used_sec":461100}
+    /// {"id":"br-wispy-meadow-118737","project_id":"spring-example-302709","parent_id":"br-aged-salad-637688","parent_lsn":"0/1DE2850","name":"dev2","protected":false,"current_state":"ready","state_changed_at":"2022-11-30T20:09:48Z","creation_source":"console","created_at":"2022-11-30T19:09:48Z","updated_at":"2022-12-01T19:53:05Z","default":true,"init_source":"parent-data","data_transfer_bytes":72911987,"written_data_bytes":542998300,"compute_time_seconds":823880990,"active_time_seconds":922200,"cpu_used_sec":461100}
     public var branch: Branch
-    /// Required array value serialized in the `operations` wire field.
     public var operations: [Operation]
     public var sdkResource = SdkResourceContext()
 
@@ -354,8 +326,7 @@ extension BranchOperations {
     }
 }
 
-/// Typed representation of the `MaskingRulesResponse` API schema.
-public struct MaskingRulesResponse: Codable, SdkResource {
+public struct MaskingRulesResponse: Codable, Sendable, SdkResource {
     /// List of masking rules for the branch
     public var maskingRules: [MaskingRule]
     public var sdkResource = SdkResourceContext()
@@ -376,8 +347,7 @@ extension MaskingRulesResponse {
     }
 }
 
-/// Typed representation of the `BranchCreateRequestEndpointOptions` API schema.
-public struct BranchCreateRequestEndpointOptions: Codable {
+public struct BranchCreateRequestEndpointOptions: Codable, Sendable {
     /// Compute endpoint type. `read_write`: the primary read-write endpoint (one per branch). `read_only`: a read
     /// replica endpoint (multiple allowed per branch).
     public var type: EndpointType
@@ -501,16 +471,13 @@ extension BranchCreateRequestEndpointOptions {
     }
 }
 
-/// Typed representation of the `RoleOperations` API schema.
-public struct RoleOperations: Codable, SdkResource {
+public struct RoleOperations: Codable, Sendable, SdkResource {
     /// Role details for the requested database role. The `password` field is included in the response when a role
     /// is created or its password is reset, and is not returned in subsequent read requests. Store it securely at
     /// that time.
     /// - Example:
-    /// {"branch_id":"br-wispy-meadow-118737","name":"casey","protected":false,"created_at":"2022-11-23T17:42:25Z","
-    /// updated_at":"2022-11-23T17:42:25Z"}
+    /// {"branch_id":"br-wispy-meadow-118737","name":"casey","protected":false,"created_at":"2022-11-23T17:42:25Z","updated_at":"2022-11-23T17:42:25Z"}
     public var role: Role
-    /// Required array value serialized in the `operations` wire field.
     public var operations: [Operation]
     public var sdkResource = SdkResourceContext()
 
@@ -530,89 +497,5 @@ extension RoleOperations {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.role = try container.sdkDecodeRequired(.role)
         self.operations = try container.sdkDecodeRequired(.operations)
-    }
-}
-
-/// Typed representation of the `AnonymizedBranchStatusResponse` API schema.
-public struct AnonymizedBranchStatusResponse: Codable, SdkResource {
-    /// The ID of the project this branch belongs to.
-    public var projectId: String
-    /// The ID of the anonymized branch.
-    public var branchId: String
-    /// The current state of the anonymized branch. `created`: branch record exists but setup has not started.
-    /// `initialized`: setup is complete and the branch is ready for anonymization. `initialization_error`: an error
-    /// occurred during setup. `anonymizing`: the anonymization process is currently running. `anonymized`:
-    /// anonymization completed successfully. `error`: an error occurred during anonymization.
-    /// - Example: "created"
-    public var state: String
-    /// A timestamp indicating when the anonymized branch was created
-    public var createdAt: Date
-    /// A timestamp indicating when the anonymized branch status was last updated
-    public var updatedAt: Date
-    /// A descriptive message about the current status or any errors
-    public var statusMessage: String?
-    /// A timestamp indicating when the anonymized branch operation failed (if applicable)
-    public var failedAt: Date?
-    /// Metadata about the most recent anonymization attempt for the branch.
-    public var lastRun: AnonymizationRunMetadata?
-    public var sdkResource = SdkResourceContext()
-
-    enum CodingKeys: String, CodingKey {
-        case projectId = "project_id"
-        case branchId = "branch_id"
-        case state
-        case createdAt = "created_at"
-        case updatedAt = "updated_at"
-        case statusMessage = "status_message"
-        case failedAt = "failed_at"
-        case lastRun = "last_run"
-    }
-
-    public init(
-        projectId: String,
-        branchId: String,
-        state: String,
-        createdAt: Date,
-        updatedAt: Date,
-        statusMessage: String? = nil,
-        failedAt: Date? = nil,
-        lastRun: AnonymizationRunMetadata? = nil
-    ) throws {
-        self.projectId = projectId
-        self.branchId = branchId
-        self.state = state
-        self.createdAt = createdAt
-        self.updatedAt = updatedAt
-        self.statusMessage = statusMessage
-        self.failedAt = failedAt
-        self.lastRun = lastRun
-            try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.failedAt {
-            try sdkValidateDateTime("failed_at", sdkWireString(value))
-        }
-    }
-}
-
-extension AnonymizedBranchStatusResponse {
-    public init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.branchId = try container.sdkDecodeRequired(.branchId)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.statusMessage = try container.sdkDecodeIfPresent(.statusMessage)
-        self.failedAt = try container.sdkDecodeIfPresent(.failedAt)
-        self.lastRun = try container.sdkDecodeIfPresent(.lastRun)
-            try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.failedAt {
-            try sdkValidateDateTime("failed_at", sdkWireString(value))
-        }
     }
 }

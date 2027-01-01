@@ -3,14 +3,12 @@
 
 import Foundation
 
-// ProjectProject domain models
-
 /// Per-project consumption quotas. If a quota is exceeded, all active computes are automatically suspended and
 /// cannot be started via API calls or incoming connections. The exception is `logical_size_bytes`, which is
 /// enforced per branch. If a branch exceeds its `logical_size_bytes` quota, computes can still be started, but
 /// write operations will fail—allowing data to be deleted to free up space. Computes on other branches are not
 /// affected. Setting `logical_size_bytes` overrides…
-public struct ProjectQuota: Codable {
+public struct ProjectQuota: Codable, Sendable {
     /// The total amount of wall-clock time allowed to be spent by the project's compute endpoints.
     public var activeTimeSeconds: Int?
     /// The total amount of CPU seconds allowed to be spent by the project's compute endpoints.
@@ -170,7 +168,7 @@ extension ProjectQuota {
 }
 
 /// Essential data about the project. Full data is available at `GET /projects/{project_id}`.
-public struct ProjectListItem: Codable {
+public struct ProjectListItem: Codable, Sendable {
     /// The Neon project ID. Use as the `project_id` path parameter in other endpoints.
     public var id: String
     /// The cloud platform identifier. Currently, only AWS is supported, for which the identifier is `aws`.
@@ -243,7 +241,6 @@ public struct ProjectListItem: Codable {
     public var deletedAt: Date?
     /// A timestamp indicating the project will be recoverable until this date and time.
     public var recoverableUntil: Date?
-    /// Optional `string` value serialized in the `effective_project_permission` wire field.
     public var effectiveProjectPermission: ProjectPermissionLevel?
 
     enum CodingKeys: String, CodingKey {
@@ -425,8 +422,7 @@ extension ProjectListItem {
     }
 }
 
-/// Typed representation of the `ProjectPermission` API schema.
-public struct ProjectPermission: Codable, SdkResource {
+public struct ProjectPermission: Codable, Sendable, SdkResource {
     /// The project permission's ID.
     public var id: String
     /// Email address of the user who has been granted access to the project.
@@ -500,7 +496,6 @@ public struct ProjectMemberOrgRole: SdkOpenEnum {
     public static let collaborator: Self = "collaborator"
 }
 
-/// Typed representation of the `ProjectAuditLogLevel` API schema.
 public struct ProjectAuditLogLevel: SdkOpenEnum {
     public let rawValue: String
 

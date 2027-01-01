@@ -21,6 +21,7 @@ extension AuthLegacyMethods {
     ///     specified auth provider.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func deleteAuthLegacyDomainFromRedirectUriAllowlist(
         config: ClientConfig,
         projectId: String,

@@ -10,7 +10,7 @@ import Foundation
 public enum ConsumptionMethods {}
 
 extension ConsumptionMethods {
-    public struct GetConsumptionHistoryPerProjectOptions: Codable {
+    public struct GetConsumptionHistoryPerProjectOptions: Codable, Sendable {
         public var from: Date
         public var to: Date
         public var granularity: ConsumptionHistoryGranularity

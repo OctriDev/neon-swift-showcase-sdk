@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Organizations domain models
-
-/// Typed representation of the `VPCEndpointWithRegion` API schema.
-public struct VPCEndpointWithRegion: Codable {
+public struct VPCEndpointWithRegion: Codable, Sendable {
     /// Cloud provider identifier for the VPC endpoint.
     public var vpcEndpointId: String
     /// A descriptive label for the VPC endpoint
@@ -36,8 +33,7 @@ extension VPCEndpointWithRegion {
     }
 }
 
-/// Typed representation of the `VPCEndpointsWithRegionResponse` API schema.
-public struct VPCEndpointsWithRegionResponse: Codable, SdkResource {
+public struct VPCEndpointsWithRegionResponse: Codable, Sendable, SdkResource {
     /// VPC endpoints associated with the region.
     public var endpoints: [VPCEndpointWithRegion]
     public var sdkResource = SdkResourceContext()

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Organizations domain models
-
-/// Typed representation of the `SpendingLimitResponse` API schema.
-public struct SpendingLimitResponse: Codable, SdkResource {
+public struct SpendingLimitResponse: Codable, Sendable, SdkResource {
     /// Monthly spending cap in cents. `null` indicates that no limit is currently configured.
     public var spendingLimitCents: Int?
     public var sdkResource = SdkResourceContext()
@@ -27,8 +24,7 @@ extension SpendingLimitResponse {
     }
 }
 
-/// Typed representation of the `Member` API schema.
-public struct Member: Codable, SdkResource {
+public struct Member: Codable, Sendable, SdkResource {
     /// The organization member's ID.
     public var id: String
     /// The Neon user ID.
@@ -84,8 +80,7 @@ extension Member {
     }
 }
 
-/// Typed representation of the `OrganizationInvitationsResponse` API schema.
-public struct OrganizationInvitationsResponse: Codable, SdkResource {
+public struct OrganizationInvitationsResponse: Codable, Sendable, SdkResource {
     /// List of pending invitations for the organization.
     public var invitations: [Invitation]
     public var sdkResource = SdkResourceContext()
@@ -106,8 +101,7 @@ extension OrganizationInvitationsResponse {
     }
 }
 
-/// Typed representation of the `Invitation` API schema.
-public struct Invitation: Codable {
+public struct Invitation: Codable, Sendable {
     /// The invitation ID.
     public var id: String
     /// Email of the invited user

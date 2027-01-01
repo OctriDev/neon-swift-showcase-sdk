@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Functions domain models
-
-/// Typed representation of the `CustomDomainRegisterRequest` API schema.
-public struct CustomDomainRegisterRequest: Codable {
+public struct CustomDomainRegisterRequest: Codable, Sendable {
     /// The custom domain to register (for example `dashboard.acme.com`). Case-insensitive; normalized to lowercase
     /// (a trailing root dot is stripped, so the 254-char bound admits a fully-qualified name whose normalized form
     /// is 253 chars). Neon-managed and internal hostnames are rejected.

@@ -10,7 +10,7 @@ import Foundation
 public enum DataApiMethods {}
 
 extension DataApiMethods {
-    public struct CreateDataApiOptions: Codable {
+    public struct CreateDataApiOptions: Codable, Sendable {
         public var projectId: String
         public var branchId: String
         public var databaseName: String

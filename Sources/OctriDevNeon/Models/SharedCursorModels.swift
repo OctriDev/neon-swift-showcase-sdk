@@ -3,13 +3,11 @@
 
 import Foundation
 
-// SharedCursor domain models
-
 /// To paginate the response, issue an initial request with `limit` value. Then, add the value returned in the
 /// response `.pagination.next` attribute into the request under the `cursor` query parameter to the subsequent
 /// request to retrieve next page in pagination. The contents on cursor `next` are opaque, clients are not expected
 /// to make any assumptions on the format of the data inside the cursor.
-public struct CursorPagination: Codable {
+public struct CursorPagination: Codable, Sendable {
     /// Cursor for the next page of results. Pass it as the `cursor` query parameter on the next request. Absent on
     /// the last page.
     public var next: String?
@@ -41,8 +39,7 @@ extension CursorPagination {
     }
 }
 
-/// Typed representation of the `CursorPaginationResponse` API schema.
-public struct CursorPaginationResponse: Codable {
+public struct CursorPaginationResponse: Codable, Sendable {
     /// To paginate the response, issue an initial request with `limit` value. Then, add the value returned in the
     /// response `.pagination.next` attribute into the request under the `cursor` query parameter to the subsequent
     /// request to retrieve next page in pagination. The contents on cursor `next` are opaque, clients are not

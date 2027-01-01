@@ -52072,7 +52072,7 @@
       {
         "name": "AcceptProjectTransferRequestSatisfiesPlanError",
         "kind": "model",
-        "description": "Typed representation of the `AcceptProjectTransferRequestSatisfiesPlanError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -52084,7 +52084,7 @@
       {
         "name": "ActiveRegionsResponse",
         "kind": "model",
-        "description": "Typed representation of the `ActiveRegionsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -52138,7 +52138,7 @@
       {
         "name": "AdvisorIssue",
         "kind": "model",
-        "description": "Typed representation of the `AdvisorIssue` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -52202,7 +52202,7 @@
       {
         "name": "AnnotationCreateValueRequest",
         "kind": "model",
-        "description": "Typed representation of the `AnnotationCreateValueRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -52214,7 +52214,7 @@
       {
         "name": "AnnotationData",
         "kind": "model",
-        "description": "Typed representation of the `AnnotationData` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -52238,7 +52238,7 @@
       {
         "name": "AnnotationObjectData",
         "kind": "model",
-        "description": "Typed representation of the `AnnotationObjectData` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -52254,7 +52254,7 @@
       {
         "name": "AnnotationResponse",
         "kind": "model",
-        "description": "Typed representation of the `AnnotationResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -52266,7 +52266,7 @@
       {
         "name": "AnnotationsMapResponse",
         "kind": "model",
-        "description": "Typed representation of the `AnnotationsMapResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -52313,7 +52313,7 @@
       {
         "name": "AnonymizedBranchStatusResponse",
         "kind": "model",
-        "description": "Typed representation of the `AnonymizedBranchStatusResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -52353,7 +52353,7 @@
       {
         "name": "ApiKeyCreateRequest",
         "kind": "model",
-        "description": "Typed representation of the `ApiKeyCreateRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -52365,7 +52365,7 @@
       {
         "name": "ApiKeyCreateResponse",
         "kind": "model",
-        "description": "Typed representation of the `ApiKeyCreateResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -52413,7 +52413,7 @@
       {
         "name": "ApiKeyRevokeResponse",
         "kind": "model",
-        "description": "Typed representation of the `ApiKeyRevokeResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -52449,7 +52449,7 @@
       {
         "name": "ApiKeysListResponseItem",
         "kind": "model",
-        "description": "Typed representation of the `ApiKeysListResponseItem` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -52493,7 +52493,7 @@
       {
         "name": "AuthDetailsResponse",
         "kind": "model",
-        "description": "Typed representation of the `AuthDetailsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -52506,14 +52506,14 @@
           },
           {
             "name": "auth_data",
-            "description": "Optional `string` value serialized in the `auth_data` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "AvailablePreloadLibraries",
         "kind": "model",
-        "description": "Typed representation of the `AvailablePreloadLibraries` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -52525,7 +52525,7 @@
       {
         "name": "AvailablePreloadLibrary",
         "kind": "model",
-        "description": "Typed representation of the `AvailablePreloadLibrary` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -52553,7 +52553,7 @@
       {
         "name": "BackupSchedule",
         "kind": "model",
-        "description": "Typed representation of the `BackupSchedule` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -52565,7 +52565,7 @@
       {
         "name": "BackupScheduleItem",
         "kind": "model",
-        "description": "Typed representation of the `BackupScheduleItem` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -52593,7 +52593,7 @@
       {
         "name": "BillingAccount",
         "kind": "model",
-        "description": "Typed representation of the `BillingAccount` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -52730,7 +52730,7 @@
       {
         "name": "Branch",
         "kind": "model",
-        "description": "Typed representation of the `Branch` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -52862,7 +52862,7 @@
       {
         "name": "BranchAiGateway",
         "kind": "model",
-        "description": "Typed representation of the `BranchAiGateway` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -52878,16 +52878,16 @@
       {
         "name": "BranchAiGatewayNotEnabled",
         "kind": "model",
-        "description": "Typed representation of the `BranchAiGatewayNotEnabled` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "code",
-            "description": "Required `string` value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           },
           {
             "name": "reason",
@@ -52898,14 +52898,14 @@
       {
         "name": "BranchAnonymizedCreateRequest",
         "kind": "model",
-        "description": "Typed representation of the `BranchAnonymizedCreateRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "BranchCreateRequest",
         "kind": "model",
-        "description": "Typed representation of the `BranchCreateRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -52921,7 +52921,7 @@
       {
         "name": "BranchCreateRequestEndpointOptions",
         "kind": "model",
-        "description": "Typed representation of the `BranchCreateRequestEndpointOptions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -52953,7 +52953,7 @@
       {
         "name": "BranchesCountResponse",
         "kind": "model",
-        "description": "Typed representation of the `BranchesCountResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -52965,7 +52965,7 @@
       {
         "name": "BranchesResponse",
         "kind": "model",
-        "description": "Typed representation of the `BranchesResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -52977,14 +52977,14 @@
       {
         "name": "BranchOperations",
         "kind": "model",
-        "description": "Typed representation of the `BranchOperations` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "BranchRecoverResponse",
         "kind": "model",
-        "description": "Typed representation of the `BranchRecoverResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -53011,7 +53011,7 @@
       {
         "name": "BranchResponse",
         "kind": "model",
-        "description": "Typed representation of the `BranchResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53023,7 +53023,7 @@
       {
         "name": "BranchRestoreRequest",
         "kind": "model",
-        "description": "Typed representation of the `BranchRestoreRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53070,7 +53070,7 @@
       {
         "name": "BranchSchemaCompareResponse",
         "kind": "model",
-        "description": "Typed representation of the `BranchSchemaCompareResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53082,7 +53082,7 @@
       {
         "name": "BranchSchemaJSON",
         "kind": "model",
-        "description": "Typed representation of the `BranchSchemaJSON` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53094,7 +53094,7 @@
       {
         "name": "BranchSchemaResponse",
         "kind": "model",
-        "description": "Typed representation of the `BranchSchemaResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53117,7 +53117,7 @@
       {
         "name": "BranchStorage",
         "kind": "model",
-        "description": "Typed representation of the `BranchStorage` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53141,16 +53141,16 @@
       {
         "name": "BranchStorageNotEnabled",
         "kind": "model",
-        "description": "Typed representation of the `BranchStorageNotEnabled` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "code",
-            "description": "Required `string` value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           },
           {
             "name": "reason",
@@ -53161,7 +53161,7 @@
       {
         "name": "BranchUpdateRequest",
         "kind": "model",
-        "description": "Typed representation of the `BranchUpdateRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53173,7 +53173,7 @@
       {
         "name": "Bucket",
         "kind": "model",
-        "description": "Typed representation of the `Bucket` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53203,7 +53203,7 @@
       {
         "name": "BucketCreateRequest",
         "kind": "model",
-        "description": "Typed representation of the `BucketCreateRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53219,7 +53219,7 @@
       {
         "name": "BucketObject",
         "kind": "model",
-        "description": "Typed representation of the `BucketObject` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53243,7 +53243,7 @@
       {
         "name": "BucketObjectsDeletePrefixResponse",
         "kind": "model",
-        "description": "Typed representation of the `BucketObjectsDeletePrefixResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53255,7 +53255,7 @@
       {
         "name": "BucketObjectsListResponse",
         "kind": "model",
-        "description": "Typed representation of the `BucketObjectsListResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53283,38 +53283,38 @@
       {
         "name": "BucketResponse",
         "kind": "model",
-        "description": "Typed representation of the `BucketResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "bucket",
-            "description": "Required object value serialized in the `bucket` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "BucketsListResponse",
         "kind": "model",
-        "description": "Typed representation of the `BucketsListResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "buckets",
-            "description": "Required array value serialized in the `buckets` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ComputeUnit",
         "kind": "model",
-        "description": "Typed representation of the `ComputeUnit` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "ConnectionDetails",
         "kind": "model",
-        "description": "Typed representation of the `ConnectionDetails` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53330,7 +53330,7 @@
       {
         "name": "ConnectionParameters",
         "kind": "model",
-        "description": "Typed representation of the `ConnectionParameters` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53358,7 +53358,7 @@
       {
         "name": "ConnectionURIResponse",
         "kind": "model",
-        "description": "Typed representation of the `ConnectionURIResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53370,7 +53370,7 @@
       {
         "name": "ConnectionURIsOptionalResponse",
         "kind": "model",
-        "description": "Typed representation of the `ConnectionURIsOptionalResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53382,7 +53382,7 @@
       {
         "name": "ConnectionURIsResponse",
         "kind": "model",
-        "description": "Typed representation of the `ConnectionURIsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53394,7 +53394,7 @@
       {
         "name": "ConsumptionHistoryGranularity",
         "kind": "enum",
-        "description": "Typed representation of the `ConsumptionHistoryGranularity` API schema.",
+        "description": null,
         "values": [
           "hourly",
           "daily",
@@ -53405,7 +53405,7 @@
       {
         "name": "ConsumptionHistoryPerBranchV2",
         "kind": "model",
-        "description": "Typed representation of the `ConsumptionHistoryPerBranchV2` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53425,7 +53425,7 @@
       {
         "name": "ConsumptionHistoryPerBranchV2Response",
         "kind": "model",
-        "description": "Typed representation of the `ConsumptionHistoryPerBranchV2Response` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53437,7 +53437,7 @@
       {
         "name": "ConsumptionHistoryPerPeriod",
         "kind": "model",
-        "description": "Typed representation of the `ConsumptionHistoryPerPeriod` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53465,7 +53465,7 @@
       {
         "name": "ConsumptionHistoryPerPeriodV2",
         "kind": "model",
-        "description": "Typed representation of the `ConsumptionHistoryPerPeriodV2` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53493,7 +53493,7 @@
       {
         "name": "ConsumptionHistoryPerProject",
         "kind": "model",
-        "description": "Typed representation of the `ConsumptionHistoryPerProject` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53509,7 +53509,7 @@
       {
         "name": "ConsumptionHistoryPerProjectResponse",
         "kind": "model",
-        "description": "Typed representation of the `ConsumptionHistoryPerProjectResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53521,7 +53521,7 @@
       {
         "name": "ConsumptionHistoryPerProjectV2",
         "kind": "model",
-        "description": "Typed representation of the `ConsumptionHistoryPerProjectV2` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53537,7 +53537,7 @@
       {
         "name": "ConsumptionHistoryPerProjectV2Response",
         "kind": "model",
-        "description": "Typed representation of the `ConsumptionHistoryPerProjectV2Response` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53549,7 +53549,7 @@
       {
         "name": "ConsumptionHistoryPerTimeframe",
         "kind": "model",
-        "description": "Typed representation of the `ConsumptionHistoryPerTimeframe` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53593,7 +53593,7 @@
       {
         "name": "ConsumptionHistoryPerTimeframeV2",
         "kind": "model",
-        "description": "Typed representation of the `ConsumptionHistoryPerTimeframeV2` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53613,14 +53613,14 @@
       {
         "name": "ConsumptionHistoryQueryMetrics",
         "kind": "model",
-        "description": "Typed representation of the `ConsumptionHistoryQueryMetrics` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "ConsumptionMetricValue",
         "kind": "model",
-        "description": "Typed representation of the `ConsumptionMetricValue` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53636,7 +53636,7 @@
       {
         "name": "CreateBranchNeonAuthNewUserRequest",
         "kind": "model",
-        "description": "Typed representation of the `CreateBranchNeonAuthNewUserRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53652,14 +53652,14 @@
       {
         "name": "CreateBranchResponse",
         "kind": "model",
-        "description": "Typed representation of the `CreateBranchResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateCredentialRequest",
         "kind": "model",
-        "description": "Typed representation of the `CreateCredentialRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53668,7 +53668,7 @@
           },
           {
             "name": "scopes",
-            "description": "Required array value serialized in the `scopes` wire field."
+            "description": null
           },
           {
             "name": "principal_type",
@@ -53679,7 +53679,7 @@
       {
         "name": "CreateCredentialResponse",
         "kind": "model",
-        "description": "Typed representation of the `CreateCredentialResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53704,15 +53704,15 @@
           },
           {
             "name": "scopes",
-            "description": "Required array value serialized in the `scopes` wire field."
+            "description": null
           },
           {
             "name": "branch_id",
-            "description": "Required `string` value serialized in the `branch_id` wire field."
+            "description": null
           },
           {
             "name": "created_at",
-            "description": "Required `date-time`-formatted value serialized in the `created_at` wire field."
+            "description": null
           },
           {
             "name": "expires_at",
@@ -53723,14 +53723,14 @@
       {
         "name": "CreateProjectResponse",
         "kind": "model",
-        "description": "Typed representation of the `CreateProjectResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CredentialMeta",
         "kind": "model",
-        "description": "Typed representation of the `CredentialMeta` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53739,7 +53739,7 @@
           },
           {
             "name": "token_id_short",
-            "description": "Required `string` value serialized in the `token_id_short` wire field."
+            "description": null
           },
           {
             "name": "name",
@@ -53747,31 +53747,31 @@
           },
           {
             "name": "scopes",
-            "description": "Required array value serialized in the `scopes` wire field."
+            "description": null
           },
           {
             "name": "branch_id",
-            "description": "Optional `string` value serialized in the `branch_id` wire field."
+            "description": null
           },
           {
             "name": "principal_type",
-            "description": "Required `string` value serialized in the `principal_type` wire field."
+            "description": null
           },
           {
             "name": "function_id",
-            "description": "Optional `string` value serialized in the `function_id` wire field."
+            "description": null
           },
           {
             "name": "created_at",
-            "description": "Required `date-time`-formatted value serialized in the `created_at` wire field."
+            "description": null
           },
           {
             "name": "last_used_at",
-            "description": "Optional `date-time`-formatted value serialized in the `last_used_at` wire field."
+            "description": null
           },
           {
             "name": "revoked_at",
-            "description": "Optional `date-time`-formatted value serialized in the `revoked_at` wire field."
+            "description": null
           },
           {
             "name": "expires_at",
@@ -53814,7 +53814,7 @@
       {
         "name": "CurrentUserAuthAccount",
         "kind": "model",
-        "description": "Typed representation of the `CurrentUserAuthAccount` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53842,7 +53842,7 @@
       {
         "name": "CurrentUserInfoResponse",
         "kind": "model",
-        "description": "Typed representation of the `CurrentUserInfoResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53926,7 +53926,7 @@
       {
         "name": "CursorPaginationResponse",
         "kind": "model",
-        "description": "Typed representation of the `CursorPaginationResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53938,7 +53938,7 @@
       {
         "name": "CustomDomain",
         "kind": "model",
-        "description": "Typed representation of the `CustomDomain` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53978,7 +53978,7 @@
       {
         "name": "CustomDomainRegisterRequest",
         "kind": "model",
-        "description": "Typed representation of the `CustomDomainRegisterRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -53998,12 +53998,12 @@
       {
         "name": "CustomDomainsListResponse",
         "kind": "model",
-        "description": "Typed representation of the `CustomDomainsListResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "custom_domains",
-            "description": "Required array value serialized in the `custom_domains` wire field."
+            "description": null
           }
         ]
       },
@@ -54146,7 +54146,7 @@
       {
         "name": "Database",
         "kind": "model",
-        "description": "Typed representation of the `Database` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -54178,7 +54178,7 @@
       {
         "name": "DatabaseCreateRequest",
         "kind": "model",
-        "description": "Typed representation of the `DatabaseCreateRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -54190,14 +54190,14 @@
       {
         "name": "DatabaseOperations",
         "kind": "model",
-        "description": "Typed representation of the `DatabaseOperations` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "DatabaseResponse",
         "kind": "model",
-        "description": "Typed representation of the `DatabaseResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -54209,7 +54209,7 @@
       {
         "name": "DatabasesResponse",
         "kind": "model",
-        "description": "Typed representation of the `DatabasesResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -54221,7 +54221,7 @@
       {
         "name": "DatabaseUpdateRequest",
         "kind": "model",
-        "description": "Typed representation of the `DatabaseUpdateRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -54268,7 +54268,7 @@
       {
         "name": "EnableNeonAuthIntegrationRequest",
         "kind": "model",
-        "description": "Typed representation of the `EnableNeonAuthIntegrationRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -54284,7 +54284,7 @@
       {
         "name": "Endpoint",
         "kind": "model",
-        "description": "Typed representation of the `Endpoint` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -54396,7 +54396,7 @@
       {
         "name": "EndpointCreateRequest",
         "kind": "model",
-        "description": "Typed representation of the `EndpointCreateRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -54408,7 +54408,7 @@
       {
         "name": "EndpointOperations",
         "kind": "model",
-        "description": "Typed representation of the `EndpointOperations` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -54424,7 +54424,7 @@
       {
         "name": "EndpointResponse",
         "kind": "model",
-        "description": "Typed representation of the `EndpointResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -54456,7 +54456,7 @@
       {
         "name": "EndpointsOptionalResponse",
         "kind": "model",
-        "description": "Typed representation of the `EndpointsOptionalResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -54468,7 +54468,7 @@
       {
         "name": "EndpointsResponse",
         "kind": "model",
-        "description": "Typed representation of the `EndpointsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -54501,7 +54501,7 @@
       {
         "name": "EndpointUpdateRequest",
         "kind": "model",
-        "description": "Typed representation of the `EndpointUpdateRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -54513,14 +54513,14 @@
       {
         "name": "ErrorCode",
         "kind": "model",
-        "description": "Typed representation of the `ErrorCode` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "FunctionDeployRequest",
         "kind": "model",
-        "description": "Typed representation of the `FunctionDeployRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -54529,7 +54529,7 @@
           },
           {
             "name": "runtime",
-            "description": "Optional enumerated value serialized in the `runtime` wire field."
+            "description": null
           },
           {
             "name": "environment",
@@ -54568,7 +54568,7 @@
       {
         "name": "GeneralError",
         "kind": "model",
-        "description": "Typed representation of the `GeneralError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -54588,28 +54588,28 @@
       {
         "name": "GetBranchResponse",
         "kind": "model",
-        "description": "Typed representation of the `GetBranchResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetConsumptionHistoryPerBranchV2Response",
         "kind": "model",
-        "description": "Typed representation of the `GetConsumptionHistoryPerBranchV2Response` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetConsumptionHistoryPerProjectResponse",
         "kind": "model",
-        "description": "Typed representation of the `GetConsumptionHistoryPerProjectResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetConsumptionHistoryPerProjectV2Response",
         "kind": "model",
-        "description": "Typed representation of the `GetConsumptionHistoryPerProjectV2Response` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -54640,7 +54640,7 @@
       {
         "name": "GrantPermissionToProjectRequest",
         "kind": "model",
-        "description": "Typed representation of the `GrantPermissionToProjectRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -54667,7 +54667,7 @@
       {
         "name": "Invitation",
         "kind": "model",
-        "description": "Typed representation of the `Invitation` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -54699,7 +54699,7 @@
       {
         "name": "JWKS",
         "kind": "model",
-        "description": "Typed representation of the `JWKS` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -54743,14 +54743,14 @@
       {
         "name": "JWKSCreationOperation",
         "kind": "model",
-        "description": "Typed representation of the `JWKSCreationOperation` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "JWKSResponse",
         "kind": "model",
-        "description": "Typed representation of the `JWKSResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -54762,7 +54762,7 @@
       {
         "name": "LimitsUnsatisfiedResponse",
         "kind": "model",
-        "description": "Typed representation of the `LimitsUnsatisfiedResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -54774,7 +54774,7 @@
       {
         "name": "ListBranchResponse",
         "kind": "model",
-        "description": "Typed representation of the `ListBranchResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -54802,33 +54802,33 @@
       {
         "name": "ListCredentialsResponse",
         "kind": "model",
-        "description": "Typed representation of the `ListCredentialsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "credentials",
-            "description": "Required array value serialized in the `credentials` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListFunctionsCustomDomainsResponse",
         "kind": "model",
-        "description": "Typed representation of the `ListFunctionsCustomDomainsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "ListFunctionsResponse",
         "kind": "model",
-        "description": "Typed representation of the `ListFunctionsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "ListNeonAuthIntegrationsResponse",
         "kind": "model",
-        "description": "Typed representation of the `ListNeonAuthIntegrationsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -54840,7 +54840,7 @@
       {
         "name": "ListNeonAuthOAuthClientsResponse",
         "kind": "model",
-        "description": "Typed representation of the `ListNeonAuthOAuthClientsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -54852,7 +54852,7 @@
       {
         "name": "ListNeonAuthOauthProvidersResponse",
         "kind": "model",
-        "description": "Typed representation of the `ListNeonAuthOauthProvidersResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -54864,14 +54864,14 @@
       {
         "name": "ListOperationResponse",
         "kind": "model",
-        "description": "Typed representation of the `ListOperationResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "ListOrganizationsMembersResponse",
         "kind": "model",
-        "description": "Typed representation of the `ListOrganizationsMembersResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -54889,14 +54889,14 @@
       {
         "name": "ListProjectsResponse",
         "kind": "model",
-        "description": "Typed representation of the `ListProjectsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "ListSharedProjectsResponse",
         "kind": "model",
-        "description": "Typed representation of the `ListSharedProjectsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -54923,7 +54923,7 @@
       {
         "name": "MaskingRule",
         "kind": "model",
-        "description": "Typed representation of the `MaskingRule` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -54955,7 +54955,7 @@
       {
         "name": "MaskingRulesResponse",
         "kind": "model",
-        "description": "Typed representation of the `MaskingRulesResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -54967,7 +54967,7 @@
       {
         "name": "MaskingRulesUpdateRequest",
         "kind": "model",
-        "description": "Typed representation of the `MaskingRulesUpdateRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -54979,7 +54979,7 @@
       {
         "name": "Member",
         "kind": "model",
-        "description": "Typed representation of the `Member` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55020,7 +55020,7 @@
       {
         "name": "MemberUserInfo",
         "kind": "model",
-        "description": "Typed representation of the `MemberUserInfo` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55040,7 +55040,7 @@
       {
         "name": "MemberWithUser",
         "kind": "model",
-        "description": "Typed representation of the `MemberWithUser` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55056,7 +55056,7 @@
       {
         "name": "NeonAuthAddDomainToRedirectURIWhitelistRequest",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthAddDomainToRedirectURIWhitelistRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55072,7 +55072,7 @@
       {
         "name": "NeonAuthAddOAuthProviderRequest",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthAddOAuthProviderRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55096,7 +55096,7 @@
       {
         "name": "NeonAuthAllowLocalhostResponse",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthAllowLocalhostResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55108,7 +55108,7 @@
       {
         "name": "NeonAuthConfigResponse",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthConfigResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55120,7 +55120,7 @@
       {
         "name": "NeonAuthConfigUpdate",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthConfigUpdate` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55132,7 +55132,7 @@
       {
         "name": "NeonAuthCreateAuthProviderSDKKeysRequest",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthCreateAuthProviderSDKKeysRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55148,7 +55148,7 @@
       {
         "name": "NeonAuthCreateIntegrationRequest",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthCreateIntegrationRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55176,7 +55176,7 @@
       {
         "name": "NeonAuthCreateIntegrationResponse",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthCreateIntegrationResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55216,7 +55216,7 @@
       {
         "name": "NeonAuthCreateNewUserRequest",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthCreateNewUserRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55240,7 +55240,7 @@
       {
         "name": "NeonAuthCreateNewUserResponse",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthCreateNewUserResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55252,7 +55252,7 @@
       {
         "name": "NeonAuthDeleteDomainFromRedirectURIWhitelistItem",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthDeleteDomainFromRedirectURIWhitelistItem` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55264,7 +55264,7 @@
       {
         "name": "NeonAuthDeleteDomainFromRedirectURIWhitelistRequest",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthDeleteDomainFromRedirectURIWhitelistRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55280,7 +55280,7 @@
       {
         "name": "NeonAuthEmailAndPasswordConfig",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthEmailAndPasswordConfig` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55316,7 +55316,7 @@
       {
         "name": "NeonAuthEmailAndPasswordConfigUpdate",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthEmailAndPasswordConfigUpdate` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55352,14 +55352,14 @@
       {
         "name": "NeonAuthEmailServerConfig",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthEmailServerConfig` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "NeonAuthEmailServerConfigResponse",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthEmailServerConfigResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -55376,7 +55376,7 @@
       {
         "name": "NeonAuthIntegration",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthIntegration` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55424,7 +55424,7 @@
       {
         "name": "NeonAuthMagicLinkConfig",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthMagicLinkConfig` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55444,7 +55444,7 @@
       {
         "name": "NeonAuthMagicLinkConfigUpdate",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthMagicLinkConfigUpdate` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55464,7 +55464,7 @@
       {
         "name": "NeonAuthOAuthClient",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthOAuthClient` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55504,14 +55504,14 @@
       {
         "name": "NeonAuthOAuthClientCreated",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthOAuthClientCreated` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "NeonAuthOAuthClientCreateRequest",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthOAuthClientCreateRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55539,7 +55539,7 @@
       {
         "name": "NeonAuthOAuthClientSecret",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthOAuthClientSecret` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55593,7 +55593,7 @@
       {
         "name": "NeonAuthOauthProvider",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthOauthProvider` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55617,7 +55617,7 @@
       {
         "name": "NeonAuthOAuthProviderConfig",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthOAuthProviderConfig` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55645,7 +55645,7 @@
       {
         "name": "NeonAuthOAuthProviderConfigUpdate",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthOAuthProviderConfigUpdate` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55673,7 +55673,7 @@
       {
         "name": "NeonAuthOauthProviderId",
         "kind": "enum",
-        "description": "Typed representation of the `NeonAuthOauthProviderId` API schema.",
+        "description": null,
         "values": [
           "google",
           "github",
@@ -55685,7 +55685,7 @@
       {
         "name": "NeonAuthOAuthProviderMcp",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthOAuthProviderMcp` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55701,7 +55701,7 @@
       {
         "name": "NeonAuthOAuthProviderMcpUpdate",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthOAuthProviderMcpUpdate` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55717,7 +55717,7 @@
       {
         "name": "NeonAuthOAuthProviderResource",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthOAuthProviderResource` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55729,7 +55729,7 @@
       {
         "name": "NeonAuthOauthProviderType",
         "kind": "enum",
-        "description": "Typed representation of the `NeonAuthOauthProviderType` API schema.",
+        "description": null,
         "values": [
           "standard",
           "shared"
@@ -55739,7 +55739,7 @@
       {
         "name": "NeonAuthOrganizationConfig",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthOrganizationConfig` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55767,7 +55767,7 @@
       {
         "name": "NeonAuthOrganizationConfigUpdate",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthOrganizationConfigUpdate` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55795,7 +55795,7 @@
       {
         "name": "NeonAuthPhoneNumberConfig",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthPhoneNumberConfig` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55811,7 +55811,7 @@
       {
         "name": "NeonAuthPhoneNumberConfigUpdate",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthPhoneNumberConfigUpdate` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55867,7 +55867,7 @@
       {
         "name": "NeonAuthProviderProjectOwnedBy",
         "kind": "enum",
-        "description": "Typed representation of the `NeonAuthProviderProjectOwnedBy` API schema.",
+        "description": null,
         "values": [
           "user",
           "neon"
@@ -55877,7 +55877,7 @@
       {
         "name": "NeonAuthProviderProjectTransferStatus",
         "kind": "enum",
-        "description": "Typed representation of the `NeonAuthProviderProjectTransferStatus` API schema.",
+        "description": null,
         "values": [
           "initiated",
           "finished"
@@ -55887,7 +55887,7 @@
       {
         "name": "NeonAuthRedirectURIWhitelistDomain",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthRedirectURIWhitelistDomain` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55903,7 +55903,7 @@
       {
         "name": "NeonAuthRedirectURIWhitelistResponse",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthRedirectURIWhitelistResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55926,7 +55926,7 @@
       {
         "name": "NeonAuthTransferAuthProviderProjectRequest",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthTransferAuthProviderProjectRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55942,7 +55942,7 @@
       {
         "name": "NeonAuthTransferAuthProviderProjectResponse",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthTransferAuthProviderProjectResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55954,7 +55954,7 @@
       {
         "name": "NeonAuthUpdateOAuthProviderRequest",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthUpdateOAuthProviderRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55974,7 +55974,7 @@
       {
         "name": "NeonAuthWebhookConfig",
         "kind": "model",
-        "description": "Typed representation of the `NeonAuthWebhookConfig` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -55998,7 +55998,7 @@
       {
         "name": "NeonFunction",
         "kind": "model",
-        "description": "Typed representation of the `NeonFunction` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -56027,14 +56027,14 @@
           },
           {
             "name": "created_at",
-            "description": "Required `string` value serialized in the `created_at` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "NeonFunctionDeployment",
         "kind": "model",
-        "description": "Typed representation of the `NeonFunctionDeployment` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -56047,15 +56047,15 @@
           },
           {
             "name": "memory_mib",
-            "description": "Required `int32`-formatted value serialized in the `memory_mib` wire field."
+            "description": null
           },
           {
             "name": "runtime",
-            "description": "Required `string` value serialized in the `runtime` wire field."
+            "description": null
           },
           {
             "name": "created_at",
-            "description": "Required `string` value serialized in the `created_at` wire field."
+            "description": null
           },
           {
             "name": "environment",
@@ -56070,43 +56070,43 @@
       {
         "name": "NeonFunctionDeploymentResponse",
         "kind": "model",
-        "description": "Typed representation of the `NeonFunctionDeploymentResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "deployment",
-            "description": "Required object value serialized in the `deployment` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "NeonFunctionResponse",
         "kind": "model",
-        "description": "Typed representation of the `NeonFunctionResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "function",
-            "description": "Required object value serialized in the `function` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "NeonFunctionsListResponse",
         "kind": "model",
-        "description": "Typed representation of the `NeonFunctionsListResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "functions",
-            "description": "Required array value serialized in the `functions` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "NeonFunctionUpdateRequest",
         "kind": "model",
-        "description": "Typed representation of the `NeonFunctionUpdateRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -56218,7 +56218,7 @@
       {
         "name": "OperationResponse",
         "kind": "model",
-        "description": "Typed representation of the `OperationResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -56230,12 +56230,12 @@
       {
         "name": "OperationsResponse",
         "kind": "model",
-        "description": "Typed representation of the `OperationsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "operations",
-            "description": "Required array value serialized in the `operations` wire field."
+            "description": null
           }
         ]
       },
@@ -56258,7 +56258,7 @@
       {
         "name": "Organization",
         "kind": "model",
-        "description": "Typed representation of the `Organization` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -56302,7 +56302,7 @@
       {
         "name": "OrganizationInvitationsResponse",
         "kind": "model",
-        "description": "Typed representation of the `OrganizationInvitationsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -56314,7 +56314,7 @@
       {
         "name": "OrganizationInviteCreateRequest",
         "kind": "model",
-        "description": "Typed representation of the `OrganizationInviteCreateRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -56330,7 +56330,7 @@
       {
         "name": "OrganizationInvitesCreateRequest",
         "kind": "model",
-        "description": "Typed representation of the `OrganizationInvitesCreateRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -56342,7 +56342,7 @@
       {
         "name": "OrganizationMembersResponse",
         "kind": "model",
-        "description": "Typed representation of the `OrganizationMembersResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -56354,7 +56354,7 @@
       {
         "name": "OrganizationMemberUpdateRequest",
         "kind": "model",
-        "description": "Typed representation of the `OrganizationMemberUpdateRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -56366,7 +56366,7 @@
       {
         "name": "OrganizationsResponse",
         "kind": "model",
-        "description": "Typed representation of the `OrganizationsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -56378,28 +56378,28 @@
       {
         "name": "OrgApiKeyCreateRequest",
         "kind": "model",
-        "description": "Typed representation of the `OrgApiKeyCreateRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "OrgApiKeyCreateResponse",
         "kind": "model",
-        "description": "Typed representation of the `OrgApiKeyCreateResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "OrgApiKeyRevokeResponse",
         "kind": "model",
-        "description": "Typed representation of the `OrgApiKeyRevokeResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "OrgApiKeysListResponseItem",
         "kind": "model",
-        "description": "Typed representation of the `OrgApiKeysListResponseItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -56418,7 +56418,7 @@
       {
         "name": "PaginationResponse",
         "kind": "model",
-        "description": "Typed representation of the `PaginationResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -56430,7 +56430,7 @@
       {
         "name": "PaymentSource",
         "kind": "model",
-        "description": "Typed representation of the `PaymentSource` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -56446,7 +56446,7 @@
       {
         "name": "PaymentSourceBankCard",
         "kind": "model",
-        "description": "Typed representation of the `PaymentSourceBankCard` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -56491,7 +56491,7 @@
       {
         "name": "PlanDetails",
         "kind": "model",
-        "description": "Typed representation of the `PlanDetails` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -56507,16 +56507,16 @@
       {
         "name": "PlanVersion",
         "kind": "model",
-        "description": "Typed representation of the `PlanVersion` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "major",
-            "description": "Required `integer` value serialized in the `major` wire field."
+            "description": null
           },
           {
             "name": "minor",
-            "description": "Required `integer` value serialized in the `minor` wire field."
+            "description": null
           }
         ]
       },
@@ -56559,7 +56559,7 @@
       {
         "name": "PresignResponse",
         "kind": "model",
-        "description": "Typed representation of the `PresignResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -56583,7 +56583,7 @@
       {
         "name": "Project",
         "kind": "model",
-        "description": "Typed representation of the `Project` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -56720,14 +56720,14 @@
           },
           {
             "name": "effective_project_permission",
-            "description": "Optional `string` value serialized in the `effective_project_permission` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ProjectAuditLogLevel",
         "kind": "enum",
-        "description": "Typed representation of the `ProjectAuditLogLevel` API schema.",
+        "description": null,
         "values": [
           "base",
           "extended",
@@ -56745,7 +56745,7 @@
       {
         "name": "ProjectBranchLogFieldsResponse",
         "kind": "model",
-        "description": "Typed representation of the `ProjectBranchLogFieldsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -56757,12 +56757,12 @@
       {
         "name": "ProjectBranchLogFieldValuesResponse",
         "kind": "model",
-        "description": "Typed representation of the `ProjectBranchLogFieldValuesResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "values",
-            "description": "Required array value serialized in the `values` wire field."
+            "description": null
           },
           {
             "name": "is_truncated",
@@ -56773,7 +56773,7 @@
       {
         "name": "ProjectBranchLogRecord",
         "kind": "model",
-        "description": "Typed representation of the `ProjectBranchLogRecord` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -56839,16 +56839,16 @@
       {
         "name": "ProjectBranchLogsInvalidQuery",
         "kind": "model",
-        "description": "Typed representation of the `ProjectBranchLogsInvalidQuery` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "code",
-            "description": "Required `string` value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           },
           {
             "name": "reason",
@@ -56859,16 +56859,16 @@
       {
         "name": "ProjectBranchLogsNotAvailable",
         "kind": "model",
-        "description": "Typed representation of the `ProjectBranchLogsNotAvailable` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "code",
-            "description": "Required `string` value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           },
           {
             "name": "reason",
@@ -56890,7 +56890,7 @@
       {
         "name": "ProjectBranchLogsQueryRequest",
         "kind": "model",
-        "description": "Typed representation of the `ProjectBranchLogsQueryRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -56954,12 +56954,12 @@
       {
         "name": "ProjectBranchLogsQueryResponse",
         "kind": "model",
-        "description": "Typed representation of the `ProjectBranchLogsQueryResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "logs",
-            "description": "Required array value serialized in the `logs` wire field."
+            "description": null
           },
           {
             "name": "next_cursor",
@@ -56974,7 +56974,7 @@
       {
         "name": "ProjectCreateRequest",
         "kind": "model",
-        "description": "Typed representation of the `ProjectCreateRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -57115,14 +57115,14 @@
           },
           {
             "name": "effective_project_permission",
-            "description": "Optional `string` value serialized in the `effective_project_permission` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ProjectMember",
         "kind": "model",
-        "description": "Typed representation of the `ProjectMember` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -57195,20 +57195,20 @@
       {
         "name": "ProjectMemberRoleResponse",
         "kind": "model",
-        "description": "Typed representation of the `ProjectMemberRoleResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "project_id",
-            "description": "Required `string` value serialized in the `project_id` wire field."
+            "description": null
           },
           {
             "name": "member_id",
-            "description": "Required `uuid`-formatted value serialized in the `member_id` wire field."
+            "description": null
           },
           {
             "name": "user_id",
-            "description": "Required `uuid`-formatted value serialized in the `user_id` wire field."
+            "description": null
           },
           {
             "name": "email",
@@ -57251,12 +57251,12 @@
       {
         "name": "ProjectMembers",
         "kind": "model",
-        "description": "Typed representation of the `ProjectMembers` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "project_members",
-            "description": "Required array value serialized in the `project_members` wire field."
+            "description": null
           },
           {
             "name": "pagination",
@@ -57267,7 +57267,7 @@
       {
         "name": "ProjectOwnerData",
         "kind": "model",
-        "description": "Typed representation of the `ProjectOwnerData` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -57291,7 +57291,7 @@
       {
         "name": "ProjectPermission",
         "kind": "model",
-        "description": "Typed representation of the `ProjectPermission` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -57326,12 +57326,12 @@
       {
         "name": "ProjectPermissions",
         "kind": "model",
-        "description": "Typed representation of the `ProjectPermissions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "project_permissions",
-            "description": "Required array value serialized in the `project_permissions` wire field."
+            "description": null
           }
         ]
       },
@@ -57366,14 +57366,14 @@
       {
         "name": "ProjectRecoverResponse",
         "kind": "model",
-        "description": "Typed representation of the `ProjectRecoverResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "ProjectResponse",
         "kind": "model",
-        "description": "Typed representation of the `ProjectResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -57408,7 +57408,7 @@
       {
         "name": "ProjectSettingsData",
         "kind": "model",
-        "description": "Typed representation of the `ProjectSettingsData` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -57464,7 +57464,7 @@
       {
         "name": "ProjectsResponse",
         "kind": "model",
-        "description": "Typed representation of the `ProjectsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -57480,7 +57480,7 @@
       {
         "name": "ProjectsWithIntegrationResponse",
         "kind": "model",
-        "description": "Typed representation of the `ProjectsWithIntegrationResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -57492,7 +57492,7 @@
       {
         "name": "ProjectTransferRequestResponse",
         "kind": "model",
-        "description": "Typed representation of the `ProjectTransferRequestResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -57516,26 +57516,26 @@
       {
         "name": "ProjectUpdateRequest",
         "kind": "model",
-        "description": "Typed representation of the `ProjectUpdateRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "project",
-            "description": "Required object value serialized in the `project` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "Provisioner",
         "kind": "model",
-        "description": "Typed representation of the `Provisioner` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "Realtime",
         "kind": "model",
-        "description": "Typed representation of the `Realtime` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -57548,22 +57548,22 @@
           },
           {
             "name": "invocation_url",
-            "description": "Optional `string` value serialized in the `invocation_url` wire field."
+            "description": null
           },
           {
             "name": "revision",
-            "description": "Optional `int32`-formatted value serialized in the `revision` wire field."
+            "description": null
           },
           {
             "name": "allowed_origins",
-            "description": "Optional array value serialized in the `allowed_origins` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "RealtimeOptions",
         "kind": "model",
-        "description": "Typed representation of the `RealtimeOptions` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -57575,7 +57575,7 @@
       {
         "name": "RealtimeSecret",
         "kind": "model",
-        "description": "Typed representation of the `RealtimeSecret` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -57591,7 +57591,7 @@
       {
         "name": "RegionResponse",
         "kind": "model",
-        "description": "Typed representation of the `RegionResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -57619,14 +57619,14 @@
       {
         "name": "RestoreSnapshotResponse",
         "kind": "model",
-        "description": "Typed representation of the `RestoreSnapshotResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "Role",
         "kind": "model",
-        "description": "Typed representation of the `Role` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -57662,7 +57662,7 @@
       {
         "name": "RoleCreateRequest",
         "kind": "model",
-        "description": "Typed representation of the `RoleCreateRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -57674,14 +57674,14 @@
       {
         "name": "RoleOperations",
         "kind": "model",
-        "description": "Typed representation of the `RoleOperations` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "RolePasswordResponse",
         "kind": "model",
-        "description": "Typed representation of the `RolePasswordResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -57693,7 +57693,7 @@
       {
         "name": "RoleResponse",
         "kind": "model",
-        "description": "Typed representation of the `RoleResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -57705,7 +57705,7 @@
       {
         "name": "RolesResponse",
         "kind": "model",
-        "description": "Typed representation of the `RolesResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -57742,11 +57742,11 @@
           },
           {
             "name": "scopes",
-            "description": "Required array value serialized in the `scopes` wire field."
+            "description": null
           },
           {
             "name": "branch_id",
-            "description": "Required `string` value serialized in the `branch_id` wire field."
+            "description": null
           },
           {
             "name": "principal_type",
@@ -57794,7 +57794,7 @@
           },
           {
             "name": "enabled",
-            "description": "Required `boolean` value serialized in the `enabled` wire field."
+            "description": null
           },
           {
             "name": "version",
@@ -57813,7 +57813,7 @@
       {
         "name": "ScheduleTriggerCreateRequest",
         "kind": "model",
-        "description": "Typed representation of the `ScheduleTriggerCreateRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -57845,7 +57845,7 @@
       {
         "name": "ScheduleTriggerUpdateRequest",
         "kind": "model",
-        "description": "Typed representation of the `ScheduleTriggerUpdateRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -57858,11 +57858,11 @@
           },
           {
             "name": "name",
-            "description": "Optional `string` value serialized in the `name` wire field."
+            "description": null
           },
           {
             "name": "function_path",
-            "description": "Optional `string` value serialized in the `function_path` wire field."
+            "description": null
           },
           {
             "name": "schedule",
@@ -57889,7 +57889,7 @@
       {
         "name": "SendNeonAuthTestEmailRequest",
         "kind": "model",
-        "description": "Typed representation of the `SendNeonAuthTestEmailRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -57925,7 +57925,7 @@
       {
         "name": "SendNeonAuthTestEmailResponse",
         "kind": "model",
-        "description": "Typed representation of the `SendNeonAuthTestEmailResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -57941,7 +57941,7 @@
       {
         "name": "SetProjectMemberRoleRequest",
         "kind": "model",
-        "description": "Typed representation of the `SetProjectMemberRoleRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -57953,7 +57953,7 @@
       {
         "name": "SharedEmailServer",
         "kind": "model",
-        "description": "Typed representation of the `SharedEmailServer` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -57966,14 +57966,14 @@
           },
           {
             "name": "type",
-            "description": "Optional enumerated value serialized in the `type` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "Snapshot",
         "kind": "model",
-        "description": "Typed representation of the `Snapshot` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -58021,7 +58021,7 @@
       {
         "name": "SnapshotUpdateRequest",
         "kind": "model",
-        "description": "Typed representation of the `SnapshotUpdateRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -58033,7 +58033,7 @@
       {
         "name": "SpendingLimitResponse",
         "kind": "model",
-        "description": "Typed representation of the `SpendingLimitResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -58045,7 +58045,7 @@
       {
         "name": "SpendingLimitUpdateRequest",
         "kind": "model",
-        "description": "Typed representation of the `SpendingLimitUpdateRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -58057,7 +58057,7 @@
       {
         "name": "StandardEmailServer",
         "kind": "model",
-        "description": "Typed representation of the `StandardEmailServer` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -58086,14 +58086,14 @@
           },
           {
             "name": "type",
-            "description": "Optional enumerated value serialized in the `type` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "StandardEmailServerResponse",
         "kind": "model",
-        "description": "Typed representation of the `StandardEmailServerResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -58122,7 +58122,7 @@
           },
           {
             "name": "type",
-            "description": "Optional enumerated value serialized in the `type` wire field."
+            "description": null
           }
         ]
       },
@@ -58158,7 +58158,7 @@
           },
           {
             "name": "enabled",
-            "description": "Required `boolean` value serialized in the `enabled` wire field."
+            "description": null
           },
           {
             "name": "version",
@@ -58173,7 +58173,7 @@
       {
         "name": "StorageObjectCreatedTriggerCreateRequest",
         "kind": "model",
-        "description": "Typed representation of the `StorageObjectCreatedTriggerCreateRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -58205,7 +58205,7 @@
       {
         "name": "StorageObjectCreatedTriggerUpdateRequest",
         "kind": "model",
-        "description": "Typed representation of the `StorageObjectCreatedTriggerUpdateRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -58218,11 +58218,11 @@
           },
           {
             "name": "name",
-            "description": "Optional `string` value serialized in the `name` wire field."
+            "description": null
           },
           {
             "name": "function_path",
-            "description": "Optional `string` value serialized in the `function_path` wire field."
+            "description": null
           },
           {
             "name": "storage_object_created",
@@ -58244,7 +58244,7 @@
       {
         "name": "TransferProjectsToOrganizationRequest",
         "kind": "model",
-        "description": "Typed representation of the `TransferProjectsToOrganizationRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -58281,7 +58281,7 @@
       {
         "name": "TriggerResponse",
         "kind": "model",
-        "description": "Typed representation of the `TriggerResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -58293,12 +58293,12 @@
       {
         "name": "TriggersListResponse",
         "kind": "model",
-        "description": "Typed representation of the `TriggersListResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "triggers",
-            "description": "Required array value serialized in the `triggers` wire field."
+            "description": null
           }
         ]
       },
@@ -58312,7 +58312,7 @@
       {
         "name": "UpdateNeonAuthAllowLocalhostRequest",
         "kind": "model",
-        "description": "Typed representation of the `UpdateNeonAuthAllowLocalhostRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -58324,7 +58324,7 @@
       {
         "name": "UpdateNeonAuthUserRoleRequest",
         "kind": "model",
-        "description": "Typed representation of the `UpdateNeonAuthUserRoleRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -58336,7 +58336,7 @@
       {
         "name": "UpdateNeonAuthUserRoleResponse",
         "kind": "model",
-        "description": "Typed representation of the `UpdateNeonAuthUserRoleResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -58348,14 +58348,14 @@
       {
         "name": "UpdateProjectResponse",
         "kind": "model",
-        "description": "Typed representation of the `UpdateProjectResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "VPCEndpoint",
         "kind": "model",
-        "description": "Typed representation of the `VPCEndpoint` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -58371,7 +58371,7 @@
       {
         "name": "VPCEndpointAssignment",
         "kind": "model",
-        "description": "Typed representation of the `VPCEndpointAssignment` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -58383,7 +58383,7 @@
       {
         "name": "VPCEndpointDetails",
         "kind": "model",
-        "description": "Typed representation of the `VPCEndpointDetails` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -58411,7 +58411,7 @@
       {
         "name": "VPCEndpointsResponse",
         "kind": "model",
-        "description": "Typed representation of the `VPCEndpointsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -58423,7 +58423,7 @@
       {
         "name": "VPCEndpointsWithRegionResponse",
         "kind": "model",
-        "description": "Typed representation of the `VPCEndpointsWithRegionResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -58435,7 +58435,7 @@
       {
         "name": "VPCEndpointWithRegion",
         "kind": "model",
-        "description": "Typed representation of the `VPCEndpointWithRegion` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       }

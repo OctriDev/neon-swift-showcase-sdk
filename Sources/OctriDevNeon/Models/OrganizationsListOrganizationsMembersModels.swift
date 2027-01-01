@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Organizations domain models
-
-/// Typed representation of the `MemberUserInfo` API schema.
-public struct MemberUserInfo: Codable {
+public struct MemberUserInfo: Codable, Sendable {
     /// Email address of the organization member's user account.
     public var email: String
     /// Whether the member has MFA (TOTP) enabled
@@ -47,8 +44,7 @@ extension MemberUserInfo {
     }
 }
 
-/// Typed representation of the `ListOrganizationsMembersResponse` API schema.
-public struct ListOrganizationsMembersResponse: Codable, SdkResource {
+public struct ListOrganizationsMembersResponse: Codable, Sendable, SdkResource {
     /// Members of the organization, each combining membership details (role, status) with the associated user's
     /// identity.
     public var members: [MemberWithUser]
@@ -78,8 +74,7 @@ extension ListOrganizationsMembersResponse {
     }
 }
 
-/// Typed representation of the `OrganizationMembersResponse` API schema.
-public struct OrganizationMembersResponse: Codable {
+public struct OrganizationMembersResponse: Codable, Sendable {
     /// Members of the organization, each combining membership details (role, status) with the associated user's
     /// identity.
     public var members: [MemberWithUser]
@@ -100,8 +95,7 @@ extension OrganizationMembersResponse {
     }
 }
 
-/// Typed representation of the `MemberWithUser` API schema.
-public struct MemberWithUser: Codable {
+public struct MemberWithUser: Codable, Sendable {
     /// Membership record for the user in the organization.
     public var member: Member
     /// Profile information for the organization member.

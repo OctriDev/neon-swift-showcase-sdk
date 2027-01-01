@@ -41,7 +41,6 @@ extension FunctionsMethods {
     ///     CLI bundles source into this layout by default; `neon function deploy
     ///     --no-bundle` packages a prebuilt directory or an entry file named
     ///     `index.mjs` or `index.js`.
-    ///   - runtime: Optional enumerated value serialized in the `runtime` wire field.
     ///   - environment: Optional JSON object (a string-to-string map) of environment
     ///     variables for the deployment, e.g. {"KEY":"VALUE"}. Carried as a
     ///     JSON-encoded string because multipart form data does not support typed

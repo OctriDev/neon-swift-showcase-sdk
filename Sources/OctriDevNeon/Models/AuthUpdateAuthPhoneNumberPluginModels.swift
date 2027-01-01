@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Auth domain models
-
-/// Typed representation of the `NeonAuthPhoneNumberConfigUpdate` API schema.
-public struct NeonAuthPhoneNumberConfigUpdate: Codable {
+public struct NeonAuthPhoneNumberConfigUpdate: Codable, Sendable {
     /// Whether the phone number plugin is enabled.
     public var enabled: Bool?
     /// Time in seconds before the OTP expires

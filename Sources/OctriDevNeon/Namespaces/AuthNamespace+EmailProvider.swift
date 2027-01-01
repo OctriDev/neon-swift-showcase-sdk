@@ -8,11 +8,11 @@ import Foundation
 #endif
 
 extension AuthNamespace {
-/// Sends a test email using the branch's already-saved custom SMTP configuration. Only the `recipient_email` is
-/// provided — the stored SMTP settings and password are used server-side, so the caller does not need to re-supply (or
-/// be able to read) the password. This avoids the GET response's masked password being sent back, which would fail SMTP
-/// authentication. Requires a configured custom SMTP provider on a Better Auth integration. A shared provider, a
-/// missing configuration, or a non-Better-Auth integration is rejected.
+    /// Sends a test email using the branch's already-saved custom SMTP configuration. Only the `recipient_email` is
+    /// provided — the stored SMTP settings and password are used server-side, so the caller does not need to re-supply
+    /// (or be able to read) the password. This avoids the GET response's masked password being sent back, which would
+    /// fail SMTP authentication. Requires a configured custom SMTP provider on a Better Auth integration. A shared
+    /// provider, a missing configuration, or a non-Better-Auth integration is rejected.
     public func sendEmailProviderTest(
         projectId: String,
         branchId: String,
@@ -28,8 +28,8 @@ extension AuthNamespace {
         )
     }
 
-/// Retrieves the email provider configuration for the specified branch's Neon Auth integration, including the provider
-/// type and server settings.
+    /// Retrieves the email provider configuration for the specified branch's Neon Auth integration, including the
+    /// provider type and server settings.
     public func getEmailProvider(
         projectId: String,
         branchId: String,
@@ -43,9 +43,10 @@ extension AuthNamespace {
         )
     }
 
-/// Updates the email provider configuration for a branch's Neon Auth integration. Use the `standard` fields to
-/// configure SMTP settings and the sender identity; Better Auth integrations merge omitted fields, while Legacy Stack
-/// Auth integrations require all six standard fields on each update. Returns the updated email provider configuration.
+    /// Updates the email provider configuration for a branch's Neon Auth integration. Use the `standard` fields to
+    /// configure SMTP settings and the sender identity; Better Auth integrations merge omitted fields, while Legacy
+    /// Stack Auth integrations require all six standard fields on each update. Returns the updated email provider
+    /// configuration.
     ///
     /// Updates the email provider configuration for the specified branch's Neon Auth integration. The email provider
     /// handles transactional messages such as verification emails and password reset links. Partial `standard` updates

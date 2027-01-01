@@ -21,7 +21,6 @@ extension CredentialsMethods {
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
-    ///   - scopes: Required array value serialized in the `scopes` wire field.
     ///   - principalType: Principal type for the credential. Only `user` is
     ///     customer-managed and accepted here. `function` and `system` credentials are
     ///     platform-internal (e.g. function-serve auto-mint, presign signer) and are
@@ -61,6 +60,40 @@ extension CredentialsMethods {
             body: requestBody,
             decoder: .json,
             operationId: "createCredential",
+            options: requestOptions,
+            errors: ["default": GeneralError.self]
+        )
+        return responseEnvelope.sdkResource()
+    }
+
+    /// Returns metadata for customer-issued credentials on the branch. Secrets are never included. **Note**: This
+    /// endpoint is currently in Beta.
+    ///
+    /// - Parameters:
+    ///   - projectId: The Neon project ID
+    ///   - branchId: The Neon branch ID
+    public static func listCredentials(
+        config: ClientConfig,
+        projectId: String,
+        branchId: String,
+        requestOptions: RequestOptions? = nil
+    ) async throws -> ListCredentialsResponse {
+        try sdkValidatePattern("project_id", projectId, #"^[a-z0-9-]{1,60}$"#)
+
+        try sdkValidatePattern("branch_id", branchId, #"^[a-z0-9-]{1,60}$"#)
+
+        let responseEnvelope: SdkResponse<ListCredentialsResponse> = try await sdkRequest(
+            "GET",
+            [
+                "/projects/",
+                sdkPathParameter("project_id", projectId),
+                "/branches/",
+                sdkPathParameter("branch_id", branchId),
+                "/credentials"
+            ].joined(),
+            config: config,
+            decoder: .json,
+            operationId: "listCredentials",
             options: requestOptions,
             errors: ["default": GeneralError.self]
         )

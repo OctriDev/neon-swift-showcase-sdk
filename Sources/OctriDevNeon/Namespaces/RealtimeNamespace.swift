@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class RealtimeNamespace {
+public final class RealtimeNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Retrieves whether Realtime is enabled for the branch, whether a change is still being applied, and, once
-/// provisioned, its invocation URL and allowed origins. The shared secret is returned by `GET
-/// /projects/{project_id}/branches/{branch_id}/realtime/secret`.
+    /// Retrieves whether Realtime is enabled for the branch, whether a change is still being applied, and, once
+    /// provisioned, its invocation URL and allowed origins. The shared secret is returned by `GET
+    /// /projects/{project_id}/branches/{branch_id}/realtime/secret`.
     public func get(
         projectId: String,
         branchId: String,
@@ -29,8 +29,8 @@ public class RealtimeNamespace {
         )
     }
 
-/// Enables Realtime for the branch, or applies new options to an enabled branch. Provisioning is asynchronous; poll the
-/// Realtime state until it is no longer pending.
+    /// Enables Realtime for the branch, or applies new options to an enabled branch. Provisioning is asynchronous; poll
+    /// the Realtime state until it is no longer pending.
     @discardableResult
     public func enable(
         projectId: String,
@@ -47,7 +47,7 @@ public class RealtimeNamespace {
         )
     }
 
-/// Disables Realtime for the branch and discards its shared secret. Deprovisioning is asynchronous.
+    /// Disables Realtime for the branch and discards its shared secret. Deprovisioning is asynchronous.
     @discardableResult
     public func disable(
         projectId: String,
@@ -62,9 +62,9 @@ public class RealtimeNamespace {
         )
     }
 
-/// Retrieves the secret the application backend issues Realtime tokens with. Requires permission to read the project's
-/// credentials. Returns 404 while Realtime is disabled or before the secret is provisioned. After a rotation, this
-/// returns the previous secret until `pending` is false.
+    /// Retrieves the secret the application backend issues Realtime tokens with. Requires permission to read the
+    /// project's credentials. Returns 404 while Realtime is disabled or before the secret is provisioned. After a
+    /// rotation, this returns the previous secret until `pending` is false.
     public func getSecret(
         projectId: String,
         branchId: String,
@@ -78,9 +78,9 @@ public class RealtimeNamespace {
         )
     }
 
-/// Replaces the branch's Realtime shared secret. Rotation is asynchronous: once the Realtime state is no longer
-/// pending, the previous secret stops working and `GET /projects/{project_id}/branches/{branch_id}/realtime/secret`
-/// returns the new one.
+    /// Replaces the branch's Realtime shared secret. Rotation is asynchronous: once the Realtime state is no longer
+    /// pending, the previous secret stops working and `GET /projects/{project_id}/branches/{branch_id}/realtime/secret`
+    /// returns the new one.
     @discardableResult
     public func rotateSecret(
         projectId: String,

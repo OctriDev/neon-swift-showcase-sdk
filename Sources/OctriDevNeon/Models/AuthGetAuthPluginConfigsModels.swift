@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Auth domain models
-
 /// Aggregated plugin configurations for Neon Auth
-public struct NeonAuthPluginConfigs: Codable, SdkResource {
+public struct NeonAuthPluginConfigs: Codable, Sendable, SdkResource {
     /// Configuration for the Neon Auth organization plugin, which enables user organizations within the
     /// authentication system. This is distinct from a Neon platform organization.
     public var organization: NeonAuthOrganizationConfig?

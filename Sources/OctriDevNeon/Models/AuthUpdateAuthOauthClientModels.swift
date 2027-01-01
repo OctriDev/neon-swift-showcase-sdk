@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Auth domain models
-
 /// At least one field must be provided.
-public struct NeonAuthOAuthClientUpdateRequest: Codable {
+public struct NeonAuthOAuthClientUpdateRequest: Codable, Sendable {
     /// Display name of the client.
     public var name: String?
     /// Redirect URIs the client may use. When provided, replaces the stored list.

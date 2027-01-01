@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct GetProjectAdvisorSecurityIssuesResponse: Codable {
+public struct GetProjectAdvisorSecurityIssuesResponse: Codable, Sendable {
     public var issues: [AdvisorIssue]
 
     enum CodingKeys: String, CodingKey {

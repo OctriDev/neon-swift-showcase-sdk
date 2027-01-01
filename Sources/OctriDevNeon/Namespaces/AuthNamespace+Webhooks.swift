@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension AuthNamespace {
-/// Returns the webhook configuration for the specified branch's Neon Auth integration, including the endpoint URL and
-/// the events that trigger it.
+    /// Returns the webhook configuration for the specified branch's Neon Auth integration, including the endpoint URL
+    /// and the events that trigger it.
     public func getWebhookConfig(
         projectId: String,
         branchId: String,
@@ -23,8 +23,8 @@ extension AuthNamespace {
         )
     }
 
-/// Updates the webhook configuration for the specified branch's Neon Auth integration. Webhooks notify an external
-/// endpoint when auth events occur, such as user creation or sign-in.
+    /// Updates the webhook configuration for the specified branch's Neon Auth integration. Webhooks notify an external
+    /// endpoint when auth events occur, such as user creation or sign-in.
     public func updateWebhookConfig(
         projectId: String,
         branchId: String,

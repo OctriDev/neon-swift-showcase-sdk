@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Branch domain models
-
-/// Typed representation of the `BranchSchemaResponse` API schema.
-public struct BranchSchemaResponse: Codable, SdkResource {
+public struct BranchSchemaResponse: Codable, Sendable, SdkResource {
     /// Branch schema expressed as SQL DDL statements.
     public var sql: String?
     /// Branch schema represented as a structured JSON object, parallel to the SQL DDL in `sql`.
@@ -32,8 +29,7 @@ extension BranchSchemaResponse {
     }
 }
 
-/// Required object value serialized in the `columns[]` wire field.
-public struct BranchSchemaJSONTablesItemColumnsItem: Codable {
+public struct BranchSchemaJSONTablesItemColumnsItem: Codable, Sendable {
     /// Name of the column.
     public var name: String
     /// Postgres data type of the column, for example "integer" or "text".
@@ -68,8 +64,7 @@ extension BranchSchemaJSONTablesItemColumnsItem {
     }
 }
 
-/// Required object value serialized in the `constraints[]` wire field.
-public struct BranchSchemaJSONTablesItemConstraintsItem: Codable {
+public struct BranchSchemaJSONTablesItemConstraintsItem: Codable, Sendable {
     /// Type of constraint. Possible values: `primary_key`, `unique`, `foreign_key`
     public var type: String
     /// Column names participating in this constraint
@@ -111,8 +106,7 @@ extension BranchSchemaJSONTablesItemConstraintsItem {
     }
 }
 
-/// Required object value serialized in the `tables[]` wire field.
-public struct BranchSchemaJSONTablesItem: Codable {
+public struct BranchSchemaJSONTablesItem: Codable, Sendable {
     /// Postgres schema (namespace) that contains the table, for example `public`.
     public var schema: String
     /// Name of the table within the schema.
@@ -154,7 +148,7 @@ extension BranchSchemaJSONTablesItem {
 }
 
 /// For foreign keys - the referenced table information
-public struct BranchSchemaJSONTablesItemConstraintsItemReferencedTable: Codable {
+public struct BranchSchemaJSONTablesItemConstraintsItemReferencedTable: Codable, Sendable {
     /// Schema of the referenced table
     public var schema: String
     /// Name of the referenced table
@@ -184,8 +178,7 @@ extension BranchSchemaJSONTablesItemConstraintsItemReferencedTable {
     }
 }
 
-/// Typed representation of the `BranchSchemaJSON` API schema.
-public struct BranchSchemaJSON: Codable {
+public struct BranchSchemaJSON: Codable, Sendable {
     /// Tables present in the branch schema.
     public var tables: [BranchSchemaJSONTablesItem]
 

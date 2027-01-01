@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Functions domain models
-
-public indirect enum TriggerUpdateRequest {
+public indirect enum TriggerUpdateRequest: Sendable {
     case scheduleTriggerUpdateRequest(ScheduleTriggerUpdateRequest)
     case storageObjectCreatedTriggerUpdateRequest(StorageObjectCreatedTriggerUpdateRequest)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -49,15 +47,12 @@ extension TriggerUpdateRequest {
     }
 }
 
-/// Typed representation of the `StorageObjectCreatedTriggerUpdateRequest` API schema.
-public struct StorageObjectCreatedTriggerUpdateRequest: Codable {
+public struct StorageObjectCreatedTriggerUpdateRequest: Codable, Sendable {
     /// Trigger type discriminator; it does not change the trigger type.
     public var type: StorageObjectCreatedTriggerUpdateRequestType
     /// Replacement branch-local Function slug.
     public var functionSlug: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `function_path` wire field.
     public var functionPath: String?
     /// Matches successful uploads to one exact bucket and, when configured, an object-key prefix. The Function
     /// receives a JSON request body with `type` set to `storage_object_created` and a `data` object containing
@@ -132,15 +127,12 @@ extension StorageObjectCreatedTriggerUpdateRequest {
     }
 }
 
-/// Typed representation of the `ScheduleTriggerUpdateRequest` API schema.
-public struct ScheduleTriggerUpdateRequest: Codable {
+public struct ScheduleTriggerUpdateRequest: Codable, Sendable {
     /// Trigger type discriminator; it does not change the trigger type.
     public var type: ScheduleTriggerUpdateRequestType
     /// Replacement branch-local Function slug.
     public var functionSlug: String?
-    /// Optional `string` value serialized in the `name` wire field.
     public var name: String?
-    /// Optional `string` value serialized in the `function_path` wire field.
     public var functionPath: String?
     /// A numeric five-field cron schedule interpreted in UTC.
     public var schedule: FunctionTriggerSchedule?
@@ -206,7 +198,7 @@ extension ScheduleTriggerUpdateRequest {
 }
 
 /// Trigger type discriminator; it does not change the trigger type.
-public enum StorageObjectCreatedTriggerUpdateRequestType: String, CaseIterable, Codable {
+public enum StorageObjectCreatedTriggerUpdateRequestType: String, CaseIterable, Codable, Sendable {
     case storageObjectCreated = "storage_object_created"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -224,7 +216,7 @@ public enum StorageObjectCreatedTriggerUpdateRequestType: String, CaseIterable, 
 }
 
 /// Trigger type discriminator; it does not change the trigger type.
-public enum ScheduleTriggerUpdateRequestType: String, CaseIterable, Codable {
+public enum ScheduleTriggerUpdateRequestType: String, CaseIterable, Codable, Sendable {
     case schedule
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

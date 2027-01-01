@@ -3,16 +3,11 @@
 
 import Foundation
 
-// Operation domain models
-
-/// Typed representation of the `OperationResponse` API schema.
-public struct OperationResponse: Codable, SdkResource {
+public struct OperationResponse: Codable, Sendable, SdkResource {
     /// An asynchronous action Neon performs on your resources (for example, starting a compute or creating a
     /// branch). Fields such as `action`, `status`, and `total_duration_ms` describe the operation and its progress.
     /// - Example:
-    /// {"id":"d8ac46eb-a757-42b1-9907-f78322ee394e","project_id":"spring-example-302709","branch_id":"br-wispy-mead
-    /// ow-118737","endpoint_id":"ep-silent-smoke-806639","action":"start_compute","status":"finished","failures_cou
-    /// nt":0,"created_at":"2022-11-15T20:02:00Z","updated_at":"2022-11-15T20:02:02Z","total_duration_ms":200}
+    /// {"id":"d8ac46eb-a757-42b1-9907-f78322ee394e","project_id":"spring-example-302709","branch_id":"br-wispy-meadow-118737","endpoint_id":"ep-silent-smoke-806639","action":"start_compute","status":"finished","failures_count":0,"created_at":"2022-11-15T20:02:00Z","updated_at":"2022-11-15T20:02:02Z","total_duration_ms":200}
     public var operation: Operation
     public var sdkResource = SdkResourceContext()
 
@@ -32,9 +27,7 @@ extension OperationResponse {
     }
 }
 
-/// Typed representation of the `ListOperationResponse` API schema.
-public struct ListOperationResponse: Codable, SdkResource {
-    /// Required array value serialized in the `operations` wire field.
+public struct ListOperationResponse: Codable, Sendable, SdkResource {
     public var operations: [Operation]
     /// Cursor-based pagination. The `cursor` value reflects the endpoint's sort field (for example, an ID or
     /// timestamp), so pass it back unchanged.
