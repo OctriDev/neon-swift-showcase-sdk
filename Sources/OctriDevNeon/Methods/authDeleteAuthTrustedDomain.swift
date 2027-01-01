@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthMethods {
+public extension AuthMethods {
     /// Removes a domain from the redirect URI whitelist for the specified branch. After removal, the domain can no
     /// longer be used as a redirect target after authentication.
     ///
@@ -20,7 +20,7 @@ extension AuthMethods {
     ///     `mock` is a simulated provider for local development and testing only.
     ///   - domains: Domain names to remove from the redirect URI whitelist for the
     ///     specified auth provider.
-    public static func deleteAuthTrustedDomain(
+    static func deleteAuthTrustedDomain(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -41,7 +41,7 @@ extension AuthMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/auth/domains"
+                "/auth/domains",
             ].joined(),
             config: config,
             body: requestBody,
@@ -60,7 +60,7 @@ struct DeleteAuthTrustedDomainRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.authProvider, forKey: SdkCodingKey("auth_provider"))
-        try keyedContainer.encode(self.domains, forKey: SdkCodingKey("domains"))
+        try keyedContainer.encode(authProvider, forKey: SdkCodingKey("auth_provider"))
+        try keyedContainer.encode(domains, forKey: SdkCodingKey("domains"))
     }
 }

@@ -33,14 +33,14 @@ public struct ConnectionParameters: Codable, Sendable {
     }
 }
 
-extension ConnectionParameters {
-    public init(from decoder: Decoder) throws {
+public extension ConnectionParameters {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.database = try container.sdkDecodeRequired(.database)
-        self.password = try container.sdkDecodeRequired(.password)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.host = try container.sdkDecodeRequired(.host)
-        self.poolerHost = try container.sdkDecodeRequired(.poolerHost)
+        database = try container.sdkDecodeRequired(.database)
+        password = try container.sdkDecodeRequired(.password)
+        role = try container.sdkDecodeRequired(.role)
+        host = try container.sdkDecodeRequired(.host)
+        poolerHost = try container.sdkDecodeRequired(.poolerHost)
     }
 }
 
@@ -64,10 +64,10 @@ public struct ConnectionDetails: Codable, Sendable {
     }
 }
 
-extension ConnectionDetails {
-    public init(from decoder: Decoder) throws {
+public extension ConnectionDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.connectionUri = try container.sdkDecodeRequired(.connectionUri)
-        self.connectionParameters = try container.sdkDecodeRequired(.connectionParameters)
+        connectionUri = try container.sdkDecodeRequired(.connectionUri)
+        connectionParameters = try container.sdkDecodeRequired(.connectionParameters)
     }
 }

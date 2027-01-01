@@ -16,10 +16,10 @@ public struct VPCEndpointAssignment: Codable, Sendable {
     }
 }
 
-extension VPCEndpointAssignment {
-    public init(from decoder: Decoder) throws {
+public extension VPCEndpointAssignment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.label = try container.sdkDecodeRequired(.label)
+        label = try container.sdkDecodeRequired(.label)
     }
 }
 
@@ -40,10 +40,10 @@ public struct VPCEndpoint: Codable, Sendable {
     }
 }
 
-extension VPCEndpoint {
-    public init(from decoder: Decoder) throws {
+public extension VPCEndpoint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vpcEndpointId = try container.sdkDecodeRequired(.vpcEndpointId)
-        self.label = try container.sdkDecodeRequired(.label)
+        vpcEndpointId = try container.sdkDecodeRequired(.vpcEndpointId)
+        label = try container.sdkDecodeRequired(.label)
     }
 }

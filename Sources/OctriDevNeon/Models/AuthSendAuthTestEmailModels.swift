@@ -45,22 +45,22 @@ public struct SendNeonAuthTestEmailRequest: Codable, Sendable {
         self.senderEmail = senderEmail
         self.senderName = senderName
         self.recipientEmail = recipientEmail
-            try validateLength("recipient_email", self.recipientEmail, min: 1, max: 256)
-            try sdkValidateEmail("recipient_email", self.recipientEmail)
+        try validateLength("recipient_email", self.recipientEmail, min: 1, max: 256)
+        try sdkValidateEmail("recipient_email", self.recipientEmail)
     }
 }
 
-extension SendNeonAuthTestEmailRequest {
-    public init(from decoder: Decoder) throws {
+public extension SendNeonAuthTestEmailRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.host = try container.sdkDecodeRequired(.host)
-        self.port = try container.sdkDecodeRequired(.port)
-        self.username = try container.sdkDecodeRequired(.username)
-        self.password = try container.sdkDecodeRequired(.password)
-        self.senderEmail = try container.sdkDecodeRequired(.senderEmail)
-        self.senderName = try container.sdkDecodeRequired(.senderName)
-        self.recipientEmail = try container.sdkDecodeRequired(.recipientEmail)
-            try validateLength("recipient_email", self.recipientEmail, min: 1, max: 256)
-            try sdkValidateEmail("recipient_email", self.recipientEmail)
+        host = try container.sdkDecodeRequired(.host)
+        port = try container.sdkDecodeRequired(.port)
+        username = try container.sdkDecodeRequired(.username)
+        password = try container.sdkDecodeRequired(.password)
+        senderEmail = try container.sdkDecodeRequired(.senderEmail)
+        senderName = try container.sdkDecodeRequired(.senderName)
+        recipientEmail = try container.sdkDecodeRequired(.recipientEmail)
+        try validateLength("recipient_email", recipientEmail, min: 1, max: 256)
+        try sdkValidateEmail("recipient_email", recipientEmail)
     }
 }

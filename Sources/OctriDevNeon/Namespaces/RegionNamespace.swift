@@ -19,6 +19,6 @@ public final class RegionNamespace: Sendable {
         orgId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActiveRegionsResponse {
-        return try await RegionMethods.getActiveRegions(config: config, orgId: orgId, requestOptions: requestOptions)
+        try await RegionMethods.getActiveRegions(config: config, orgId: orgId, requestOptions: requestOptions)
     }
 }

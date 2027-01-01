@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension RealtimeMethods {
+public extension RealtimeMethods {
     /// Retrieves the secret the application backend issues Realtime tokens with. Requires permission to read the
     /// project's credentials. Returns 404 while Realtime is disabled or before the secret is provisioned. After a
     /// rotation, this returns the previous secret until `pending` is false.
@@ -15,7 +15,7 @@ extension RealtimeMethods {
     /// - Parameters:
     ///   - projectId: The project ID
     ///   - branchId: The branch ID
-    public static func getRealtimeSecret(
+    static func getRealtimeSecret(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -32,7 +32,7 @@ extension RealtimeMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/realtime/secret"
+                "/realtime/secret",
             ].joined(),
             config: config,
             decoder: .json,

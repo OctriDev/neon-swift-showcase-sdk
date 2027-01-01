@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FunctionsMethods {
+public extension FunctionsMethods {
     /// Registers a customer-owned domain (for example `dashboard.acme.com`) on the branch and points it at a target
     /// entity, chosen by `entity_type` + `entity_id`. In v1 only `entity_type: function` is supported (an unsupported
     /// type is rejected with `400`), where `entity_id` is the function slug and the function must already exist on the
@@ -27,7 +27,7 @@ extension FunctionsMethods {
     ///     only `function`; any other value is rejected with `invalid_entity_type`.
     ///   - entityId: The target entity's identifier within the branch. For `function`
     ///     this is the function slug (which must already exist on the branch).
-    public static func registerFunctionsCustomDomain(
+    static func registerFunctionsCustomDomain(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -59,7 +59,7 @@ extension FunctionsMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/custom-domains"
+                "/custom-domains",
             ].joined(),
             config: config,
             body: requestBody,
@@ -79,8 +79,8 @@ struct RegisterFunctionsCustomDomainRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.domain, forKey: SdkCodingKey("domain"))
-        try keyedContainer.encode(self.entityType, forKey: SdkCodingKey("entity_type"))
-        try keyedContainer.encode(self.entityId, forKey: SdkCodingKey("entity_id"))
+        try keyedContainer.encode(domain, forKey: SdkCodingKey("domain"))
+        try keyedContainer.encode(entityType, forKey: SdkCodingKey("entity_type"))
+        try keyedContainer.encode(entityId, forKey: SdkCodingKey("entity_id"))
     }
 }

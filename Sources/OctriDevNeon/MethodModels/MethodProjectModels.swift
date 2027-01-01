@@ -19,9 +19,9 @@ public struct GetProjectAdvisorSecurityIssuesResponse: Codable, Sendable {
     }
 }
 
-extension GetProjectAdvisorSecurityIssuesResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetProjectAdvisorSecurityIssuesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.issues = try container.sdkDecodeRequired(.issues)
+        issues = try container.sdkDecodeRequired(.issues)
     }
 }

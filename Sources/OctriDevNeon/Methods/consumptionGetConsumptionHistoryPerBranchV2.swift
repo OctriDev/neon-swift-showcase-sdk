@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ConsumptionMethods {
-    public struct GetConsumptionHistoryPerBranchV2Options: Codable, Sendable {
+public extension ConsumptionMethods {
+    struct GetConsumptionHistoryPerBranchV2Options: Codable, Sendable {
         public var projectIds: [String]
         public var from: Date
         public var to: Date
@@ -100,7 +100,7 @@ extension ConsumptionMethods {
     ///     as repeated query parameters or a comma-separated list: -
     ///     `branch_ids=br-aged-salad-637688&branch_ids=br-sweet-breeze-497520` -
     ///     `branch_ids=br-aged-salad-637688,br-sweet-breeze-497520`
-    public static func getConsumptionHistoryPerBranchV2(
+    static func getConsumptionHistoryPerBranchV2(
         config: ClientConfig,
         options: GetConsumptionHistoryPerBranchV2Options,
         requestOptions: RequestOptions? = nil
@@ -144,8 +144,9 @@ extension ConsumptionMethods {
                 "404": GeneralError.self,
                 "406": GeneralError.self,
                 "429": GeneralError.self,
-                "default": GeneralError.self
-            ])
+                "default": GeneralError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

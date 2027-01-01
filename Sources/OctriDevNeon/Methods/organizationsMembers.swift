@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationsMethods {
+public extension OrganizationsMethods {
     /// Retrieves a paginated list of members for the specified organization.
     ///
     /// - Parameters:
@@ -18,7 +18,7 @@ extension OrganizationsMethods {
     ///     fetch next page of the list.
     ///   - sortOrder: Defines the sorting order of entities.
     ///   - limit: The maximum number of members to return in the response
-    public static func listOrganizationsMembers(
+    static func listOrganizationsMembers(
         config: ClientConfig,
         orgId: String,
         sortBy: ListOrganizationsMembersSortBy? = nil,
@@ -29,7 +29,7 @@ extension OrganizationsMethods {
     ) async throws -> ListOrganizationsMembersResponse {
         try sdkValidatePattern("org_id", orgId, #"^[a-z0-9-]{1,60}$"#)
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 500)
         }
 
@@ -46,7 +46,8 @@ extension OrganizationsMethods {
             decoder: .json,
             operationId: "listOrganizationsMembers",
             options: requestOptions,
-            errors: ["default": GeneralError.self])
+            errors: ["default": GeneralError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -55,7 +56,7 @@ extension OrganizationsMethods {
     /// - Parameters:
     ///   - orgId: The Neon organization ID
     ///   - memberId: The Neon organization member ID
-    public static func getOrganizationMember(
+    static func getOrganizationMember(
         config: ClientConfig,
         orgId: String,
         memberId: String,
@@ -71,7 +72,7 @@ extension OrganizationsMethods {
                 "/organizations/",
                 sdkPathParameter("org_id", orgId),
                 "/members/",
-                sdkPathParameter("member_id", memberId)
+                sdkPathParameter("member_id", memberId),
             ].joined(),
             config: config,
             decoder: .json,

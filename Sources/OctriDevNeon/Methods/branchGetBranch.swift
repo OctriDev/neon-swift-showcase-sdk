@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BranchMethods {
+public extension BranchMethods {
     /// Retrieves information about the specified branch. A `branch_id` value has a `br-` prefix. Each Neon project is
     /// initially created with a root and default branch named `main`. A project can contain one or more branches. A
     /// parent branch is identified by a `parent_id` value, which is the `id` of the parent branch. For related
@@ -16,7 +16,7 @@ extension BranchMethods {
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The branch ID
-    public static func getBranch(
+    static func getBranch(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -32,7 +32,7 @@ extension BranchMethods {
                 "/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
-                sdkPathParameter("branch_id", branchId)
+                sdkPathParameter("branch_id", branchId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -51,7 +51,7 @@ extension BranchMethods {
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The branch ID
-    public static func deleteBranch(
+    static func deleteBranch(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -67,7 +67,7 @@ extension BranchMethods {
                 "/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
-                sdkPathParameter("branch_id", branchId)
+                sdkPathParameter("branch_id", branchId),
             ].joined(),
             config: config,
             decoder: .json,

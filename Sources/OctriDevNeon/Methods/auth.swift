@@ -9,14 +9,14 @@ import Foundation
 
 public enum AuthMethods {}
 
-extension AuthMethods {
+public extension AuthMethods {
     /// Retrieves the Neon Auth integration details for the specified branch, including the auth provider type and
     /// integration status.
     ///
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
-    public static func getAuth(
+    static func getAuth(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -33,7 +33,7 @@ extension AuthMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/auth"
+                "/auth",
             ].joined(),
             config: config,
             decoder: .json,
@@ -57,7 +57,7 @@ extension AuthMethods {
     ///     `mock` is a simulated provider for local development and testing only.
     ///   - databaseName: Name of the database to enable Neon Auth on. When omitted,
     ///     the integration uses the project's default database.
-    public static func createAuth(
+    static func createAuth(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -78,7 +78,7 @@ extension AuthMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/auth"
+                "/auth",
             ].joined(),
             config: config,
             body: requestBody,
@@ -97,7 +97,7 @@ struct CreateAuthRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.authProvider, forKey: SdkCodingKey("auth_provider"))
-        try keyedContainer.encodeIfPresent(self.databaseName, forKey: SdkCodingKey("database_name"))
+        try keyedContainer.encode(authProvider, forKey: SdkCodingKey("auth_provider"))
+        try keyedContainer.encodeIfPresent(databaseName, forKey: SdkCodingKey("database_name"))
     }
 }

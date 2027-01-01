@@ -36,23 +36,23 @@ public struct NeonAuthOAuthClientCreateRequest: Codable, Sendable {
         self.type = type
         self.resources = resources
         self.skipConsent = skipConsent
-            try validateLength("name", self.name, min: 1, max: 100)
-            try validateItems("redirect_uris", self.redirectUris, min: 1, max: 10)
-            try validateItems("resources", self.resources, min: 1, max: 11)
+        try validateLength("name", self.name, min: 1, max: 100)
+        try validateItems("redirect_uris", self.redirectUris, min: 1, max: 10)
+        try validateItems("resources", self.resources, min: 1, max: 11)
     }
 }
 
-extension NeonAuthOAuthClientCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthOAuthClientCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.redirectUris = try container.sdkDecodeRequired(.redirectUris)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.resources = try container.sdkDecodeRequired(.resources)
-        self.skipConsent = try container.sdkDecodeIfPresent(.skipConsent)
-            try validateLength("name", self.name, min: 1, max: 100)
-            try validateItems("redirect_uris", self.redirectUris, min: 1, max: 10)
-            try validateItems("resources", self.resources, min: 1, max: 11)
+        name = try container.sdkDecodeRequired(.name)
+        redirectUris = try container.sdkDecodeRequired(.redirectUris)
+        type = try container.sdkDecodeRequired(.type)
+        resources = try container.sdkDecodeRequired(.resources)
+        skipConsent = try container.sdkDecodeIfPresent(.skipConsent)
+        try validateLength("name", name, min: 1, max: 100)
+        try validateItems("redirect_uris", redirectUris, min: 1, max: 10)
+        try validateItems("resources", resources, min: 1, max: 11)
     }
 }
 
@@ -115,19 +115,19 @@ public struct NeonAuthOAuthClientCreated: Codable, Sendable, SdkResource {
     }
 }
 
-extension NeonAuthOAuthClientCreated {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthOAuthClientCreated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.clientId = try container.sdkDecodeRequired(.clientId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.redirectUris = try container.sdkDecodeRequired(.redirectUris)
-        self.resources = try container.sdkDecodeRequired(.resources)
-        self.skipConsent = try container.sdkDecodeRequired(.skipConsent)
-        self.disabled = try container.sdkDecodeRequired(.disabled)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
-        if let value = self.createdAt {
+        clientId = try container.sdkDecodeRequired(.clientId)
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        redirectUris = try container.sdkDecodeRequired(.redirectUris)
+        resources = try container.sdkDecodeRequired(.resources)
+        skipConsent = try container.sdkDecodeRequired(.skipConsent)
+        disabled = try container.sdkDecodeRequired(.disabled)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }

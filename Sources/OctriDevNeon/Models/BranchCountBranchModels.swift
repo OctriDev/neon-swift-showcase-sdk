@@ -17,9 +17,9 @@ public struct BranchesCountResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension BranchesCountResponse {
-    public init(from decoder: Decoder) throws {
+public extension BranchesCountResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.count = try container.sdkDecodeRequired(.count)
+        count = try container.sdkDecodeRequired(.count)
     }
 }

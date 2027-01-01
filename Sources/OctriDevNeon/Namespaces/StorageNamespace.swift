@@ -22,7 +22,7 @@ public final class StorageNamespace: Sendable {
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BranchStorage {
-        return try await StorageMethods.getStorage(
+        try await StorageMethods.getStorage(
             config: config,
             projectId: projectId,
             branchId: branchId,

@@ -19,7 +19,7 @@ public final class OperationNamespace: Sendable {
         operationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OperationResponse {
-        return try await OperationMethods.getOperation(
+        try await OperationMethods.getOperation(
             config: config,
             projectId: projectId,
             operationId: operationId,
@@ -37,7 +37,7 @@ public final class OperationNamespace: Sendable {
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListOperationResponse {
-        return try await OperationMethods.listOperation(
+        try await OperationMethods.listOperation(
             config: config,
             projectId: projectId,
             cursor: cursor,

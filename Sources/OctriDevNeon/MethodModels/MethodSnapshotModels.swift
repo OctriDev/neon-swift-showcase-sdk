@@ -19,10 +19,10 @@ public struct ListSnapshotsResponse: Codable, Sendable {
     }
 }
 
-extension ListSnapshotsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListSnapshotsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.snapshots = try container.sdkDecodeRequired(.snapshots)
+        snapshots = try container.sdkDecodeRequired(.snapshots)
     }
 }
 
@@ -41,11 +41,11 @@ public struct CreateSnapshotResponse: Codable, Sendable {
     }
 }
 
-extension CreateSnapshotResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateSnapshotResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.snapshot = try container.sdkDecodeRequired(.snapshot)
-        self.operations = try container.sdkDecodeRequired(.operations)
+        snapshot = try container.sdkDecodeRequired(.snapshot)
+        operations = try container.sdkDecodeRequired(.operations)
     }
 }
 
@@ -61,9 +61,9 @@ public struct UpdateSnapshotResponse: Codable, Sendable {
     }
 }
 
-extension UpdateSnapshotResponse {
-    public init(from decoder: Decoder) throws {
+public extension UpdateSnapshotResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.snapshot = try container.sdkDecodeRequired(.snapshot)
+        snapshot = try container.sdkDecodeRequired(.snapshot)
     }
 }

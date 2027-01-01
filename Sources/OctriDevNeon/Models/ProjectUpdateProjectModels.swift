@@ -23,10 +23,10 @@ public struct UpdateProjectResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension UpdateProjectResponse {
-    public init(from decoder: Decoder) throws {
+public extension UpdateProjectResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.project = try container.sdkDecodeRequired(.project)
-        self.operations = try container.sdkDecodeRequired(.operations)
+        project = try container.sdkDecodeRequired(.project)
+        operations = try container.sdkDecodeRequired(.operations)
     }
 }

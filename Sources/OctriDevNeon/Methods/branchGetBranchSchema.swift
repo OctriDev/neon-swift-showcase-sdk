@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BranchMethods {
+public extension BranchMethods {
     /// Retrieves the database schema. Specify `lsn` or `timestamp` (not both) to read at a point in time; omit both to
     /// read from the database's head.
     ///
@@ -19,7 +19,7 @@ extension BranchMethods {
     ///   - timestamp: The point in time for which the schema is retrieved
     ///   - format: The format of the schema to retrieve. Possible values: - `sql`
     ///     (default) - `json`
-    public static func getBranchSchema(
+    static func getBranchSchema(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -33,7 +33,7 @@ extension BranchMethods {
 
         try sdkValidatePattern("branch_id", branchId, #"^[a-z0-9-]{1,60}$"#)
 
-        if let timestamp = timestamp {
+        if let timestamp {
             try sdkValidateDateTime("timestamp", timestamp)
         }
 
@@ -44,7 +44,7 @@ extension BranchMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/schema"
+                "/schema",
             ].joined(),
             config: config,
             query: [
@@ -56,7 +56,8 @@ extension BranchMethods {
             decoder: .json,
             operationId: "getBranchSchema",
             options: requestOptions,
-            errors: ["default": GeneralError.self])
+            errors: ["default": GeneralError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

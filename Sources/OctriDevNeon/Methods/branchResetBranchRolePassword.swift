@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BranchMethods {
+public extension BranchMethods {
     /// Resets the password for the specified Postgres role. Returns a new password and operations. The new password is
     /// ready to use when the last operation finishes. The old password remains valid until last operation finishes.
     /// Connections to the compute endpoint are dropped. If idle, the compute endpoint becomes active for a short period
@@ -17,7 +17,7 @@ extension BranchMethods {
     ///   - projectId: The Neon project ID
     ///   - branchId: The branch ID
     ///   - roleName: The role name
-    public static func resetBranchRolePassword(
+    static func resetBranchRolePassword(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -37,7 +37,7 @@ extension BranchMethods {
                 sdkPathParameter("branch_id", branchId),
                 "/roles/",
                 sdkPathParameter("role_name", roleName),
-                "/reset_password"
+                "/reset_password",
             ].joined(),
             config: config,
             decoder: .json,

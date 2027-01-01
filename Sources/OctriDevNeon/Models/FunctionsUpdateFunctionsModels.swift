@@ -20,18 +20,18 @@ public struct NeonFunctionUpdateRequest: Codable, Sendable {
     }
 }
 
-extension NeonFunctionUpdateRequest {
-    public init(from decoder: Decoder) throws {
+public extension NeonFunctionUpdateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        if let value = self.name {
+        name = try container.sdkDecodeIfPresent(.name)
+        if let value = name {
             try validateLength("name", value, min: 1, max: 256)
         }
     }
 }
 
-extension NeonFunctionUpdateRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension NeonFunctionUpdateRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
     }

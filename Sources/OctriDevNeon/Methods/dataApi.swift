@@ -9,8 +9,8 @@ import Foundation
 
 public enum DataApiMethods {}
 
-extension DataApiMethods {
-    public struct CreateDataApiOptions: Codable, Sendable {
+public extension DataApiMethods {
+    struct CreateDataApiOptions: Codable, Sendable {
         public var projectId: String
         public var branchId: String
         public var databaseName: String
@@ -71,7 +71,7 @@ extension DataApiMethods {
     ///     to authenticated users
     ///   - skipAuthSchema: Skip creating the auth schema and RLS functions
     ///   - settings: Auth and schema configuration for the Data API.
-    public static func createDataApi(
+    static func createDataApi(
         config: ClientConfig,
         options: CreateDataApiOptions,
         requestOptions: RequestOptions? = nil
@@ -94,7 +94,7 @@ extension DataApiMethods {
                 "/branches/",
                 sdkPathParameter("branch_id", options.branchId),
                 "/data-api/",
-                sdkPathParameter("database_name", options.databaseName)
+                sdkPathParameter("database_name", options.databaseName),
             ].joined(),
             config: config,
             body: requestBody,
@@ -118,22 +118,22 @@ struct CreateDataApiRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.authProvider, forKey: SdkCodingKey("auth_provider"))
-        try keyedContainer.encodeIfPresent(self.jwksUrl, forKey: SdkCodingKey("jwks_url"))
-        try keyedContainer.encodeIfPresent(self.providerName, forKey: SdkCodingKey("provider_name"))
-        try keyedContainer.encodeIfPresent(self.jwtAudience, forKey: SdkCodingKey("jwt_audience"))
-        try keyedContainer.encodeIfPresent(self.addDefaultGrants, forKey: SdkCodingKey("add_default_grants"))
-        try keyedContainer.encodeIfPresent(self.skipAuthSchema, forKey: SdkCodingKey("skip_auth_schema"))
-        try keyedContainer.encodeIfPresent(self.settings, forKey: SdkCodingKey("settings"))
+        try keyedContainer.encodeIfPresent(authProvider, forKey: SdkCodingKey("auth_provider"))
+        try keyedContainer.encodeIfPresent(jwksUrl, forKey: SdkCodingKey("jwks_url"))
+        try keyedContainer.encodeIfPresent(providerName, forKey: SdkCodingKey("provider_name"))
+        try keyedContainer.encodeIfPresent(jwtAudience, forKey: SdkCodingKey("jwt_audience"))
+        try keyedContainer.encodeIfPresent(addDefaultGrants, forKey: SdkCodingKey("add_default_grants"))
+        try keyedContainer.encodeIfPresent(skipAuthSchema, forKey: SdkCodingKey("skip_auth_schema"))
+        try keyedContainer.encodeIfPresent(settings, forKey: SdkCodingKey("settings"))
     }
 
     init(options: DataApiMethods.CreateDataApiOptions) {
-        self.authProvider = options.authProvider
-        self.jwksUrl = options.jwksUrl
-        self.providerName = options.providerName
-        self.jwtAudience = options.jwtAudience
-        self.addDefaultGrants = options.addDefaultGrants
-        self.skipAuthSchema = options.skipAuthSchema
-        self.settings = options.settings
+        authProvider = options.authProvider
+        jwksUrl = options.jwksUrl
+        providerName = options.providerName
+        jwtAudience = options.jwtAudience
+        addDefaultGrants = options.addDefaultGrants
+        skipAuthSchema = options.skipAuthSchema
+        settings = options.settings
     }
 }

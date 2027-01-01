@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createFunctionsDeployment")
         let actual = try await client.functions.createDeployment(
-                    projectId: "a",
-                    branchId: "a",
-                    slug: "a",
-                    zip: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
-                    runtime: example.argument("runtime"),
-                    environment: "environment"
-                )
+            projectId: "a",
+            branchId: "a",
+            slug: "a",
+            zip: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
+            runtime: example.argument("runtime"),
+            environment: "environment"
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("createFunctionsDeployment", "418")
         await example.expectError(418) {
-        try await client.functions.createDeployment(
-                    projectId: "a",
-                    branchId: "a",
-                    slug: "a",
-                    zip: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
-                    runtime: example.argument("runtime"),
-                    environment: "environment"
-                )
+            try await client.functions.createDeployment(
+                projectId: "a",
+                branchId: "a",
+                slug: "a",
+                zip: SdkUploadFile(data: Data("sample".utf8), filename: "sample.bin"),
+                runtime: example.argument("runtime"),
+                environment: "environment"
+            )
         }
     }
 
@@ -39,10 +39,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createFunctionsTrigger")
         let actual = try await client.functions.createTrigger(
-                    projectId: "a",
-                    branchId: "a",
-                    body: example.argument("body")
-                )
+            projectId: "a",
+            branchId: "a",
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -50,53 +50,53 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("createFunctionsTrigger", "418")
         await example.expectError(418) {
-        try await client.functions.createTrigger(
-                    projectId: "a",
-                    branchId: "a",
-                    body: example.argument("body")
-                )
+            try await client.functions.createTrigger(
+                projectId: "a",
+                branchId: "a",
+                body: example.argument("body")
+            )
         }
     }
 
     func testDeleteFunctions() async throws {
         let client = try mockClient()
         _ = try await client.functions.delete(
-                    projectId: "a",
-                    branchId: "a",
-                    slug: "a"
-                )
+            projectId: "a",
+            branchId: "a",
+            slug: "a"
+        )
     }
 
     func testDeleteFunctions418() async throws {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("deleteFunctions", "418")
         await example.expectError(418) {
-        try await client.functions.delete(
-                    projectId: "a",
-                    branchId: "a",
-                    slug: "a"
-                )
+            try await client.functions.delete(
+                projectId: "a",
+                branchId: "a",
+                slug: "a"
+            )
         }
     }
 
     func testDeleteFunctionsCustomDomain() async throws {
         let client = try mockClient()
         _ = try await client.functions.deleteCustomDomain(
-                    projectId: "a",
-                    branchId: "a",
-                    domain: "axx"
-                )
+            projectId: "a",
+            branchId: "a",
+            domain: "axx"
+        )
     }
 
     func testDeleteFunctionsCustomDomain418() async throws {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("deleteFunctionsCustomDomain", "418")
         await example.expectError(418) {
-        try await client.functions.deleteCustomDomain(
-                    projectId: "a",
-                    branchId: "a",
-                    domain: "axx"
-                )
+            try await client.functions.deleteCustomDomain(
+                projectId: "a",
+                branchId: "a",
+                domain: "axx"
+            )
         }
     }
 
@@ -104,21 +104,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteFunctionsTrigger")
         _ = try await client.functions.deleteTrigger(
-                    projectId: "a",
-                    branchId: "a",
-                    triggerId: example.argument("projectId")
-                )
+            projectId: "a",
+            branchId: "a",
+            triggerId: example.argument("projectId")
+        )
     }
 
     func testDeleteFunctionsTrigger418() async throws {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("deleteFunctionsTrigger", "418")
         await example.expectError(418) {
-        try await client.functions.deleteTrigger(
-                    projectId: "a",
-                    branchId: "a",
-                    triggerId: example.argument("projectId")
-                )
+            try await client.functions.deleteTrigger(
+                projectId: "a",
+                branchId: "a",
+                triggerId: example.argument("projectId")
+            )
         }
     }
 
@@ -126,10 +126,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getFunctions")
         let actual = try await client.functions.get(
-                    projectId: "a",
-                    branchId: "a",
-                    slug: "a"
-                )
+            projectId: "a",
+            branchId: "a",
+            slug: "a"
+        )
         try example.expect(actual)
     }
 
@@ -137,11 +137,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("getFunctions", "418")
         await example.expectError(418) {
-        try await client.functions.get(
-                    projectId: "a",
-                    branchId: "a",
-                    slug: "a"
-                )
+            try await client.functions.get(
+                projectId: "a",
+                branchId: "a",
+                slug: "a"
+            )
         }
     }
 
@@ -149,10 +149,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getFunctionsTrigger")
         let actual = try await client.functions.getTrigger(
-                    projectId: "a",
-                    branchId: "a",
-                    triggerId: example.argument("projectId")
-                )
+            projectId: "a",
+            branchId: "a",
+            triggerId: example.argument("projectId")
+        )
         try example.expect(actual)
     }
 
@@ -160,11 +160,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("getFunctionsTrigger", "418")
         await example.expectError(418) {
-        try await client.functions.getTrigger(
-                    projectId: "a",
-                    branchId: "a",
-                    triggerId: example.argument("projectId")
-                )
+            try await client.functions.getTrigger(
+                projectId: "a",
+                branchId: "a",
+                triggerId: example.argument("projectId")
+            )
         }
     }
 
@@ -172,11 +172,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listFunctions")
         let actual = try await client.functions.list(
-                    projectId: "a",
-                    branchId: "a",
-                    cursor: "cursor",
-                    limit: 1
-                )
+            projectId: "a",
+            branchId: "a",
+            cursor: "cursor",
+            limit: 1
+        )
         try example.expect(actual)
     }
 
@@ -184,12 +184,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("listFunctions", "418")
         await example.expectError(418) {
-        try await client.functions.list(
-                    projectId: "a",
-                    branchId: "a",
-                    cursor: "cursor",
-                    limit: 1
-                )
+            try await client.functions.list(
+                projectId: "a",
+                branchId: "a",
+                cursor: "cursor",
+                limit: 1
+            )
         }
     }
 
@@ -197,11 +197,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listFunctionsCustomDomains")
         let actual = try await client.functions.listCustomDomains(
-                    projectId: "a",
-                    branchId: "a",
-                    cursor: "cursor",
-                    limit: 1
-                )
+            projectId: "a",
+            branchId: "a",
+            cursor: "cursor",
+            limit: 1
+        )
         try example.expect(actual)
     }
 
@@ -209,12 +209,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("listFunctionsCustomDomains", "418")
         await example.expectError(418) {
-        try await client.functions.listCustomDomains(
-                    projectId: "a",
-                    branchId: "a",
-                    cursor: "cursor",
-                    limit: 1
-                )
+            try await client.functions.listCustomDomains(
+                projectId: "a",
+                branchId: "a",
+                cursor: "cursor",
+                limit: 1
+            )
         }
     }
 
@@ -222,9 +222,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listFunctionsTriggers")
         let actual = try await client.functions.listTriggers(
-                    projectId: "a",
-                    branchId: "a"
-                )
+            projectId: "a",
+            branchId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -232,10 +232,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("listFunctionsTriggers", "418")
         await example.expectError(418) {
-        try await client.functions.listTriggers(
-                    projectId: "a",
-                    branchId: "a"
-                )
+            try await client.functions.listTriggers(
+                projectId: "a",
+                branchId: "a"
+            )
         }
     }
 
@@ -243,12 +243,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("registerFunctionsCustomDomain")
         let actual = try await client.functions.registerCustomDomain(
-                    projectId: "a",
-                    branchId: "a",
-                    domain: "xxx",
-                    entityType: "function",
-                    entityId: "entity-1"
-                )
+            projectId: "a",
+            branchId: "a",
+            domain: "xxx",
+            entityType: "function",
+            entityId: "entity-1"
+        )
         try example.expect(actual)
     }
 
@@ -256,13 +256,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("registerFunctionsCustomDomain", "418")
         await example.expectError(418) {
-        try await client.functions.registerCustomDomain(
-                    projectId: "a",
-                    branchId: "a",
-                    domain: "xxx",
-                    entityType: "function",
-                    entityId: "entity-1"
-                )
+            try await client.functions.registerCustomDomain(
+                projectId: "a",
+                branchId: "a",
+                domain: "xxx",
+                entityType: "function",
+                entityId: "entity-1"
+            )
         }
     }
 
@@ -270,11 +270,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateFunctions")
         let actual = try await client.functions.update(
-                    projectId: "a",
-                    branchId: "a",
-                    slug: "a",
-                    name: "Example Name"
-                )
+            projectId: "a",
+            branchId: "a",
+            slug: "a",
+            name: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -282,12 +282,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("updateFunctions", "418")
         await example.expectError(418) {
-        try await client.functions.update(
-                    projectId: "a",
-                    branchId: "a",
-                    slug: "a",
-                    name: "Example Name"
-                )
+            try await client.functions.update(
+                projectId: "a",
+                branchId: "a",
+                slug: "a",
+                name: "Example Name"
+            )
         }
     }
 
@@ -295,11 +295,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateFunctionTrigger")
         let actual = try await client.functions.updateTrigger(
-                    projectId: "a",
-                    branchId: "a",
-                    triggerId: example.argument("projectId"),
-                    body: example.argument("body")
-                )
+            projectId: "a",
+            branchId: "a",
+            triggerId: example.argument("projectId"),
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -307,12 +307,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("updateFunctionTrigger", "418")
         await example.expectError(418) {
-        try await client.functions.updateTrigger(
-                    projectId: "a",
-                    branchId: "a",
-                    triggerId: example.argument("projectId"),
-                    body: example.argument("body")
-                )
+            try await client.functions.updateTrigger(
+                projectId: "a",
+                branchId: "a",
+                triggerId: example.argument("projectId"),
+                body: example.argument("body")
+            )
         }
     }
 }

@@ -16,10 +16,10 @@ public struct ConnectionURIsResponse: Codable, Sendable {
     }
 }
 
-extension ConnectionURIsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ConnectionURIsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.connectionUris = try container.sdkDecodeRequired(.connectionUris)
+        connectionUris = try container.sdkDecodeRequired(.connectionUris)
     }
 }
 
@@ -37,9 +37,9 @@ public struct ConnectionURIResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ConnectionURIResponse {
-    public init(from decoder: Decoder) throws {
+public extension ConnectionURIResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uri = try container.sdkDecodeRequired(.uri)
+        uri = try container.sdkDecodeRequired(.uri)
     }
 }

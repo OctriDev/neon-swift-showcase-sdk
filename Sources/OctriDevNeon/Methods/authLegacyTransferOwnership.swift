@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthLegacyMethods {
+public extension AuthLegacyMethods {
     /// Transfers ownership of your Neon-managed auth project to your own auth provider account.
     ///
     /// - Parameters:
@@ -16,7 +16,7 @@ extension AuthLegacyMethods {
     ///     configuration. `better_auth` integrates with Better Auth (the current,
     ///     recommended provider). `stack` integrates with Stack Auth (deprecated).
     ///     `mock` is a simulated provider for local development and testing only.
-    public static func transferAuthLegacyProvider(
+    static func transferAuthLegacyProvider(
         config: ClientConfig,
         projectId: String,
         authProvider: NeonAuthSupportedAuthProvider,
@@ -46,7 +46,7 @@ struct TransferAuthLegacyProviderRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.projectId, forKey: SdkCodingKey("project_id"))
-        try keyedContainer.encode(self.authProvider, forKey: SdkCodingKey("auth_provider"))
+        try keyedContainer.encode(projectId, forKey: SdkCodingKey("project_id"))
+        try keyedContainer.encode(authProvider, forKey: SdkCodingKey("auth_provider"))
     }
 }

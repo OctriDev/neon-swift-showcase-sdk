@@ -19,16 +19,16 @@ public struct RealtimeSecret: Codable, Sendable, SdkResource {
     public init(secret: String, pending: Bool) throws {
         self.secret = secret
         self.pending = pending
-            try validateLength("secret", self.secret, min: 1, max: nil)
+        try validateLength("secret", self.secret, min: 1, max: nil)
     }
 }
 
-extension RealtimeSecret {
-    public init(from decoder: Decoder) throws {
+public extension RealtimeSecret {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.secret = try container.sdkDecodeRequired(.secret)
-        self.pending = try container.sdkDecodeRequired(.pending)
-            try validateLength("secret", self.secret, min: 1, max: nil)
+        secret = try container.sdkDecodeRequired(.secret)
+        pending = try container.sdkDecodeRequired(.pending)
+        try validateLength("secret", secret, min: 1, max: nil)
     }
 }
 
@@ -76,15 +76,15 @@ public struct Realtime: Codable, Sendable, SdkResource {
     }
 }
 
-extension Realtime {
-    public init(from decoder: Decoder) throws {
+public extension Realtime {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.pending = try container.sdkDecodeRequired(.pending)
-        self.invocationUrl = try container.sdkDecodeIfPresent(.invocationUrl)
-        self.revision = try container.sdkDecodeIfPresent(.revision)
-        self.allowedOrigins = try container.sdkDecodeIfPresent(.allowedOrigins)
-        if let value = self.revision {
+        enabled = try container.sdkDecodeRequired(.enabled)
+        pending = try container.sdkDecodeRequired(.pending)
+        invocationUrl = try container.sdkDecodeIfPresent(.invocationUrl)
+        revision = try container.sdkDecodeIfPresent(.revision)
+        allowedOrigins = try container.sdkDecodeIfPresent(.allowedOrigins)
+        if let value = revision {
             try validateRange(
                 "revision",
                 Double(value),

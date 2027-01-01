@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DataApiMethods {
+public extension DataApiMethods {
     /// Retrieves the Neon Data API configuration for the specified branch, including endpoint URL, enabled state, and
     /// database settings.
     ///
@@ -15,7 +15,7 @@ extension DataApiMethods {
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
     ///   - databaseName: The database name
-    public static func getDataApi(
+    static func getDataApi(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -34,7 +34,7 @@ extension DataApiMethods {
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
                 "/data-api/",
-                sdkPathParameter("database_name", databaseName)
+                sdkPathParameter("database_name", databaseName),
             ].joined(),
             config: config,
             decoder: .json,

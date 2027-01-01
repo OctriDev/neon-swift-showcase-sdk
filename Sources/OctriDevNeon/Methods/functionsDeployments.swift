@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FunctionsMethods {
+public extension FunctionsMethods {
     /// Creates a deployment for a function on a branch. Supply at least one of `zip`, `environment`, or `runtime`;
     /// omitted fields inherit the function's latest version. The first deployment must include `zip`, and the newest
     /// deployment becomes active.
@@ -47,7 +47,7 @@ extension FunctionsMethods {
     ///     object parts. Values are write-only: they are encrypted at rest, and
     ///     responses carry only the variable names (the `environment` array), never the
     ///     values.
-    public static func createFunctionsDeployment(
+    static func createFunctionsDeployment(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -64,13 +64,13 @@ extension FunctionsMethods {
         try sdkValidatePattern("slug", slug, #"^[a-z0-9]{1,20}$"#)
 
         var multipartParts: [SdkMultipartField] = []
-        if let zip = zip {
+        if let zip {
             multipartParts.append(.file("zip", zip))
         }
-        if let runtime = runtime {
+        if let runtime {
             multipartParts.append(.scalar("runtime", runtime))
         }
-        if let environment = environment {
+        if let environment {
             multipartParts.append(.scalar("environment", environment))
         }
         let multipart = sdkEncodeMultipart(multipartParts)
@@ -84,7 +84,7 @@ extension FunctionsMethods {
                 sdkPathParameter("branch_id", branchId),
                 "/functions/",
                 sdkPathParameter("slug", slug),
-                "/deployments"
+                "/deployments",
             ].joined(),
             config: config,
             rawBody: multipart.data,

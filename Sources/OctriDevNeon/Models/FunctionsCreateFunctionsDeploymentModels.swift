@@ -30,12 +30,12 @@ public struct FunctionDeployRequest: Codable, Sendable {
     }
 }
 
-extension FunctionDeployRequest {
-    public init(from decoder: Decoder) throws {
+public extension FunctionDeployRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.zip = try container.sdkDecodeIfPresent(.zip)
-        self.runtime = try container.sdkDecodeIfPresent(.runtime)
-        self.environment = try container.sdkDecodeIfPresent(.environment)
+        runtime = try container.sdkDecodeIfPresent(.runtime)
+        environment = try container.sdkDecodeIfPresent(.environment)
     }
 }
 
@@ -52,10 +52,10 @@ public struct NeonFunctionDeploymentResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension NeonFunctionDeploymentResponse {
-    public init(from decoder: Decoder) throws {
+public extension NeonFunctionDeploymentResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deployment = try container.sdkDecodeRequired(.deployment)
+        deployment = try container.sdkDecodeRequired(.deployment)
     }
 }
 

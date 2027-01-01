@@ -55,32 +55,32 @@ public struct AnonymizedBranchStatusResponse: Codable, Sendable, SdkResource {
         self.statusMessage = statusMessage
         self.failedAt = failedAt
         self.lastRun = lastRun
-            try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
         if let value = self.failedAt {
             try sdkValidateDateTime("failed_at", sdkWireString(value))
         }
     }
 }
 
-extension AnonymizedBranchStatusResponse {
-    public init(from decoder: Decoder) throws {
+public extension AnonymizedBranchStatusResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.branchId = try container.sdkDecodeRequired(.branchId)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.statusMessage = try container.sdkDecodeIfPresent(.statusMessage)
-        self.failedAt = try container.sdkDecodeIfPresent(.failedAt)
-        self.lastRun = try container.sdkDecodeIfPresent(.lastRun)
-            try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.failedAt {
+        projectId = try container.sdkDecodeRequired(.projectId)
+        branchId = try container.sdkDecodeRequired(.branchId)
+        state = try container.sdkDecodeRequired(.state)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        statusMessage = try container.sdkDecodeIfPresent(.statusMessage)
+        failedAt = try container.sdkDecodeIfPresent(.failedAt)
+        lastRun = try container.sdkDecodeIfPresent(.lastRun)
+        try sdkValidatePattern("project_id", projectId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidatePattern("branch_id", branchId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        if let value = failedAt {
             try sdkValidateDateTime("failed_at", sdkWireString(value))
         }
     }

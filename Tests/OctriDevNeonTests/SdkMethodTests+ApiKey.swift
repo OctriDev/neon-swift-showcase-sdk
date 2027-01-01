@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createApiKey")
         let actual = try await client.apiKey.create(
-                    keyName: "mykey"
-                )
+            keyName: "mykey"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("createApiKey", "418")
         await example.expectError(418) {
-        try await client.apiKey.create(
-                    keyName: "mykey"
-                )
+            try await client.apiKey.create(
+                keyName: "mykey"
+            )
         }
     }
 
@@ -36,7 +36,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("listApiKey", "418")
         await example.expectError(418) {
-        try await client.apiKey.list()
+            try await client.apiKey.list()
         }
     }
 
@@ -44,8 +44,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("revokeApiKey")
         let actual = try await client.apiKey.revoke(
-                    keyId: 1
-                )
+            keyId: 1
+        )
         try example.expect(actual)
     }
 
@@ -53,9 +53,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("revokeApiKey", "418")
         await example.expectError(418) {
-        try await client.apiKey.revoke(
-                    keyId: 1
-                )
+            try await client.apiKey.revoke(
+                keyId: 1
+            )
         }
     }
 }

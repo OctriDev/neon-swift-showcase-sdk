@@ -31,12 +31,12 @@ public struct NeonAuthPhoneNumberConfigUpdate: Codable, Sendable {
     }
 }
 
-extension NeonAuthPhoneNumberConfigUpdate {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthPhoneNumberConfigUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-        self.otpExpiresIn = try container.sdkDecodeIfPresent(.otpExpiresIn)
-        if let value = self.otpExpiresIn {
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        otpExpiresIn = try container.sdkDecodeIfPresent(.otpExpiresIn)
+        if let value = otpExpiresIn {
             try validateRange(
                 "otp_expires_in",
                 Double(value),

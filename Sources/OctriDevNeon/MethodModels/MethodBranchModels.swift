@@ -91,28 +91,28 @@ public struct CreateBranchRequestBodyBranch: Codable, Sendable {
     }
 }
 
-extension CreateBranchRequestBodyBranch {
-    public init(from decoder: Decoder) throws {
+public extension CreateBranchRequestBodyBranch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.parentId = try container.sdkDecodeIfPresent(.parentId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.parentLsn = try container.sdkDecodeIfPresent(.parentLsn)
-        self.parentTimestamp = try container.sdkDecodeIfPresent(.parentTimestamp)
-        self.protected = try container.sdkDecodeIfPresent(.protected)
-        self.realtime = try container.sdkDecodeIfPresent(.realtime)
-        self.archived = try container.sdkDecodeIfPresent(.archived)
-        self.initSource = try container.sdkDecodeIfPresent(.initSource)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        if let value = self.parentId {
+        parentId = try container.sdkDecodeIfPresent(.parentId)
+        name = try container.sdkDecodeIfPresent(.name)
+        parentLsn = try container.sdkDecodeIfPresent(.parentLsn)
+        parentTimestamp = try container.sdkDecodeIfPresent(.parentTimestamp)
+        protected = try container.sdkDecodeIfPresent(.protected)
+        realtime = try container.sdkDecodeIfPresent(.realtime)
+        archived = try container.sdkDecodeIfPresent(.archived)
+        initSource = try container.sdkDecodeIfPresent(.initSource)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        if let value = parentId {
             try sdkValidatePattern("parent_id", value, #"^[a-z0-9-]{1,60}$"#)
         }
-        if let value = self.name {
+        if let value = name {
             try validateLength("name", value, min: 1, max: 256)
         }
-        if let value = self.parentTimestamp {
+        if let value = parentTimestamp {
             try sdkValidateDateTime("parent_timestamp", sdkWireString(value))
         }
-        if let value = self.expiresAt {
+        if let value = expiresAt {
             try sdkValidateDateTime("expires_at", sdkWireString(value))
         }
     }

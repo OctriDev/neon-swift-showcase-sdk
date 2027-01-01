@@ -26,20 +26,20 @@ public struct CustomDomainRegisterRequest: Codable, Sendable {
         self.domain = domain
         self.entityType = entityType
         self.entityId = entityId
-            try validateLength("domain", self.domain, min: 3, max: 254)
-            try validateLength("entity_type", self.entityType, min: 1, max: 32)
-            try validateLength("entity_id", self.entityId, min: 1, max: 255)
+        try validateLength("domain", self.domain, min: 3, max: 254)
+        try validateLength("entity_type", self.entityType, min: 1, max: 32)
+        try validateLength("entity_id", self.entityId, min: 1, max: 255)
     }
 }
 
-extension CustomDomainRegisterRequest {
-    public init(from decoder: Decoder) throws {
+public extension CustomDomainRegisterRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domain = try container.sdkDecodeRequired(.domain)
-        self.entityType = try container.sdkDecodeRequired(.entityType)
-        self.entityId = try container.sdkDecodeRequired(.entityId)
-            try validateLength("domain", self.domain, min: 3, max: 254)
-            try validateLength("entity_type", self.entityType, min: 1, max: 32)
-            try validateLength("entity_id", self.entityId, min: 1, max: 255)
+        domain = try container.sdkDecodeRequired(.domain)
+        entityType = try container.sdkDecodeRequired(.entityType)
+        entityId = try container.sdkDecodeRequired(.entityId)
+        try validateLength("domain", domain, min: 3, max: 254)
+        try validateLength("entity_type", entityType, min: 1, max: 32)
+        try validateLength("entity_id", entityId, min: 1, max: 255)
     }
 }

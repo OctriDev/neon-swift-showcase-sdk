@@ -7,7 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthLegacyMethods {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension AuthLegacyMethods {
     /// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers` instead. Removal scheduled
     /// for March 1, 2026.
     ///
@@ -15,8 +16,7 @@ extension AuthLegacyMethods {
     ///   - projectId: The Neon project ID
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func listAuthLegacyOauthProviders(
+    static func listAuthLegacyOauthProviders(
         config: ClientConfig,
         projectId: String,
         requestOptions: RequestOptions? = nil

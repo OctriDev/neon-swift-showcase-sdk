@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationsMethods {
+public extension OrganizationsMethods {
     /// Returns the configured monthly spending limit for the specified organization. `spending_limit_cents: null`
     /// indicates that no limit is currently set. Available to organization members with read access on Launch and Scale
     /// plans only.
     ///
     /// - Parameters:
     ///   - orgId: The Neon organization ID
-    public static func getOrganizationSpendingLimit(
+    static func getOrganizationSpendingLimit(
         config: ClientConfig,
         orgId: String,
         requestOptions: RequestOptions? = nil
@@ -47,7 +47,7 @@ extension OrganizationsMethods {
     ///     suspended. Setting a cap below the period's already-accrued spend is
     ///     permitted and will trigger the over-limit notification on the next worker
     ///     run.
-    public static func setOrganizationSpendingLimit(
+    static func setOrganizationSpendingLimit(
         config: ClientConfig,
         orgId: String,
         spendingLimitCents: Int,
@@ -78,6 +78,6 @@ struct SetOrganizationSpendingLimitRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.spendingLimitCents, forKey: SdkCodingKey("spending_limit_cents"))
+        try keyedContainer.encode(spendingLimitCents, forKey: SdkCodingKey("spending_limit_cents"))
     }
 }

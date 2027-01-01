@@ -21,10 +21,10 @@ public struct NeonAuthOAuthClientSecret: Codable, Sendable, SdkResource {
     }
 }
 
-extension NeonAuthOAuthClientSecret {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthOAuthClientSecret {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.clientId = try container.sdkDecodeRequired(.clientId)
-        self.clientSecret = try container.sdkDecodeRequired(.clientSecret)
+        clientId = try container.sdkDecodeRequired(.clientId)
+        clientSecret = try container.sdkDecodeRequired(.clientSecret)
     }
 }

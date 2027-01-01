@@ -20,7 +20,7 @@ public final class ConsumptionNamespace: Sendable {
         options: ConsumptionMethods.GetConsumptionHistoryPerProjectOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetConsumptionHistoryPerProjectResponse {
-        return try await ConsumptionMethods.getConsumptionHistoryPerProject(
+        try await ConsumptionMethods.getConsumptionHistoryPerProject(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -39,7 +39,7 @@ public final class ConsumptionNamespace: Sendable {
         options: ConsumptionMethods.GetConsumptionHistoryPerProjectV2Options,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetConsumptionHistoryPerProjectV2Response {
-        return try await ConsumptionMethods.getConsumptionHistoryPerProjectV2(
+        try await ConsumptionMethods.getConsumptionHistoryPerProjectV2(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -58,7 +58,7 @@ public final class ConsumptionNamespace: Sendable {
         options: ConsumptionMethods.GetConsumptionHistoryPerBranchV2Options,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetConsumptionHistoryPerBranchV2Response {
-        return try await ConsumptionMethods.getConsumptionHistoryPerBranchV2(
+        try await ConsumptionMethods.getConsumptionHistoryPerBranchV2(
             config: config,
             options: options,
             requestOptions: requestOptions

@@ -41,24 +41,24 @@ public struct ApiKeysListResponseItem: Codable, Sendable, SdkResource {
         self.createdBy = createdBy
         self.lastUsedFromAddr = lastUsedFromAddr
         self.lastUsedAt = lastUsedAt
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
         if let value = self.lastUsedAt {
             try sdkValidateDateTime("last_used_at", sdkWireString(value))
         }
     }
 }
 
-extension ApiKeysListResponseItem {
-    public init(from decoder: Decoder) throws {
+public extension ApiKeysListResponseItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.createdBy = try container.sdkDecodeRequired(.createdBy)
-        self.lastUsedFromAddr = try container.sdkDecodeRequired(.lastUsedFromAddr)
-        self.lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-        if let value = self.lastUsedAt {
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        createdBy = try container.sdkDecodeRequired(.createdBy)
+        lastUsedFromAddr = try container.sdkDecodeRequired(.lastUsedFromAddr)
+        lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        if let value = lastUsedAt {
             try sdkValidateDateTime("last_used_at", sdkWireString(value))
         }
     }
@@ -107,27 +107,27 @@ public struct ApiKeyRevokeResponse: Codable, Sendable, SdkResource {
         self.lastUsedFromAddr = lastUsedFromAddr
         self.revoked = revoked
         self.lastUsedAt = lastUsedAt
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateUuid("created_by", self.createdBy)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateUuid("created_by", self.createdBy)
         if let value = self.lastUsedAt {
             try sdkValidateDateTime("last_used_at", sdkWireString(value))
         }
     }
 }
 
-extension ApiKeyRevokeResponse {
-    public init(from decoder: Decoder) throws {
+public extension ApiKeyRevokeResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.createdBy = try container.sdkDecodeRequired(.createdBy)
-        self.lastUsedFromAddr = try container.sdkDecodeRequired(.lastUsedFromAddr)
-        self.revoked = try container.sdkDecodeRequired(.revoked)
-        self.lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateUuid("created_by", self.createdBy)
-        if let value = self.lastUsedAt {
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        createdBy = try container.sdkDecodeRequired(.createdBy)
+        lastUsedFromAddr = try container.sdkDecodeRequired(.lastUsedFromAddr)
+        revoked = try container.sdkDecodeRequired(.revoked)
+        lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateUuid("created_by", createdBy)
+        if let value = lastUsedAt {
             try sdkValidateDateTime("last_used_at", sdkWireString(value))
         }
     }
@@ -143,15 +143,15 @@ public struct ApiKeyCreateRequest: Codable, Sendable {
 
     public init(keyName: String) throws {
         self.keyName = keyName
-            try validateLength("key_name", self.keyName, min: nil, max: 64)
+        try validateLength("key_name", self.keyName, min: nil, max: 64)
     }
 }
 
-extension ApiKeyCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension ApiKeyCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.keyName = try container.sdkDecodeRequired(.keyName)
-            try validateLength("key_name", self.keyName, min: nil, max: 64)
+        keyName = try container.sdkDecodeRequired(.keyName)
+        try validateLength("key_name", keyName, min: nil, max: 64)
     }
 }
 
@@ -174,17 +174,17 @@ public struct ApiKeyCreatorData: Codable, Sendable {
         self.id = id
         self.name = name
         self.image = image
-            try sdkValidateUuid("id", self.id)
+        try sdkValidateUuid("id", self.id)
     }
 }
 
-extension ApiKeyCreatorData {
-    public init(from decoder: Decoder) throws {
+public extension ApiKeyCreatorData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.image = try container.sdkDecodeRequired(.image)
-            try sdkValidateUuid("id", self.id)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        image = try container.sdkDecodeRequired(.image)
+        try sdkValidateUuid("id", id)
     }
 }
 
@@ -215,20 +215,20 @@ public struct ApiKeyCreateResponse: Codable, Sendable, SdkResource {
         self.name = name
         self.createdAt = createdAt
         self.createdBy = createdBy
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateUuid("created_by", self.createdBy)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateUuid("created_by", self.createdBy)
     }
 }
 
-extension ApiKeyCreateResponse {
-    public init(from decoder: Decoder) throws {
+public extension ApiKeyCreateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.createdBy = try container.sdkDecodeRequired(.createdBy)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateUuid("created_by", self.createdBy)
+        id = try container.sdkDecodeRequired(.id)
+        key = try container.sdkDecodeRequired(.key)
+        name = try container.sdkDecodeRequired(.name)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        createdBy = try container.sdkDecodeRequired(.createdBy)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateUuid("created_by", createdBy)
     }
 }

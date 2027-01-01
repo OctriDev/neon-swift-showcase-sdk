@@ -53,17 +53,17 @@ public struct StandardEmailServerResponse: Codable, Sendable {
     }
 }
 
-extension StandardEmailServerResponse {
-    public init(from decoder: Decoder) throws {
+public extension StandardEmailServerResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.host = try container.sdkDecodeRequired(.host)
-        self.port = try container.sdkDecodeRequired(.port)
-        self.username = try container.sdkDecodeRequired(.username)
-        self.password = try container.sdkDecodeRequired(.password)
-        self.senderEmail = try container.sdkDecodeRequired(.senderEmail)
-        self.senderName = try container.sdkDecodeRequired(.senderName)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        if let value = self.type {
+        host = try container.sdkDecodeRequired(.host)
+        port = try container.sdkDecodeRequired(.port)
+        username = try container.sdkDecodeRequired(.username)
+        password = try container.sdkDecodeRequired(.password)
+        senderEmail = try container.sdkDecodeRequired(.senderEmail)
+        senderName = try container.sdkDecodeRequired(.senderName)
+        type = try container.sdkDecodeIfPresent(.type)
+        if let value = type {
             try sdkValidateRawEnum("type", value, StandardEmailServerResponseType.allCases.map(\.rawValue))
         }
     }
@@ -116,17 +116,17 @@ public struct StandardEmailServer: Codable, Sendable {
     }
 }
 
-extension StandardEmailServer {
-    public init(from decoder: Decoder) throws {
+public extension StandardEmailServer {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.host = try container.sdkDecodeIfPresent(.host)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.username = try container.sdkDecodeIfPresent(.username)
-        self.password = try container.sdkDecodeIfPresent(.password)
-        self.senderEmail = try container.sdkDecodeIfPresent(.senderEmail)
-        self.senderName = try container.sdkDecodeIfPresent(.senderName)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        if let value = self.type {
+        host = try container.sdkDecodeIfPresent(.host)
+        port = try container.sdkDecodeIfPresent(.port)
+        username = try container.sdkDecodeIfPresent(.username)
+        password = try container.sdkDecodeIfPresent(.password)
+        senderEmail = try container.sdkDecodeIfPresent(.senderEmail)
+        senderName = try container.sdkDecodeIfPresent(.senderName)
+        type = try container.sdkDecodeIfPresent(.type)
+        if let value = type {
             try sdkValidateRawEnum("type", value, StandardEmailServerType.allCases.map(\.rawValue))
         }
     }

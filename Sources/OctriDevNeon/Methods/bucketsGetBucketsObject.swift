@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BucketsMethods {
+public extension BucketsMethods {
     /// Streams the raw bytes of the named object from the bucket on the specified branch, including objects inherited
     /// from ancestor branches. Served by the user's session (no customer S3 credentials required). The body is returned
     /// as `application/octet-stream` so a browser treats it as a download; the `Content-Length` and `ETag` response
@@ -23,7 +23,7 @@ extension BucketsMethods {
     ///   - bucketName: The bucket name
     ///   - objectKey: The object key. Keys may contain `/`; the `/` characters of
     ///     nested keys must be percent-encoded (`%2F`) in the path segment.
-    public static func getBucketsObject(
+    static func getBucketsObject(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -50,7 +50,7 @@ extension BucketsMethods {
                 sdkPathParameter("bucket_name", bucketName),
                 "/objects/",
                 sdkPathParameter("object_key", objectKey),
-                "/download"
+                "/download",
             ].joined(),
             config: config,
             decoder: .bytes,

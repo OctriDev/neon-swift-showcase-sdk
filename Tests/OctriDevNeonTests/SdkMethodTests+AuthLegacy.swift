@@ -11,10 +11,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("addAuthLegacyDomainToRedirectUriWhitelist")
         _ = try await client.authLegacy.addDomainToRedirectUriAllowlist(
-                    projectId: "a",
-                    domain: "https://example.com",
-                    authProvider: example.argument("authProvider")
-                )
+            projectId: "a",
+            domain: "https://example.com",
+            authProvider: example.argument("authProvider")
+        )
     }
 
     @available(*, deprecated)
@@ -22,11 +22,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("addAuthLegacyDomainToRedirectUriWhitelist", "418")
         await example.expectError(418) {
-        try await client.authLegacy.addDomainToRedirectUriAllowlist(
-                    projectId: "a",
-                    domain: "https://example.com",
-                    authProvider: example.argument("authProvider")
-                )
+            try await client.authLegacy.addDomainToRedirectUriAllowlist(
+                projectId: "a",
+                domain: "https://example.com",
+                authProvider: example.argument("authProvider")
+            )
         }
     }
 
@@ -35,12 +35,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("addAuthLegacyOauthProvider")
         let actual = try await client.authLegacy.addOauthProvider(
-                    projectId: "a",
-                    id: example.argument("id"),
-                    clientId: "client-1",
-                    clientSecret: "client_secret",
-                    microsoftTenantId: "microsoft_tenant-1"
-                )
+            projectId: "a",
+            id: example.argument("id"),
+            clientId: "client-1",
+            clientSecret: "client_secret",
+            microsoftTenantId: "microsoft_tenant-1"
+        )
         try example.expect(actual)
     }
 
@@ -49,13 +49,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("addAuthLegacyOauthProvider", "418")
         await example.expectError(418) {
-        try await client.authLegacy.addOauthProvider(
-                    projectId: "a",
-                    id: example.argument("id"),
-                    clientId: "client-1",
-                    clientSecret: "client_secret",
-                    microsoftTenantId: "microsoft_tenant-1"
-                )
+            try await client.authLegacy.addOauthProvider(
+                projectId: "a",
+                id: example.argument("id"),
+                clientId: "client-1",
+                clientSecret: "client_secret",
+                microsoftTenantId: "microsoft_tenant-1"
+            )
         }
     }
 
@@ -64,12 +64,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createAuthLegacyIntegration")
         let actual = try await client.authLegacy.createIntegration(
-                    authProvider: example.argument("authProvider"),
-                    projectId: "wispy-forest-12345678",
-                    branchId: "br-cool-darkness-12345678",
-                    databaseName: "Example Name",
-                    roleName: "Example Name"
-                )
+            authProvider: example.argument("authProvider"),
+            projectId: "wispy-forest-12345678",
+            branchId: "br-cool-darkness-12345678",
+            databaseName: "Example Name",
+            roleName: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -78,13 +78,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("createAuthLegacyIntegration", "418")
         await example.expectError(418) {
-        try await client.authLegacy.createIntegration(
-                    authProvider: example.argument("authProvider"),
-                    projectId: "wispy-forest-12345678",
-                    branchId: "br-cool-darkness-12345678",
-                    databaseName: "Example Name",
-                    roleName: "Example Name"
-                )
+            try await client.authLegacy.createIntegration(
+                authProvider: example.argument("authProvider"),
+                projectId: "wispy-forest-12345678",
+                branchId: "br-cool-darkness-12345678",
+                databaseName: "Example Name",
+                roleName: "Example Name"
+            )
         }
     }
 
@@ -92,9 +92,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createAuthLegacyProviderSdkKeys")
         let actual = try await client.authLegacy.createProviderSdkKeys(
-                    projectId: "wispy-forest-12345678",
-                    authProvider: example.argument("authProvider")
-                )
+            projectId: "wispy-forest-12345678",
+            authProvider: example.argument("authProvider")
+        )
         try example.expect(actual)
     }
 
@@ -102,10 +102,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("createAuthLegacyProviderSdkKeys", "418")
         await example.expectError(418) {
-        try await client.authLegacy.createProviderSdkKeys(
-                    projectId: "wispy-forest-12345678",
-                    authProvider: example.argument("authProvider")
-                )
+            try await client.authLegacy.createProviderSdkKeys(
+                projectId: "wispy-forest-12345678",
+                authProvider: example.argument("authProvider")
+            )
         }
     }
 
@@ -114,11 +114,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createAuthLegacyUser")
         let actual = try await client.authLegacy.createUser(
-                    projectId: "a",
-                    authProvider: example.argument("authProvider"),
-                    email: "user@example.com",
-                    name: "Example Name"
-                )
+            projectId: "a",
+            authProvider: example.argument("authProvider"),
+            email: "user@example.com",
+            name: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -127,12 +127,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("createAuthLegacyUser", "418")
         await example.expectError(418) {
-        try await client.authLegacy.createUser(
-                    projectId: "a",
-                    authProvider: example.argument("authProvider"),
-                    email: "user@example.com",
-                    name: "Example Name"
-                )
+            try await client.authLegacy.createUser(
+                projectId: "a",
+                authProvider: example.argument("authProvider"),
+                email: "user@example.com",
+                name: "Example Name"
+            )
         }
     }
 
@@ -141,10 +141,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteAuthLegacyDomainFromRedirectUriWhitelist")
         _ = try await client.authLegacy.deleteDomainFromRedirectUriAllowlist(
-                    projectId: "a",
-                    authProvider: example.argument("authProvider"),
-                    domains: example.argument("domains")
-                )
+            projectId: "a",
+            authProvider: example.argument("authProvider"),
+            domains: example.argument("domains")
+        )
     }
 
     @available(*, deprecated)
@@ -152,11 +152,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("deleteAuthLegacyDomainFromRedirectUriWhitelist", "418")
         await example.expectError(418) {
-        try await client.authLegacy.deleteDomainFromRedirectUriAllowlist(
-                    projectId: "a",
-                    authProvider: example.argument("authProvider"),
-                    domains: example.argument("domains")
-                )
+            try await client.authLegacy.deleteDomainFromRedirectUriAllowlist(
+                projectId: "a",
+                authProvider: example.argument("authProvider"),
+                domains: example.argument("domains")
+            )
         }
     }
 
@@ -165,10 +165,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteAuthLegacyIntegration")
         _ = try await client.authLegacy.deleteIntegration(
-                    projectId: "a",
-                    authProvider: example.argument("authProvider"),
-                    deleteData: false
-                )
+            projectId: "a",
+            authProvider: example.argument("authProvider"),
+            deleteData: false
+        )
     }
 
     @available(*, deprecated)
@@ -176,11 +176,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("deleteAuthLegacyIntegration", "418")
         await example.expectError(418) {
-        try await client.authLegacy.deleteIntegration(
-                    projectId: "a",
-                    authProvider: example.argument("authProvider"),
-                    deleteData: false
-                )
+            try await client.authLegacy.deleteIntegration(
+                projectId: "a",
+                authProvider: example.argument("authProvider"),
+                deleteData: false
+            )
         }
     }
 
@@ -189,9 +189,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteAuthLegacyOauthProvider")
         _ = try await client.authLegacy.deleteOauthProvider(
-                    projectId: "a",
-                    oauthProviderId: example.argument("oauthProviderId")
-                )
+            projectId: "a",
+            oauthProviderId: example.argument("oauthProviderId")
+        )
     }
 
     @available(*, deprecated)
@@ -199,10 +199,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("deleteAuthLegacyOauthProvider", "418")
         await example.expectError(418) {
-        try await client.authLegacy.deleteOauthProvider(
-                    projectId: "a",
-                    oauthProviderId: example.argument("oauthProviderId")
-                )
+            try await client.authLegacy.deleteOauthProvider(
+                projectId: "a",
+                oauthProviderId: example.argument("oauthProviderId")
+            )
         }
     }
 
@@ -210,9 +210,9 @@ extension SdkMethodTests {
     func testDeleteAuthLegacyUser() async throws {
         let client = try mockClient()
         _ = try await client.authLegacy.deleteUser(
-                    projectId: "a",
-                    authUserId: "auth_user-1"
-                )
+            projectId: "a",
+            authUserId: "auth_user-1"
+        )
     }
 
     @available(*, deprecated)
@@ -220,10 +220,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("deleteAuthLegacyUser", "418")
         await example.expectError(418) {
-        try await client.authLegacy.deleteUser(
-                    projectId: "a",
-                    authUserId: "auth_user-1"
-                )
+            try await client.authLegacy.deleteUser(
+                projectId: "a",
+                authUserId: "auth_user-1"
+            )
         }
     }
 
@@ -232,8 +232,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getAuthLegacyEmailServer")
         let actual = try await client.authLegacy.getEmailServer(
-                    projectId: "a"
-                )
+            projectId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -242,9 +242,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("getAuthLegacyEmailServer", "418")
         await example.expectError(418) {
-        try await client.authLegacy.getEmailServer(
-                    projectId: "a"
-                )
+            try await client.authLegacy.getEmailServer(
+                projectId: "a"
+            )
         }
     }
 
@@ -253,8 +253,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAuthLegacyIntegrations")
         let actual = try await client.authLegacy.listIntegrations(
-                    projectId: "a"
-                )
+            projectId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -263,9 +263,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("listAuthLegacyIntegrations", "418")
         await example.expectError(418) {
-        try await client.authLegacy.listIntegrations(
-                    projectId: "a"
-                )
+            try await client.authLegacy.listIntegrations(
+                projectId: "a"
+            )
         }
     }
 
@@ -274,8 +274,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAuthLegacyOauthProviders")
         let actual = try await client.authLegacy.listOauthProviders(
-                    projectId: "a"
-                )
+            projectId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -284,9 +284,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("listAuthLegacyOauthProviders", "418")
         await example.expectError(418) {
-        try await client.authLegacy.listOauthProviders(
-                    projectId: "a"
-                )
+            try await client.authLegacy.listOauthProviders(
+                projectId: "a"
+            )
         }
     }
 
@@ -295,8 +295,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAuthLegacyRedirectUriWhitelistDomains")
         let actual = try await client.authLegacy.listRedirectUriAllowlistDomains(
-                    projectId: "a"
-                )
+            projectId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -305,9 +305,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("listAuthLegacyRedirectUriWhitelistDomains", "418")
         await example.expectError(418) {
-        try await client.authLegacy.listRedirectUriAllowlistDomains(
-                    projectId: "a"
-                )
+            try await client.authLegacy.listRedirectUriAllowlistDomains(
+                projectId: "a"
+            )
         }
     }
 
@@ -315,9 +315,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("transferAuthLegacyProvider")
         let actual = try await client.authLegacy.transferProvider(
-                    projectId: "a",
-                    authProvider: example.argument("authProvider")
-                )
+            projectId: "a",
+            authProvider: example.argument("authProvider")
+        )
         try example.expect(actual)
     }
 
@@ -325,10 +325,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("transferAuthLegacyProvider", "418")
         await example.expectError(418) {
-        try await client.authLegacy.transferProvider(
-                    projectId: "a",
-                    authProvider: example.argument("authProvider")
-                )
+            try await client.authLegacy.transferProvider(
+                projectId: "a",
+                authProvider: example.argument("authProvider")
+            )
         }
     }
 
@@ -337,9 +337,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateAuthLegacyEmailServer")
         let actual = try await client.authLegacy.updateEmailServer(
-                    projectId: "a",
-                    body: example.argument("body")
-                )
+            projectId: "a",
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -348,10 +348,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("updateAuthLegacyEmailServer", "418")
         await example.expectError(418) {
-        try await client.authLegacy.updateEmailServer(
-                    projectId: "a",
-                    body: example.argument("body")
-                )
+            try await client.authLegacy.updateEmailServer(
+                projectId: "a",
+                body: example.argument("body")
+            )
         }
     }
 
@@ -360,12 +360,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateAuthLegacyOauthProvider")
         let actual = try await client.authLegacy.updateOauthProvider(
-                    projectId: "a",
-                    oauthProviderId: example.argument("oauthProviderId"),
-                    clientId: "client-1",
-                    clientSecret: "client_secret",
-                    microsoftTenantId: "microsoft_tenant-1"
-                )
+            projectId: "a",
+            oauthProviderId: example.argument("oauthProviderId"),
+            clientId: "client-1",
+            clientSecret: "client_secret",
+            microsoftTenantId: "microsoft_tenant-1"
+        )
         try example.expect(actual)
     }
 
@@ -374,13 +374,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("updateAuthLegacyOauthProvider", "418")
         await example.expectError(418) {
-        try await client.authLegacy.updateOauthProvider(
-                    projectId: "a",
-                    oauthProviderId: example.argument("oauthProviderId"),
-                    clientId: "client-1",
-                    clientSecret: "client_secret",
-                    microsoftTenantId: "microsoft_tenant-1"
-                )
+            try await client.authLegacy.updateOauthProvider(
+                projectId: "a",
+                oauthProviderId: example.argument("oauthProviderId"),
+                clientId: "client-1",
+                clientSecret: "client_secret",
+                microsoftTenantId: "microsoft_tenant-1"
+            )
         }
     }
 }

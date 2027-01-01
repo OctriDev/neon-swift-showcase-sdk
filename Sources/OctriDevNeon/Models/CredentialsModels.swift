@@ -16,10 +16,10 @@ public struct ListCredentialsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListCredentialsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListCredentialsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.credentials = try container.sdkDecodeRequired(.credentials)
+        credentials = try container.sdkDecodeRequired(.credentials)
     }
 }
 
@@ -78,7 +78,7 @@ public struct CredentialMeta: Codable, Sendable {
         self.lastUsedAt = lastUsedAt
         self.revokedAt = revokedAt
         self.expiresAt = expiresAt
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
         if let value = self.branchId {
             try sdkValidatePattern("branch_id", value, #"^[a-z0-9-]{1,60}$"#)
         }
@@ -94,31 +94,31 @@ public struct CredentialMeta: Codable, Sendable {
     }
 }
 
-extension CredentialMeta {
-    public init(from decoder: Decoder) throws {
+public extension CredentialMeta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tokenId = try container.sdkDecodeRequired(.tokenId)
-        self.tokenIdShort = try container.sdkDecodeRequired(.tokenIdShort)
-        self.scopes = try container.sdkDecodeRequired(.scopes)
-        self.principalType = try container.sdkDecodeRequired(.principalType)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.branchId = try container.sdkDecodeIfPresent(.branchId)
-        self.functionId = try container.sdkDecodeIfPresent(.functionId)
-        self.lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
-        self.revokedAt = try container.sdkDecodeIfPresent(.revokedAt)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-        if let value = self.branchId {
+        tokenId = try container.sdkDecodeRequired(.tokenId)
+        tokenIdShort = try container.sdkDecodeRequired(.tokenIdShort)
+        scopes = try container.sdkDecodeRequired(.scopes)
+        principalType = try container.sdkDecodeRequired(.principalType)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        name = try container.sdkDecodeIfPresent(.name)
+        branchId = try container.sdkDecodeIfPresent(.branchId)
+        functionId = try container.sdkDecodeIfPresent(.functionId)
+        lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
+        revokedAt = try container.sdkDecodeIfPresent(.revokedAt)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        if let value = branchId {
             try sdkValidatePattern("branch_id", value, #"^[a-z0-9-]{1,60}$"#)
         }
-        if let value = self.lastUsedAt {
+        if let value = lastUsedAt {
             try sdkValidateDateTime("last_used_at", sdkWireString(value))
         }
-        if let value = self.revokedAt {
+        if let value = revokedAt {
             try sdkValidateDateTime("revoked_at", sdkWireString(value))
         }
-        if let value = self.expiresAt {
+        if let value = expiresAt {
             try sdkValidateDateTime("expires_at", sdkWireString(value))
         }
     }
@@ -184,30 +184,30 @@ public struct RotateCredentialResponse: Codable, Sendable, SdkResource {
         self.createdAt = createdAt
         self.name = name
         self.expiresAt = expiresAt
-            try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
         if let value = self.expiresAt {
             try sdkValidateDateTime("expires_at", sdkWireString(value))
         }
     }
 }
 
-extension RotateCredentialResponse {
-    public init(from decoder: Decoder) throws {
+public extension RotateCredentialResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tokenId = try container.sdkDecodeRequired(.tokenId)
-        self.tokenIdShort = try container.sdkDecodeRequired(.tokenIdShort)
-        self.apiToken = try container.sdkDecodeRequired(.apiToken)
-        self.s3SecretAccessKey = try container.sdkDecodeRequired(.s3SecretAccessKey)
-        self.scopes = try container.sdkDecodeRequired(.scopes)
-        self.branchId = try container.sdkDecodeRequired(.branchId)
-        self.principalType = try container.sdkDecodeRequired(.principalType)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-            try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-        if let value = self.expiresAt {
+        tokenId = try container.sdkDecodeRequired(.tokenId)
+        tokenIdShort = try container.sdkDecodeRequired(.tokenIdShort)
+        apiToken = try container.sdkDecodeRequired(.apiToken)
+        s3SecretAccessKey = try container.sdkDecodeRequired(.s3SecretAccessKey)
+        scopes = try container.sdkDecodeRequired(.scopes)
+        branchId = try container.sdkDecodeRequired(.branchId)
+        principalType = try container.sdkDecodeRequired(.principalType)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        name = try container.sdkDecodeIfPresent(.name)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        try sdkValidatePattern("branch_id", branchId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        if let value = expiresAt {
             try sdkValidateDateTime("expires_at", sdkWireString(value))
         }
     }
@@ -263,29 +263,29 @@ public struct CreateCredentialResponse: Codable, Sendable, SdkResource {
         self.createdAt = createdAt
         self.name = name
         self.expiresAt = expiresAt
-            try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
         if let value = self.expiresAt {
             try sdkValidateDateTime("expires_at", sdkWireString(value))
         }
     }
 }
 
-extension CreateCredentialResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateCredentialResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tokenId = try container.sdkDecodeRequired(.tokenId)
-        self.tokenIdShort = try container.sdkDecodeRequired(.tokenIdShort)
-        self.apiToken = try container.sdkDecodeRequired(.apiToken)
-        self.s3SecretAccessKey = try container.sdkDecodeRequired(.s3SecretAccessKey)
-        self.scopes = try container.sdkDecodeRequired(.scopes)
-        self.branchId = try container.sdkDecodeRequired(.branchId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-            try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-        if let value = self.expiresAt {
+        tokenId = try container.sdkDecodeRequired(.tokenId)
+        tokenIdShort = try container.sdkDecodeRequired(.tokenIdShort)
+        apiToken = try container.sdkDecodeRequired(.apiToken)
+        s3SecretAccessKey = try container.sdkDecodeRequired(.s3SecretAccessKey)
+        scopes = try container.sdkDecodeRequired(.scopes)
+        branchId = try container.sdkDecodeRequired(.branchId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        name = try container.sdkDecodeIfPresent(.name)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        try sdkValidatePattern("branch_id", branchId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        if let value = expiresAt {
             try sdkValidateDateTime("expires_at", sdkWireString(value))
         }
     }
@@ -318,12 +318,12 @@ public struct CredentialSecret: Codable, Sendable, SdkResource {
     }
 }
 
-extension CredentialSecret {
-    public init(from decoder: Decoder) throws {
+public extension CredentialSecret {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tokenId = try container.sdkDecodeRequired(.tokenId)
-        self.apiToken = try container.sdkDecodeRequired(.apiToken)
-        self.s3SecretAccessKey = try container.sdkDecodeRequired(.s3SecretAccessKey)
+        tokenId = try container.sdkDecodeRequired(.tokenId)
+        apiToken = try container.sdkDecodeRequired(.apiToken)
+        s3SecretAccessKey = try container.sdkDecodeRequired(.s3SecretAccessKey)
     }
 }
 
@@ -350,21 +350,21 @@ public struct CreateCredentialRequest: Codable, Sendable {
         self.scopes = scopes
         self.principalType = principalType
         self.name = name
-            try validateItems("scopes", self.scopes, min: 1, max: 16)
+        try validateItems("scopes", self.scopes, min: 1, max: 16)
         if let value = self.name {
             try validateLength("name", value, min: nil, max: 256)
         }
     }
 }
 
-extension CreateCredentialRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateCredentialRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.scopes = try container.sdkDecodeRequired(.scopes)
-        self.principalType = try container.sdkDecodeRequired(.principalType)
-        self.name = try container.sdkDecodeIfPresent(.name)
-            try validateItems("scopes", self.scopes, min: 1, max: 16)
-        if let value = self.name {
+        scopes = try container.sdkDecodeRequired(.scopes)
+        principalType = try container.sdkDecodeRequired(.principalType)
+        name = try container.sdkDecodeIfPresent(.name)
+        try validateItems("scopes", scopes, min: 1, max: 16)
+        if let value = name {
             try validateLength("name", value, min: nil, max: 256)
         }
     }

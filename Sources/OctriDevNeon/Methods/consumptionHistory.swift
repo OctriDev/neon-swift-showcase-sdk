@@ -9,8 +9,8 @@ import Foundation
 
 public enum ConsumptionMethods {}
 
-extension ConsumptionMethods {
-    public struct GetConsumptionHistoryPerProjectOptions: Codable, Sendable {
+public extension ConsumptionMethods {
+    struct GetConsumptionHistoryPerProjectOptions: Codable, Sendable {
         public var from: Date
         public var to: Date
         public var granularity: ConsumptionHistoryGranularity
@@ -98,7 +98,7 @@ extension ConsumptionMethods {
     ///     comma-separated list in a single parameter value. - As an array of parameter
     ///     values: `metrics=cpu_seconds&metrics=ram_bytes` - As a comma-separated list
     ///     in a single parameter value: `metrics=cpu_seconds,ram_bytes`
-    public static func getConsumptionHistoryPerProject(
+    static func getConsumptionHistoryPerProject(
         config: ClientConfig,
         options: GetConsumptionHistoryPerProjectOptions,
         requestOptions: RequestOptions? = nil
@@ -142,8 +142,9 @@ extension ConsumptionMethods {
                 "404": GeneralError.self,
                 "406": GeneralError.self,
                 "429": GeneralError.self,
-                "default": GeneralError.self
-            ])
+                "default": GeneralError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

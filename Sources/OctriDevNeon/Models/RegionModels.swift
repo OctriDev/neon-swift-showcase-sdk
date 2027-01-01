@@ -17,10 +17,10 @@ public struct ActiveRegionsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ActiveRegionsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActiveRegionsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.regions = try container.sdkDecodeRequired(.regions)
+        regions = try container.sdkDecodeRequired(.regions)
     }
 }
 
@@ -46,22 +46,22 @@ public struct RegionResponse: Codable, Sendable {
         case geoLong = "geo_long"
     }
 
-    public init(regionId: String, name: String, `default`: Bool, geoLat: String, geoLong: String) {
+    public init(regionId: String, name: String, default: Bool, geoLat: String, geoLong: String) {
         self.regionId = regionId
         self.name = name
-        self.`default` = `default`
+        self.default = `default`
         self.geoLat = geoLat
         self.geoLong = geoLong
     }
 }
 
-extension RegionResponse {
-    public init(from decoder: Decoder) throws {
+public extension RegionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.regionId = try container.sdkDecodeRequired(.regionId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.`default` = try container.sdkDecodeRequired(.`default`)
-        self.geoLat = try container.sdkDecodeRequired(.geoLat)
-        self.geoLong = try container.sdkDecodeRequired(.geoLong)
+        regionId = try container.sdkDecodeRequired(.regionId)
+        name = try container.sdkDecodeRequired(.name)
+        self.default = try container.sdkDecodeRequired(.default)
+        geoLat = try container.sdkDecodeRequired(.geoLat)
+        geoLong = try container.sdkDecodeRequired(.geoLong)
     }
 }

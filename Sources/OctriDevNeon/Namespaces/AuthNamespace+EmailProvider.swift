@@ -7,19 +7,19 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthNamespace {
+public extension AuthNamespace {
     /// Sends a test email using the branch's already-saved custom SMTP configuration. Only the `recipient_email` is
     /// provided — the stored SMTP settings and password are used server-side, so the caller does not need to re-supply
     /// (or be able to read) the password. This avoids the GET response's masked password being sent back, which would
     /// fail SMTP authentication. Requires a configured custom SMTP provider on a Better Auth integration. A shared
     /// provider, a missing configuration, or a non-Better-Auth integration is rejected.
-    public func sendEmailProviderTest(
+    func sendEmailProviderTest(
         projectId: String,
         branchId: String,
         recipientEmail: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SendNeonAuthTestEmailResponse {
-        return try await AuthMethods.sendAuthEmailProviderTest(
+        try await AuthMethods.sendAuthEmailProviderTest(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -30,12 +30,12 @@ extension AuthNamespace {
 
     /// Retrieves the email provider configuration for the specified branch's Neon Auth integration, including the
     /// provider type and server settings.
-    public func getEmailProvider(
+    func getEmailProvider(
         projectId: String,
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthEmailServerConfigResponse {
-        return try await AuthMethods.getAuthEmailProvider(
+        try await AuthMethods.getAuthEmailProvider(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -54,13 +54,13 @@ extension AuthNamespace {
     /// omitted fields server-side. Legacy Stack Auth integrations do not merge and require all six `standard` fields
     /// (`host`, `port`, `username`, `password`, `sender_email`, `sender_name`) on every update; a partial `standard`
     /// body is rejected with 400.
-    public func updateEmailProvider(
+    func updateEmailProvider(
         projectId: String,
         branchId: String,
         body: NeonAuthEmailServerConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthEmailServerConfigResponse {
-        return try await AuthMethods.updateAuthEmailProvider(
+        try await AuthMethods.updateAuthEmailProvider(
             config: config,
             projectId: projectId,
             branchId: branchId,

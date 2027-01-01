@@ -7,7 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthNamespace {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension AuthNamespace {
     /// Sends a test email using the SMTP server settings supplied in the request body to verify connectivity and
     /// credentials. The request body must include the full SMTP server settings (`host`, `port`, `username`,
     /// `password`, `sender_email`, `sender_name`) and the `recipient_email` address. Deprecated: to test a branch's
@@ -16,11 +17,10 @@ extension AuthNamespace {
     /// testing an unsaved full configuration and for non-Better-Auth providers.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func sendTestEmail(
+    func sendTestEmail(
         options: AuthMethods.SendAuthTestEmailOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> SendNeonAuthTestEmailResponse {
-        return try await AuthMethods.sendAuthTestEmail(config: config, options: options, requestOptions: requestOptions)
+        try await AuthMethods.sendAuthTestEmail(config: config, options: options, requestOptions: requestOptions)
     }
 }

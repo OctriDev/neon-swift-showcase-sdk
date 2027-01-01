@@ -22,7 +22,7 @@ public final class BucketsNamespace: Sendable {
         accessLevel: BucketCreateRequestAccessLevel? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BucketResponse {
-        return try await BucketsMethods.createBuckets(
+        try await BucketsMethods.createBuckets(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -39,7 +39,7 @@ public final class BucketsNamespace: Sendable {
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BucketsListResponse {
-        return try await BucketsMethods.listBuckets(
+        try await BucketsMethods.listBuckets(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -55,7 +55,7 @@ public final class BucketsNamespace: Sendable {
         bucketName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await BucketsMethods.deleteBuckets(
+        try await BucketsMethods.deleteBuckets(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -79,7 +79,7 @@ public final class BucketsNamespace: Sendable {
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BucketObjectsListResponse {
-        return try await BucketsMethods.listBucketsObjects(
+        try await BucketsMethods.listBucketsObjects(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -107,7 +107,7 @@ public final class BucketsNamespace: Sendable {
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BucketObject, Swift.Error> {
-        return BucketsMethods.listBucketsObjectsPaginated(
+        BucketsMethods.listBucketsObjectsPaginated(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -130,7 +130,7 @@ public final class BucketsNamespace: Sendable {
         objectKey: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await BucketsMethods.deleteBucketsObject(
+        try await BucketsMethods.deleteBucketsObject(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -155,7 +155,7 @@ public final class BucketsNamespace: Sendable {
         objectKey: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Data {
-        return try await BucketsMethods.getBucketsObject(
+        try await BucketsMethods.getBucketsObject(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -180,7 +180,7 @@ public final class BucketsNamespace: Sendable {
         prefix: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BucketObjectsDeletePrefixResponse {
-        return try await BucketsMethods.deleteBucketsObjectsByPrefix(
+        try await BucketsMethods.deleteBucketsObjectsByPrefix(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -191,7 +191,7 @@ public final class BucketsNamespace: Sendable {
     }
 }
 
-extension BucketsNamespace {
+public extension BucketsNamespace {
     /// Returns a presigned URL that transfers bytes directly to or from the object's bucket on the specified branch,
     /// without the caller ever handling S3 credentials. The `operation` field selects the direction: - `upload` returns
     /// a presigned `PUT` URL (the caller `PUT`s the file bytes straight to `url` with the returned `headers`).
@@ -200,7 +200,7 @@ extension BucketsNamespace {
     /// builds the SigV4-signed URL against the branch's S3 data-plane host, returning it together with the HTTP method,
     /// any headers the caller must echo, and the URL's expiry. Served by the user's session (no customer S3 credentials
     /// required). **Note**: This endpoint is currently in Beta.
-    public func presignObject(
+    func presignObject(
         projectId: String,
         branchId: String,
         bucketName: String,
@@ -210,7 +210,7 @@ extension BucketsNamespace {
         expiresInSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PresignResponse {
-        return try await BucketsMethods.presignBucketsObject(
+        try await BucketsMethods.presignBucketsObject(
             config: config,
             projectId: projectId,
             branchId: branchId,

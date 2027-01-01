@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CredentialsMethods {
+public extension CredentialsMethods {
     /// Soft-deletes the credential. Idempotent. **Note**: This endpoint is currently in Beta.
     ///
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
     ///   - tokenId: The opaque credential id (e.g. nak_live_<32hex>).
-    public static func revokeCredential(
+    static func revokeCredential(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -33,7 +33,7 @@ extension CredentialsMethods {
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
                 "/credentials/",
-                sdkPathParameter("token_id", tokenId)
+                sdkPathParameter("token_id", tokenId),
             ].joined(),
             config: config,
             decoder: .empty,

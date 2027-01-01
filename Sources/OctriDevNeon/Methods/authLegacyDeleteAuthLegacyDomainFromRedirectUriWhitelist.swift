@@ -7,7 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthLegacyMethods {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension AuthLegacyMethods {
     /// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/domains` instead. Removal scheduled for March
     /// 1, 2026.
     ///
@@ -21,8 +22,7 @@ extension AuthLegacyMethods {
     ///     specified auth provider.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func deleteAuthLegacyDomainFromRedirectUriAllowlist(
+    static func deleteAuthLegacyDomainFromRedirectUriAllowlist(
         config: ClientConfig,
         projectId: String,
         authProvider: NeonAuthSupportedAuthProvider,
@@ -56,7 +56,7 @@ struct DeleteAuthLegacyDomainFromRedirectUriAllowlistRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.authProvider, forKey: SdkCodingKey("auth_provider"))
-        try keyedContainer.encode(self.domains, forKey: SdkCodingKey("domains"))
+        try keyedContainer.encode(authProvider, forKey: SdkCodingKey("auth_provider"))
+        try keyedContainer.encode(domains, forKey: SdkCodingKey("domains"))
     }
 }

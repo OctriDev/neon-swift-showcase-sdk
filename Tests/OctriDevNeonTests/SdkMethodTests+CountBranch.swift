@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("countBranch")
         let actual = try await client.branch.count(
-                    projectId: "a",
-                    search: "search"
-                )
+            projectId: "a",
+            search: "search"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("countBranch", "418")
         await example.expectError(418) {
-        try await client.branch.count(
-                    projectId: "a",
-                    search: "search"
-                )
+            try await client.branch.count(
+                projectId: "a",
+                search: "search"
+            )
         }
     }
 }

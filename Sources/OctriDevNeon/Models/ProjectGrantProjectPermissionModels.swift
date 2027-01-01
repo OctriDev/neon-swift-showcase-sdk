@@ -13,16 +13,16 @@ public struct GrantPermissionToProjectRequest: Codable, Sendable {
 
     public init(email: String) throws {
         self.email = email
-            try validateLength("email", self.email, min: 1, max: 256)
-            try sdkValidateEmail("email", self.email)
+        try validateLength("email", self.email, min: 1, max: 256)
+        try sdkValidateEmail("email", self.email)
     }
 }
 
-extension GrantPermissionToProjectRequest {
-    public init(from decoder: Decoder) throws {
+public extension GrantPermissionToProjectRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeRequired(.email)
-            try validateLength("email", self.email, min: 1, max: 256)
-            try sdkValidateEmail("email", self.email)
+        email = try container.sdkDecodeRequired(.email)
+        try validateLength("email", email, min: 1, max: 256)
+        try sdkValidateEmail("email", email)
     }
 }

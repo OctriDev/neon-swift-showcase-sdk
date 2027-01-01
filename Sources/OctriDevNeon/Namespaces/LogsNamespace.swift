@@ -29,7 +29,7 @@ public final class LogsNamespace: Sendable {
         options: LogsMethods.QueryLogsOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectBranchLogsQueryResponse {
-        return try await LogsMethods.queryLogs(config: config, options: options, requestOptions: requestOptions)
+        try await LogsMethods.queryLogs(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Lists the low-cardinality log fields observed on this branch whose distinct values can be discovered with the
@@ -41,7 +41,7 @@ public final class LogsNamespace: Sendable {
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectBranchLogFieldsResponse {
-        return try await LogsMethods.listLogsFields(
+        try await LogsMethods.listLogsFields(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -58,7 +58,7 @@ public final class LogsNamespace: Sendable {
         options: LogsMethods.ListLogsFieldValuesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectBranchLogFieldValuesResponse {
-        return try await LogsMethods.listLogsFieldValues(
+        try await LogsMethods.listLogsFieldValues(
             config: config,
             options: options,
             requestOptions: requestOptions

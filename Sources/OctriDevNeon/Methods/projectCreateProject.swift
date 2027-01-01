@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectMethods {
+public extension ProjectMethods {
     /// Creates a Neon project within an organization. If using a personal API key, include the `org_id` parameter to
     /// specify which organization to create the project in. If using an org API key, `org_id` is automatically inferred
     /// from the key. Plan limits define how many projects you can create. For more information, see [Manage
@@ -18,7 +18,7 @@ extension ProjectMethods {
     /// - Parameters:
     ///   - project: Configuration for the new project, including name, region, and
     ///     Postgres compute and storage settings.
-    public static func createProject(
+    static func createProject(
         config: ClientConfig,
         project: ProjectCreateRequestProject,
         requestOptions: RequestOptions? = nil
@@ -53,7 +53,7 @@ extension ProjectMethods {
     ///     listed in the "unavailable" attribute of the response. If not specified, an
     ///     implicit implementation defined timeout is chosen with the same behaviour as
     ///     above
-    public static func listSharedProjects(
+    static func listSharedProjects(
         config: ClientConfig,
         cursor: String? = nil,
         limit: Int? = nil,
@@ -61,11 +61,11 @@ extension ProjectMethods {
         timeout: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListSharedProjectsResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 400)
         }
 
-        if let timeout = timeout {
+        if let timeout {
             try validateRange("timeout", Double(timeout), min: 100, max: 30000)
         }
 
@@ -82,7 +82,8 @@ extension ProjectMethods {
             decoder: .json,
             operationId: "listSharedProjects",
             options: requestOptions,
-            errors: ["default": GeneralError.self])
+            errors: ["default": GeneralError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -92,6 +93,6 @@ struct CreateProjectRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.project, forKey: SdkCodingKey("project"))
+        try keyedContainer.encode(project, forKey: SdkCodingKey("project"))
     }
 }

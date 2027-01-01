@@ -16,15 +16,15 @@ public struct Pagination: Codable, Sendable {
 
     public init(cursor: String) throws {
         self.cursor = cursor
-            try validateLength("cursor", self.cursor, min: 1, max: nil)
+        try validateLength("cursor", self.cursor, min: 1, max: nil)
     }
 }
 
-extension Pagination {
-    public init(from decoder: Decoder) throws {
+public extension Pagination {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cursor = try container.sdkDecodeRequired(.cursor)
-            try validateLength("cursor", self.cursor, min: 1, max: nil)
+        cursor = try container.sdkDecodeRequired(.cursor)
+        try validateLength("cursor", cursor, min: 1, max: nil)
     }
 }
 
@@ -43,9 +43,9 @@ public struct PaginationResponse: Codable, Sendable {
     }
 }
 
-extension PaginationResponse {
-    public init(from decoder: Decoder) throws {
+public extension PaginationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }

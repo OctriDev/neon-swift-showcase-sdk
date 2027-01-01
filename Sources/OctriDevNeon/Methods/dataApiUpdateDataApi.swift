@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DataApiMethods {
+public extension DataApiMethods {
     /// Updates the Neon Data API configuration for the specified branch. You can optionally provide settings to update
     /// the Data API configuration. The schema cache is always refreshed as part of this operation.
     ///
@@ -16,7 +16,7 @@ extension DataApiMethods {
     ///   - branchId: The Neon branch ID
     ///   - databaseName: The database name
     ///   - settings: Configuration settings for the Neon Data API.
-    public static func updateDataApi(
+    static func updateDataApi(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -38,7 +38,7 @@ extension DataApiMethods {
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
                 "/data-api/",
-                sdkPathParameter("database_name", databaseName)
+                sdkPathParameter("database_name", databaseName),
             ].joined(),
             config: config,
             body: requestBody,
@@ -57,7 +57,7 @@ extension DataApiMethods {
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
     ///   - databaseName: The database name
-    public static func deleteDataApi(
+    static func deleteDataApi(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -76,7 +76,7 @@ extension DataApiMethods {
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
                 "/data-api/",
-                sdkPathParameter("database_name", databaseName)
+                sdkPathParameter("database_name", databaseName),
             ].joined(),
             config: config,
             decoder: .json,
@@ -93,6 +93,6 @@ struct UpdateDataApiRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.settings, forKey: SdkCodingKey("settings"))
+        try keyedContainer.encodeIfPresent(settings, forKey: SdkCodingKey("settings"))
     }
 }

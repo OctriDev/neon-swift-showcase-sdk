@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthMethods {
+public extension AuthMethods {
     /// Lists the OAuth providers configured for the specified branch's Neon Auth integration.
     ///
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
-    public static func listAuthOauthProviders(
+    static func listAuthOauthProviders(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -30,7 +30,7 @@ extension AuthMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/auth/oauth_providers"
+                "/auth/oauth_providers",
             ].joined(),
             config: config,
             decoder: .json,
@@ -55,7 +55,7 @@ extension AuthMethods {
     ///   - microsoftTenantId: Tenant ID for the Microsoft OAuth provider. Only
     ///     relevant when the OAuth provider is Microsoft; omit or leave blank for other
     ///     providers.
-    public static func addAuthOauthProvider(
+    static func addAuthOauthProvider(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -83,7 +83,7 @@ extension AuthMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/auth/oauth_providers"
+                "/auth/oauth_providers",
             ].joined(),
             config: config,
             body: requestBody,
@@ -104,9 +104,9 @@ struct AddAuthOauthProviderRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.id, forKey: SdkCodingKey("id"))
-        try keyedContainer.encodeIfPresent(self.clientId, forKey: SdkCodingKey("client_id"))
-        try keyedContainer.encodeIfPresent(self.clientSecret, forKey: SdkCodingKey("client_secret"))
-        try keyedContainer.encodeIfPresent(self.microsoftTenantId, forKey: SdkCodingKey("microsoft_tenant_id"))
+        try keyedContainer.encode(id, forKey: SdkCodingKey("id"))
+        try keyedContainer.encodeIfPresent(clientId, forKey: SdkCodingKey("client_id"))
+        try keyedContainer.encodeIfPresent(clientSecret, forKey: SdkCodingKey("client_secret"))
+        try keyedContainer.encodeIfPresent(microsoftTenantId, forKey: SdkCodingKey("microsoft_tenant_id"))
     }
 }

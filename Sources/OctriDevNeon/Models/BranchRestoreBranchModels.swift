@@ -37,22 +37,22 @@ public struct BranchRestoreRequest: Codable, Sendable {
         self.sourceLsn = sourceLsn
         self.sourceTimestamp = sourceTimestamp
         self.preserveUnderName = preserveUnderName
-            try sdkValidatePattern("source_branch_id", self.sourceBranchId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidatePattern("source_branch_id", self.sourceBranchId, #"^[a-z0-9-]{1,60}$"#)
         if let value = self.sourceTimestamp {
             try sdkValidateDateTime("source_timestamp", sdkWireString(value))
         }
     }
 }
 
-extension BranchRestoreRequest {
-    public init(from decoder: Decoder) throws {
+public extension BranchRestoreRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sourceBranchId = try container.sdkDecodeRequired(.sourceBranchId)
-        self.sourceLsn = try container.sdkDecodeIfPresent(.sourceLsn)
-        self.sourceTimestamp = try container.sdkDecodeIfPresent(.sourceTimestamp)
-        self.preserveUnderName = try container.sdkDecodeIfPresent(.preserveUnderName)
-            try sdkValidatePattern("source_branch_id", self.sourceBranchId, #"^[a-z0-9-]{1,60}$"#)
-        if let value = self.sourceTimestamp {
+        sourceBranchId = try container.sdkDecodeRequired(.sourceBranchId)
+        sourceLsn = try container.sdkDecodeIfPresent(.sourceLsn)
+        sourceTimestamp = try container.sdkDecodeIfPresent(.sourceTimestamp)
+        preserveUnderName = try container.sdkDecodeIfPresent(.preserveUnderName)
+        try sdkValidatePattern("source_branch_id", sourceBranchId, #"^[a-z0-9-]{1,60}$"#)
+        if let value = sourceTimestamp {
             try sdkValidateDateTime("source_timestamp", sdkWireString(value))
         }
     }

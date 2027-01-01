@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthMethods {
+public extension AuthMethods {
     /// Deletes an OAuth provider from the specified project.
     ///
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
     ///   - oauthProviderId: The OAuth provider ID
-    public static func deleteAuthOauthProvider(
+    static func deleteAuthOauthProvider(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -33,7 +33,7 @@ extension AuthMethods {
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
                 "/auth/oauth_providers/",
-                sdkPathParameter("oauth_provider_id", oauthProviderId)
+                sdkPathParameter("oauth_provider_id", oauthProviderId),
             ].joined(),
             config: config,
             decoder: .empty,

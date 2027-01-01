@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getOperation")
         let actual = try await client.operation.get(
-                    projectId: "a",
-                    operationId: "00000000-0000-4000-8000-000000000000"
-                )
+            projectId: "a",
+            operationId: "00000000-0000-4000-8000-000000000000"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("getOperation", "418")
         await example.expectError(418) {
-        try await client.operation.get(
-                    projectId: "a",
-                    operationId: "00000000-0000-4000-8000-000000000000"
-                )
+            try await client.operation.get(
+                projectId: "a",
+                operationId: "00000000-0000-4000-8000-000000000000"
+            )
         }
     }
 
@@ -31,10 +31,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listOperation")
         let actual = try await client.operation.list(
-                    projectId: "a",
-                    cursor: "cursor",
-                    limit: 1
-                )
+            projectId: "a",
+            cursor: "cursor",
+            limit: 1
+        )
         try example.expect(actual)
     }
 
@@ -42,11 +42,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("listOperation", "418")
         await example.expectError(418) {
-        try await client.operation.list(
-                    projectId: "a",
-                    cursor: "cursor",
-                    limit: 1
-                )
+            try await client.operation.list(
+                projectId: "a",
+                cursor: "cursor",
+                limit: 1
+            )
         }
     }
 }

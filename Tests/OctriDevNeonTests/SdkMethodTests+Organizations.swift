@@ -9,23 +9,23 @@ extension SdkMethodTests {
     func testAssignOrganizationVpcEndpoint() async throws {
         let client = try mockClient()
         _ = try await client.organizations.assignVpcEndpoint(
-                    orgId: "a",
-                    regionId: "region-1",
-                    vpcEndpointId: "vpc_endpoint-1",
-                    label: "label"
-                )
+            orgId: "a",
+            regionId: "region-1",
+            vpcEndpointId: "vpc_endpoint-1",
+            label: "label"
+        )
     }
 
     func testAssignOrganizationVpcEndpoint418() async throws {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("assignOrganizationVPCEndpoint", "418")
         await example.expectError(418) {
-        try await client.organizations.assignVpcEndpoint(
-                    orgId: "a",
-                    regionId: "region-1",
-                    vpcEndpointId: "vpc_endpoint-1",
-                    label: "label"
-                )
+            try await client.organizations.assignVpcEndpoint(
+                orgId: "a",
+                regionId: "region-1",
+                vpcEndpointId: "vpc_endpoint-1",
+                label: "label"
+            )
         }
     }
 
@@ -33,9 +33,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createOrganizationInvitations")
         let actual = try await client.organizations.createInvitations(
-                    orgId: "a",
-                    invitations: example.argument("invitations")
-                )
+            orgId: "a",
+            invitations: example.argument("invitations")
+        )
         try example.expect(actual)
     }
 
@@ -43,10 +43,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("createOrganizationInvitations", "418")
         await example.expectError(418) {
-        try await client.organizations.createInvitations(
-                    orgId: "a",
-                    invitations: example.argument("invitations")
-                )
+            try await client.organizations.createInvitations(
+                orgId: "a",
+                invitations: example.argument("invitations")
+            )
         }
     }
 
@@ -54,9 +54,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("createOrganizationsApiKey")
         let actual = try await client.organizations.createApiKey(
-                    orgId: "a",
-                    body: example.argument("body")
-                )
+            orgId: "a",
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -64,10 +64,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("createOrganizationsApiKey", "418")
         await example.expectError(418) {
-        try await client.organizations.createApiKey(
-                    orgId: "a",
-                    body: example.argument("body")
-                )
+            try await client.organizations.createApiKey(
+                orgId: "a",
+                body: example.argument("body")
+            )
         }
     }
 
@@ -75,8 +75,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("deleteOrganizationSpendingLimit")
         let actual = try await client.organizations.deleteSpendingLimit(
-                    orgId: "a"
-                )
+            orgId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -84,30 +84,30 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("deleteOrganizationSpendingLimit", "418")
         await example.expectError(418) {
-        try await client.organizations.deleteSpendingLimit(
-                    orgId: "a"
-                )
+            try await client.organizations.deleteSpendingLimit(
+                orgId: "a"
+            )
         }
     }
 
     func testDeleteOrganizationVpcEndpoint() async throws {
         let client = try mockClient()
         _ = try await client.organizations.deleteVpcEndpoint(
-                    orgId: "a",
-                    regionId: "region-1",
-                    vpcEndpointId: "vpc_endpoint-1"
-                )
+            orgId: "a",
+            regionId: "region-1",
+            vpcEndpointId: "vpc_endpoint-1"
+        )
     }
 
     func testDeleteOrganizationVpcEndpoint418() async throws {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("deleteOrganizationVPCEndpoint", "418")
         await example.expectError(418) {
-        try await client.organizations.deleteVpcEndpoint(
-                    orgId: "a",
-                    regionId: "region-1",
-                    vpcEndpointId: "vpc_endpoint-1"
-                )
+            try await client.organizations.deleteVpcEndpoint(
+                orgId: "a",
+                regionId: "region-1",
+                vpcEndpointId: "vpc_endpoint-1"
+            )
         }
     }
 
@@ -115,8 +115,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getOrganization")
         let actual = try await client.organizations.get(
-                    orgId: "a"
-                )
+            orgId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -124,9 +124,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("getOrganization", "418")
         await example.expectError(418) {
-        try await client.organizations.get(
-                    orgId: "a"
-                )
+            try await client.organizations.get(
+                orgId: "a"
+            )
         }
     }
 
@@ -134,9 +134,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getOrganizationMember")
         let actual = try await client.organizations.getMember(
-                    orgId: "a",
-                    memberId: "00000000-0000-4000-8000-000000000000"
-                )
+            orgId: "a",
+            memberId: "00000000-0000-4000-8000-000000000000"
+        )
         try example.expect(actual)
     }
 
@@ -144,10 +144,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("getOrganizationMember", "418")
         await example.expectError(418) {
-        try await client.organizations.getMember(
-                    orgId: "a",
-                    memberId: "00000000-0000-4000-8000-000000000000"
-                )
+            try await client.organizations.getMember(
+                orgId: "a",
+                memberId: "00000000-0000-4000-8000-000000000000"
+            )
         }
     }
 
@@ -155,8 +155,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getOrganizationSpendingLimit")
         let actual = try await client.organizations.getSpendingLimit(
-                    orgId: "a"
-                )
+            orgId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -164,9 +164,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("getOrganizationSpendingLimit", "418")
         await example.expectError(418) {
-        try await client.organizations.getSpendingLimit(
-                    orgId: "a"
-                )
+            try await client.organizations.getSpendingLimit(
+                orgId: "a"
+            )
         }
     }
 
@@ -174,10 +174,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getOrganizationsVpcEndpoint")
         let actual = try await client.organizations.getVpcEndpoint(
-                    orgId: "a",
-                    regionId: "region-1",
-                    vpcEndpointId: "vpc_endpoint-1"
-                )
+            orgId: "a",
+            regionId: "region-1",
+            vpcEndpointId: "vpc_endpoint-1"
+        )
         try example.expect(actual)
     }
 
@@ -185,11 +185,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("getOrganizationsVpcEndpoint", "418")
         await example.expectError(418) {
-        try await client.organizations.getVpcEndpoint(
-                    orgId: "a",
-                    regionId: "region-1",
-                    vpcEndpointId: "vpc_endpoint-1"
-                )
+            try await client.organizations.getVpcEndpoint(
+                orgId: "a",
+                regionId: "region-1",
+                vpcEndpointId: "vpc_endpoint-1"
+            )
         }
     }
 
@@ -197,8 +197,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listOrganizationsApiKeys")
         let actual = try await client.organizations.listApiKeys(
-                    orgId: "a"
-                )
+            orgId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -206,9 +206,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("listOrganizationsApiKeys", "418")
         await example.expectError(418) {
-        try await client.organizations.listApiKeys(
-                    orgId: "a"
-                )
+            try await client.organizations.listApiKeys(
+                orgId: "a"
+            )
         }
     }
 
@@ -216,8 +216,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listOrganizationsInvitations")
         let actual = try await client.organizations.listInvitations(
-                    orgId: "a"
-                )
+            orgId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -225,9 +225,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("listOrganizationsInvitations", "418")
         await example.expectError(418) {
-        try await client.organizations.listInvitations(
-                    orgId: "a"
-                )
+            try await client.organizations.listInvitations(
+                orgId: "a"
+            )
         }
     }
 
@@ -235,12 +235,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listOrganizationsMembers")
         let actual = try await client.organizations.listMembers(
-                    orgId: "a",
-                    sortBy: example.argument("sortBy"),
-                    cursor: "cursor",
-                    sortOrder: example.argument("sortOrder"),
-                    limit: 1
-                )
+            orgId: "a",
+            sortBy: example.argument("sortBy"),
+            cursor: "cursor",
+            sortOrder: example.argument("sortOrder"),
+            limit: 1
+        )
         try example.expect(actual)
     }
 
@@ -248,13 +248,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("listOrganizationsMembers", "418")
         await example.expectError(418) {
-        try await client.organizations.listMembers(
-                    orgId: "a",
-                    sortBy: example.argument("sortBy"),
-                    cursor: "cursor",
-                    sortOrder: example.argument("sortOrder"),
-                    limit: 1
-                )
+            try await client.organizations.listMembers(
+                orgId: "a",
+                sortBy: example.argument("sortBy"),
+                cursor: "cursor",
+                sortOrder: example.argument("sortOrder"),
+                limit: 1
+            )
         }
     }
 
@@ -262,9 +262,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listOrganizationVPCEndpoints")
         let actual = try await client.organizations.listVpcEndpoints(
-                    orgId: "a",
-                    regionId: "region-1"
-                )
+            orgId: "a",
+            regionId: "region-1"
+        )
         try example.expect(actual)
     }
 
@@ -272,10 +272,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("listOrganizationVPCEndpoints", "418")
         await example.expectError(418) {
-        try await client.organizations.listVpcEndpoints(
-                    orgId: "a",
-                    regionId: "region-1"
-                )
+            try await client.organizations.listVpcEndpoints(
+                orgId: "a",
+                regionId: "region-1"
+            )
         }
     }
 
@@ -283,8 +283,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listOrganizationVPCEndpointsAllRegions")
         let actual = try await client.organizations.listVpcEndpointsAllRegions(
-                    orgId: "a"
-                )
+            orgId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -292,9 +292,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("listOrganizationVPCEndpointsAllRegions", "418")
         await example.expectError(418) {
-        try await client.organizations.listVpcEndpointsAllRegions(
-                    orgId: "a"
-                )
+            try await client.organizations.listVpcEndpointsAllRegions(
+                orgId: "a"
+            )
         }
     }
 
@@ -302,9 +302,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("removeOrganizationMember")
         let actual = try await client.organizations.removeMember(
-                    orgId: "a",
-                    memberId: "00000000-0000-4000-8000-000000000000"
-                )
+            orgId: "a",
+            memberId: "00000000-0000-4000-8000-000000000000"
+        )
         try example.expect(actual)
     }
 
@@ -312,10 +312,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("removeOrganizationMember", "418")
         await example.expectError(418) {
-        try await client.organizations.removeMember(
-                    orgId: "a",
-                    memberId: "00000000-0000-4000-8000-000000000000"
-                )
+            try await client.organizations.removeMember(
+                orgId: "a",
+                memberId: "00000000-0000-4000-8000-000000000000"
+            )
         }
     }
 
@@ -323,9 +323,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("revokeOrganizationsApiKey")
         let actual = try await client.organizations.revokeApiKey(
-                    orgId: "a",
-                    keyId: 1
-                )
+            orgId: "a",
+            keyId: 1
+        )
         try example.expect(actual)
     }
 
@@ -333,10 +333,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("revokeOrganizationsApiKey", "418")
         await example.expectError(418) {
-        try await client.organizations.revokeApiKey(
-                    orgId: "a",
-                    keyId: 1
-                )
+            try await client.organizations.revokeApiKey(
+                orgId: "a",
+                keyId: 1
+            )
         }
     }
 
@@ -344,9 +344,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("setOrganizationSpendingLimit")
         let actual = try await client.organizations.setSpendingLimit(
-                    orgId: "a",
-                    spendingLimitCents: 1
-                )
+            orgId: "a",
+            spendingLimitCents: 1
+        )
         try example.expect(actual)
     }
 
@@ -354,10 +354,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("setOrganizationSpendingLimit", "418")
         await example.expectError(418) {
-        try await client.organizations.setSpendingLimit(
-                    orgId: "a",
-                    spendingLimitCents: 1
-                )
+            try await client.organizations.setSpendingLimit(
+                orgId: "a",
+                spendingLimitCents: 1
+            )
         }
     }
 
@@ -365,10 +365,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("transferOrganizationsProjects")
         let actual = try await client.organizations.transferProjects(
-                    sourceOrgId: "a",
-                    destinationOrgId: "a",
-                    projectIds: ["a"]
-                )
+            sourceOrgId: "a",
+            destinationOrgId: "a",
+            projectIds: ["a"]
+        )
         try example.expect(actual)
     }
 
@@ -376,11 +376,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 406)
         let example = try MethodExample("transferOrganizationsProjects", "406")
         await example.expectError(406) {
-        try await client.organizations.transferProjects(
-                    sourceOrgId: "a",
-                    destinationOrgId: "a",
-                    projectIds: ["a"]
-                )
+            try await client.organizations.transferProjects(
+                sourceOrgId: "a",
+                destinationOrgId: "a",
+                projectIds: ["a"]
+            )
         }
     }
 
@@ -388,10 +388,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateOrganizationMember")
         let actual = try await client.organizations.updateMember(
-                    orgId: "a",
-                    memberId: "00000000-0000-4000-8000-000000000000",
-                    role: example.argument("role")
-                )
+            orgId: "a",
+            memberId: "00000000-0000-4000-8000-000000000000",
+            role: example.argument("role")
+        )
         try example.expect(actual)
     }
 
@@ -399,11 +399,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("updateOrganizationMember", "418")
         await example.expectError(418) {
-        try await client.organizations.updateMember(
-                    orgId: "a",
-                    memberId: "00000000-0000-4000-8000-000000000000",
-                    role: example.argument("role")
-                )
+            try await client.organizations.updateMember(
+                orgId: "a",
+                memberId: "00000000-0000-4000-8000-000000000000",
+                role: example.argument("role")
+            )
         }
     }
 }

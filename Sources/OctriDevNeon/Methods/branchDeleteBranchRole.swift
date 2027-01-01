@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BranchMethods {
+public extension BranchMethods {
     /// Deletes the specified Postgres role from the branch. For related information, see [Manage
     /// roles](https://neon.com/docs/manage/roles/).
     ///
@@ -15,7 +15,7 @@ extension BranchMethods {
     ///   - projectId: The Neon project ID
     ///   - branchId: The branch ID
     ///   - roleName: The role name
-    public static func deleteBranchRole(
+    static func deleteBranchRole(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -34,7 +34,7 @@ extension BranchMethods {
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
                 "/roles/",
-                sdkPathParameter("role_name", roleName)
+                sdkPathParameter("role_name", roleName),
             ].joined(),
             config: config,
             decoder: .json,
@@ -52,7 +52,7 @@ extension BranchMethods {
     ///   - projectId: The Neon project ID
     ///   - branchId: The branch ID
     ///   - roleName: The role name
-    public static func getBranchRolePassword(
+    static func getBranchRolePassword(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -72,7 +72,7 @@ extension BranchMethods {
                 sdkPathParameter("branch_id", branchId),
                 "/roles/",
                 sdkPathParameter("role_name", roleName),
-                "/reveal_password"
+                "/reveal_password",
             ].joined(),
             config: config,
             decoder: .json,

@@ -63,15 +63,15 @@ public struct NeonAuthOrganizationConfigUpdate: Codable, Sendable {
     }
 }
 
-extension NeonAuthOrganizationConfigUpdate {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthOrganizationConfigUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-        self.organizationLimit = try container.sdkDecodeIfPresent(.organizationLimit)
-        self.membershipLimit = try container.sdkDecodeIfPresent(.membershipLimit)
-        self.creatorRole = try container.sdkDecodeIfPresent(.creatorRole)
-        self.sendInvitationEmail = try container.sdkDecodeIfPresent(.sendInvitationEmail)
-        if let value = self.organizationLimit {
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        organizationLimit = try container.sdkDecodeIfPresent(.organizationLimit)
+        membershipLimit = try container.sdkDecodeIfPresent(.membershipLimit)
+        creatorRole = try container.sdkDecodeIfPresent(.creatorRole)
+        sendInvitationEmail = try container.sdkDecodeIfPresent(.sendInvitationEmail)
+        if let value = organizationLimit {
             try validateRange(
                 "organization_limit",
                 Double(value),
@@ -82,7 +82,7 @@ extension NeonAuthOrganizationConfigUpdate {
                 multipleOf: nil
             )
         }
-        if let value = self.membershipLimit {
+        if let value = membershipLimit {
             try validateRange(
                 "membership_limit",
                 Double(value),

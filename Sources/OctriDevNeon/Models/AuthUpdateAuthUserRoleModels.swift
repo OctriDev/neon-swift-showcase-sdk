@@ -17,10 +17,10 @@ public struct UpdateNeonAuthUserRoleResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension UpdateNeonAuthUserRoleResponse {
-    public init(from decoder: Decoder) throws {
+public extension UpdateNeonAuthUserRoleResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -36,14 +36,14 @@ public struct UpdateNeonAuthUserRoleRequest: Codable, Sendable {
 
     public init(roles: [String]) throws {
         self.roles = roles
-            try validateItems("roles", self.roles, min: 1, max: nil)
+        try validateItems("roles", self.roles, min: 1, max: nil)
     }
 }
 
-extension UpdateNeonAuthUserRoleRequest {
-    public init(from decoder: Decoder) throws {
+public extension UpdateNeonAuthUserRoleRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.roles = try container.sdkDecodeRequired(.roles)
-            try validateItems("roles", self.roles, min: 1, max: nil)
+        roles = try container.sdkDecodeRequired(.roles)
+        try validateItems("roles", roles, min: 1, max: nil)
     }
 }

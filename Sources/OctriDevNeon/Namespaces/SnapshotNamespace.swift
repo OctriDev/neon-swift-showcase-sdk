@@ -23,7 +23,7 @@ public final class SnapshotNamespace: Sendable {
         expiresAt: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateSnapshotResponse {
-        return try await SnapshotMethods.createSnapshot(
+        try await SnapshotMethods.createSnapshot(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -38,7 +38,7 @@ public final class SnapshotNamespace: Sendable {
     /// Lists the snapshots for the specified project. Each snapshot represents a point-in-time backup of the project
     /// data.
     public func list(projectId: String, requestOptions: RequestOptions? = nil) async throws -> ListSnapshotsResponse {
-        return try await SnapshotMethods.listSnapshots(
+        try await SnapshotMethods.listSnapshots(
             config: config,
             projectId: projectId,
             requestOptions: requestOptions
@@ -54,7 +54,7 @@ public final class SnapshotNamespace: Sendable {
         snapshotId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OperationsResponse {
-        return try await SnapshotMethods.deleteSnapshot(
+        try await SnapshotMethods.deleteSnapshot(
             config: config,
             projectId: projectId,
             snapshotId: snapshotId,
@@ -73,7 +73,7 @@ public final class SnapshotNamespace: Sendable {
         snapshot: SnapshotUpdateRequestSnapshot,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateSnapshotResponse {
-        return try await SnapshotMethods.updateSnapshot(
+        try await SnapshotMethods.updateSnapshot(
             config: config,
             projectId: projectId,
             snapshotId: snapshotId,
@@ -93,7 +93,7 @@ public final class SnapshotNamespace: Sendable {
         finalizeRestore: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RestoreSnapshotResponse {
-        return try await SnapshotMethods.restoreSnapshot(
+        try await SnapshotMethods.restoreSnapshot(
             config: config,
             projectId: projectId,
             snapshotId: snapshotId,
@@ -111,7 +111,7 @@ public final class SnapshotNamespace: Sendable {
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BackupSchedule {
-        return try await SnapshotMethods.getSnapshotSchedule(
+        try await SnapshotMethods.getSnapshotSchedule(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -127,7 +127,7 @@ public final class SnapshotNamespace: Sendable {
         schedule: [BackupScheduleItem],
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyResponse {
-        return try await SnapshotMethods.setSnapshotSchedule(
+        try await SnapshotMethods.setSnapshotSchedule(
             config: config,
             projectId: projectId,
             branchId: branchId,

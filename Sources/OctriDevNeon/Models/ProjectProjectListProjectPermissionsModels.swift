@@ -16,9 +16,9 @@ public struct ProjectPermissions: Codable, Sendable, SdkResource {
     }
 }
 
-extension ProjectPermissions {
-    public init(from decoder: Decoder) throws {
+public extension ProjectPermissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectPermissions = try container.sdkDecodeRequired(.projectPermissions)
+        projectPermissions = try container.sdkDecodeRequired(.projectPermissions)
     }
 }

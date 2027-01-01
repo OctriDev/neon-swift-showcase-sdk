@@ -9,7 +9,7 @@ import Foundation
 
 public enum RealtimeMethods {}
 
-extension RealtimeMethods {
+public extension RealtimeMethods {
     /// Retrieves whether Realtime is enabled for the branch, whether a change is still being applied, and, once
     /// provisioned, its invocation URL and allowed origins. The shared secret is returned by `GET
     /// /projects/{project_id}/branches/{branch_id}/realtime/secret`.
@@ -17,7 +17,7 @@ extension RealtimeMethods {
     /// - Parameters:
     ///   - projectId: The project ID
     ///   - branchId: The branch ID
-    public static func getRealtime(
+    static func getRealtime(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -34,7 +34,7 @@ extension RealtimeMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/realtime"
+                "/realtime",
             ].joined(),
             config: config,
             decoder: .json,
@@ -54,7 +54,7 @@ extension RealtimeMethods {
     ///   - allowedOrigins: The browser origins allowed to connect, each `http` or
     ///     `https` with a host and optional port and no path. An empty list, or `*`
     ///     alone, allows any origin. Omitted keeps the current or inherited value.
-    public static func enableRealtime(
+    static func enableRealtime(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -65,7 +65,7 @@ extension RealtimeMethods {
 
         try sdkValidatePattern("branch_id", branchId, #"^[a-z0-9-]{1,60}$"#)
 
-        if let allowedOrigins = allowedOrigins {
+        if let allowedOrigins {
             try validateItems("allowed_origins", allowedOrigins, max: 16)
         }
 
@@ -78,7 +78,7 @@ extension RealtimeMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/realtime"
+                "/realtime",
             ].joined(),
             config: config,
             body: requestBody,
@@ -96,6 +96,6 @@ struct EnableRealtimeRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.allowedOrigins, forKey: SdkCodingKey("allowed_origins"))
+        try keyedContainer.encodeIfPresent(allowedOrigins, forKey: SdkCodingKey("allowed_origins"))
     }
 }

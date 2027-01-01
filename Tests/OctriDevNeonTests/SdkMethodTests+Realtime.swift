@@ -9,40 +9,40 @@ extension SdkMethodTests {
     func testDisableRealtime() async throws {
         let client = try mockClient()
         _ = try await client.realtime.disable(
-                    projectId: "a",
-                    branchId: "a"
-                )
+            projectId: "a",
+            branchId: "a"
+        )
     }
 
     func testDisableRealtime418() async throws {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("disableRealtime", "418")
         await example.expectError(418) {
-        try await client.realtime.disable(
-                    projectId: "a",
-                    branchId: "a"
-                )
+            try await client.realtime.disable(
+                projectId: "a",
+                branchId: "a"
+            )
         }
     }
 
     func testEnableRealtime() async throws {
         let client = try mockClient()
         _ = try await client.realtime.enable(
-                    projectId: "a",
-                    branchId: "a",
-                    allowedOrigins: ["*"]
-                )
+            projectId: "a",
+            branchId: "a",
+            allowedOrigins: ["*"]
+        )
     }
 
     func testEnableRealtime418() async throws {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("enableRealtime", "418")
         await example.expectError(418) {
-        try await client.realtime.enable(
-                    projectId: "a",
-                    branchId: "a",
-                    allowedOrigins: ["*"]
-                )
+            try await client.realtime.enable(
+                projectId: "a",
+                branchId: "a",
+                allowedOrigins: ["*"]
+            )
         }
     }
 
@@ -50,9 +50,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getRealtime")
         let actual = try await client.realtime.get(
-                    projectId: "a",
-                    branchId: "a"
-                )
+            projectId: "a",
+            branchId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -60,10 +60,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("getRealtime", "418")
         await example.expectError(418) {
-        try await client.realtime.get(
-                    projectId: "a",
-                    branchId: "a"
-                )
+            try await client.realtime.get(
+                projectId: "a",
+                branchId: "a"
+            )
         }
     }
 
@@ -71,9 +71,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getRealtimeSecret")
         let actual = try await client.realtime.getSecret(
-                    projectId: "a",
-                    branchId: "a"
-                )
+            projectId: "a",
+            branchId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -81,29 +81,29 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("getRealtimeSecret", "418")
         await example.expectError(418) {
-        try await client.realtime.getSecret(
-                    projectId: "a",
-                    branchId: "a"
-                )
+            try await client.realtime.getSecret(
+                projectId: "a",
+                branchId: "a"
+            )
         }
     }
 
     func testRotateRealtimeSecret() async throws {
         let client = try mockClient()
         _ = try await client.realtime.rotateSecret(
-                    projectId: "a",
-                    branchId: "a"
-                )
+            projectId: "a",
+            branchId: "a"
+        )
     }
 
     func testRotateRealtimeSecret418() async throws {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("rotateRealtimeSecret", "418")
         await example.expectError(418) {
-        try await client.realtime.rotateSecret(
-                    projectId: "a",
-                    branchId: "a"
-                )
+            try await client.realtime.rotateSecret(
+                projectId: "a",
+                branchId: "a"
+            )
         }
     }
 }

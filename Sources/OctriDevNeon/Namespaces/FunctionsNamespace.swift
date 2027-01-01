@@ -21,7 +21,7 @@ public final class FunctionsNamespace: Sendable {
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListFunctionsResponse {
-        return try await FunctionsMethods.listFunctions(
+        try await FunctionsMethods.listFunctions(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -38,7 +38,7 @@ public final class FunctionsNamespace: Sendable {
         slug: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonFunctionResponse {
-        return try await FunctionsMethods.getFunctions(
+        try await FunctionsMethods.getFunctions(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -60,7 +60,7 @@ public final class FunctionsNamespace: Sendable {
         name: String?,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonFunctionResponse {
-        return try await FunctionsMethods.updateFunctions(
+        try await FunctionsMethods.updateFunctions(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -78,7 +78,7 @@ public final class FunctionsNamespace: Sendable {
         slug: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await FunctionsMethods.deleteFunctions(
+        try await FunctionsMethods.deleteFunctions(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -103,7 +103,7 @@ public final class FunctionsNamespace: Sendable {
         environment: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonFunctionDeploymentResponse {
-        return try await FunctionsMethods.createFunctionsDeployment(
+        try await FunctionsMethods.createFunctionsDeployment(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -125,7 +125,7 @@ public final class FunctionsNamespace: Sendable {
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> TriggersListResponse {
-        return try await FunctionsMethods.listFunctionsTriggers(
+        try await FunctionsMethods.listFunctionsTriggers(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -149,7 +149,7 @@ public final class FunctionsNamespace: Sendable {
         body: TriggerCreateRequest,
         requestOptions: RequestOptions? = nil
     ) async throws -> TriggerResponse {
-        return try await FunctionsMethods.createFunctionsTrigger(
+        try await FunctionsMethods.createFunctionsTrigger(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -166,7 +166,7 @@ public final class FunctionsNamespace: Sendable {
         triggerId: TriggerID,
         requestOptions: RequestOptions? = nil
     ) async throws -> TriggerResponse {
-        return try await FunctionsMethods.getFunctionsTrigger(
+        try await FunctionsMethods.getFunctionsTrigger(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -176,7 +176,7 @@ public final class FunctionsNamespace: Sendable {
     }
 }
 
-extension FunctionsNamespace {
+public extension FunctionsNamespace {
     /// Updates a branch trigger using a partial configuration. Set `type` to the existing trigger kind and provide at
     /// least one other field to change; supported kinds are `schedule` and `storage_object_created`. Editing an
     /// inherited trigger creates a child-local shadow that remains disabled unless you explicitly enable it; disabling
@@ -190,14 +190,14 @@ extension FunctionsNamespace {
     /// `storage_object_created`, the configuration selects one exact bucket. An omitted object-key prefix matches every
     /// key in that bucket; a present prefix is matched byte-for-byte and case-sensitively against the full key, without
     /// path normalization or a path-segment boundary. **Note**: This endpoint is currently in Beta.
-    public func updateTrigger(
+    func updateTrigger(
         projectId: String,
         branchId: String,
         triggerId: TriggerID,
         body: TriggerUpdateRequest,
         requestOptions: RequestOptions? = nil
     ) async throws -> TriggerResponse {
-        return try await FunctionsMethods.updateFunctionTrigger(
+        try await FunctionsMethods.updateFunctionTrigger(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -212,13 +212,13 @@ extension FunctionsNamespace {
     /// committed for delivery. The supported trigger types are `schedule` and `storage_object_created`. **Note**: This
     /// endpoint is currently in Beta.
     @discardableResult
-    public func deleteTrigger(
+    func deleteTrigger(
         projectId: String,
         branchId: String,
         triggerId: TriggerID,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await FunctionsMethods.deleteFunctionsTrigger(
+        try await FunctionsMethods.deleteFunctionsTrigger(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -234,7 +234,7 @@ extension FunctionsNamespace {
     /// CNAME record; the domain goes live only once that DNS resolves and a certificate is issued on the first request.
     /// A domain already registered to another resource is rejected with `409` and no detail about the owner.
     /// Re-registering the same domain for the same entity is idempotent. **Note**: This endpoint is currently in Beta.
-    public func registerCustomDomain(
+    func registerCustomDomain(
         projectId: String,
         branchId: String,
         domain: String,
@@ -242,7 +242,7 @@ extension FunctionsNamespace {
         entityId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CustomDomain {
-        return try await FunctionsMethods.registerFunctionsCustomDomain(
+        try await FunctionsMethods.registerFunctionsCustomDomain(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -255,14 +255,14 @@ extension FunctionsNamespace {
 
     /// Lists all custom domains registered on the branch, across every target entity. **Note**: This endpoint is
     /// currently in Beta.
-    public func listCustomDomains(
+    func listCustomDomains(
         projectId: String,
         branchId: String,
         cursor: String? = nil,
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListFunctionsCustomDomainsResponse {
-        return try await FunctionsMethods.listFunctionsCustomDomains(
+        try await FunctionsMethods.listFunctionsCustomDomains(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -275,13 +275,13 @@ extension FunctionsNamespace {
     /// Removes a custom domain registered on the branch and stops routing it. **Note**: This endpoint is currently in
     /// Beta.
     @discardableResult
-    public func deleteCustomDomain(
+    func deleteCustomDomain(
         projectId: String,
         branchId: String,
         domain: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await FunctionsMethods.deleteFunctionsCustomDomain(
+        try await FunctionsMethods.deleteFunctionsCustomDomain(
             config: config,
             projectId: projectId,
             branchId: branchId,

@@ -27,12 +27,12 @@ public struct ProjectBranchLogsNotAvailable: Codable, Sendable {
     }
 }
 
-extension ProjectBranchLogsNotAvailable {
-    public init(from decoder: Decoder) throws {
+public extension ProjectBranchLogsNotAvailable {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.reason = try container.sdkDecodeRequired(.reason)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        reason = try container.sdkDecodeRequired(.reason)
     }
 }
 
@@ -101,7 +101,7 @@ public struct ProjectBranchLogRecord: Codable, Sendable {
         self.severityText = severityText
         self.traceId = traceId
         self.spanId = spanId
-            try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
+        try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
         if let value = self.severityNumber {
             try validateRange(
                 "severity_number",
@@ -116,22 +116,22 @@ public struct ProjectBranchLogRecord: Codable, Sendable {
     }
 }
 
-extension ProjectBranchLogRecord {
-    public init(from decoder: Decoder) throws {
+public extension ProjectBranchLogRecord {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.timestamp = try container.sdkDecodeRequired(.timestamp)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.attributes = try container.sdkDecodeRequired(.attributes)
-        self.source = try container.sdkDecodeIfPresent(.source)
-        self.entityId = try container.sdkDecodeIfPresent(.entityId)
-        self.serviceName = try container.sdkDecodeIfPresent(.serviceName)
-        self.scopeName = try container.sdkDecodeIfPresent(.scopeName)
-        self.severityNumber = try container.sdkDecodeIfPresent(.severityNumber)
-        self.severityText = try container.sdkDecodeIfPresent(.severityText)
-        self.traceId = try container.sdkDecodeIfPresent(.traceId)
-        self.spanId = try container.sdkDecodeIfPresent(.spanId)
-            try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
-        if let value = self.severityNumber {
+        timestamp = try container.sdkDecodeRequired(.timestamp)
+        message = try container.sdkDecodeRequired(.message)
+        attributes = try container.sdkDecodeRequired(.attributes)
+        source = try container.sdkDecodeIfPresent(.source)
+        entityId = try container.sdkDecodeIfPresent(.entityId)
+        serviceName = try container.sdkDecodeIfPresent(.serviceName)
+        scopeName = try container.sdkDecodeIfPresent(.scopeName)
+        severityNumber = try container.sdkDecodeIfPresent(.severityNumber)
+        severityText = try container.sdkDecodeIfPresent(.severityText)
+        traceId = try container.sdkDecodeIfPresent(.traceId)
+        spanId = try container.sdkDecodeIfPresent(.spanId)
+        try sdkValidateDateTime("timestamp", sdkWireString(timestamp))
+        if let value = severityNumber {
             try validateRange(
                 "severity_number",
                 Double(value),
@@ -169,12 +169,12 @@ public struct ProjectBranchLogsInvalidQuery: Codable, Sendable {
     }
 }
 
-extension ProjectBranchLogsInvalidQuery {
-    public init(from decoder: Decoder) throws {
+public extension ProjectBranchLogsInvalidQuery {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.reason = try container.sdkDecodeRequired(.reason)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        reason = try container.sdkDecodeRequired(.reason)
     }
 }
 
@@ -193,10 +193,10 @@ public struct ProjectBranchLogFieldsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ProjectBranchLogFieldsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ProjectBranchLogFieldsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fields = try container.sdkDecodeRequired(.fields)
+        fields = try container.sdkDecodeRequired(.fields)
     }
 }
 
@@ -219,11 +219,11 @@ public struct ProjectBranchLogFieldValuesResponse: Codable, Sendable, SdkResourc
     }
 }
 
-extension ProjectBranchLogFieldValuesResponse {
-    public init(from decoder: Decoder) throws {
+public extension ProjectBranchLogFieldValuesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.values = try container.sdkDecodeRequired(.values)
-        self.isTruncated = try container.sdkDecodeRequired(.isTruncated)
+        values = try container.sdkDecodeRequired(.values)
+        isTruncated = try container.sdkDecodeRequired(.isTruncated)
     }
 }
 
@@ -323,36 +323,36 @@ public struct ProjectBranchLogsQueryRequest: Codable, Sendable {
     }
 }
 
-extension ProjectBranchLogsQueryRequest {
-    public init(from decoder: Decoder) throws {
+public extension ProjectBranchLogsQueryRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.since = try container.sdkDecodeIfPresent(.since)
-        self.startTime = try container.sdkDecodeIfPresent(.startTime)
-        self.endTime = try container.sdkDecodeIfPresent(.endTime)
-        self.limit = try container.sdkDecodeIfPresent(.limit)
-        self.cursor = try container.sdkDecodeIfPresent(.cursor)
-        self.sortOrder = try container.sdkDecodeIfPresent(.sortOrder)
-        self.source = try container.sdkDecodeIfPresent(.source)
-        self.serviceName = try container.sdkDecodeIfPresent(.serviceName)
-        self.scopeName = try container.sdkDecodeIfPresent(.scopeName)
-        self.minimumSeverity = try container.sdkDecodeIfPresent(.minimumSeverity)
-        self.severityText = try container.sdkDecodeIfPresent(.severityText)
-        self.bodyContains = try container.sdkDecodeIfPresent(.bodyContains)
-        self.traceId = try container.sdkDecodeIfPresent(.traceId)
-        self.logql = try container.sdkDecodeIfPresent(.logql)
+        since = try container.sdkDecodeIfPresent(.since)
+        startTime = try container.sdkDecodeIfPresent(.startTime)
+        endTime = try container.sdkDecodeIfPresent(.endTime)
+        limit = try container.sdkDecodeIfPresent(.limit)
+        cursor = try container.sdkDecodeIfPresent(.cursor)
+        sortOrder = try container.sdkDecodeIfPresent(.sortOrder)
+        source = try container.sdkDecodeIfPresent(.source)
+        serviceName = try container.sdkDecodeIfPresent(.serviceName)
+        scopeName = try container.sdkDecodeIfPresent(.scopeName)
+        minimumSeverity = try container.sdkDecodeIfPresent(.minimumSeverity)
+        severityText = try container.sdkDecodeIfPresent(.severityText)
+        bodyContains = try container.sdkDecodeIfPresent(.bodyContains)
+        traceId = try container.sdkDecodeIfPresent(.traceId)
+        logql = try container.sdkDecodeIfPresent(.logql)
         try sdkValidateConstraints()
     }
 }
 
 extension ProjectBranchLogsQueryRequest {
     func sdkValidateConstraints() throws {
-        if let value = self.startTime {
+        if let value = startTime {
             try sdkValidateDateTime("start_time", sdkWireString(value))
         }
-        if let value = self.endTime {
+        if let value = endTime {
             try sdkValidateDateTime("end_time", sdkWireString(value))
         }
-        if let value = self.limit {
+        if let value = limit {
             try validateRange(
                 "limit",
                 Double(value),
@@ -363,22 +363,22 @@ extension ProjectBranchLogsQueryRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.serviceName {
+        if let value = serviceName {
             try validateLength("service_name", value, min: 1, max: nil)
         }
-        if let value = self.scopeName {
+        if let value = scopeName {
             try validateLength("scope_name", value, min: 1, max: nil)
         }
-        if let value = self.severityText {
+        if let value = severityText {
             try validateLength("severity_text", value, min: 1, max: nil)
         }
-        if let value = self.bodyContains {
+        if let value = bodyContains {
             try validateLength("body_contains", value, min: 1, max: nil)
         }
-        if let value = self.traceId {
+        if let value = traceId {
             try sdkValidatePattern("trace_id", value, #"^[0-9a-f]{32}$"#)
         }
-        if let value = self.logql {
+        if let value = logql {
             try validateLength("logql", value, min: 1, max: nil)
         }
     }
@@ -405,12 +405,12 @@ public struct ProjectBranchLogsQueryResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ProjectBranchLogsQueryResponse {
-    public init(from decoder: Decoder) throws {
+public extension ProjectBranchLogsQueryResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.logs = try container.sdkDecodeRequired(.logs)
-        self.isTruncated = try container.sdkDecodeRequired(.isTruncated)
-        self.nextCursor = try container.sdkDecodeIfPresent(.nextCursor)
+        logs = try container.sdkDecodeRequired(.logs)
+        isTruncated = try container.sdkDecodeRequired(.isTruncated)
+        nextCursor = try container.sdkDecodeIfPresent(.nextCursor)
     }
 }
 

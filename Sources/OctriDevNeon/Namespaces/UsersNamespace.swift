@@ -16,13 +16,13 @@ public final class UsersNamespace: Sendable {
     /// Retrieves information about the currently authenticated Neon user, including account identifiers, plan details,
     /// and linked auth accounts.
     public func getCurrentInfo(requestOptions: RequestOptions? = nil) async throws -> CurrentUserInfoResponse {
-        return try await UsersMethods.getCurrentUserInfo(config: config, requestOptions: requestOptions)
+        try await UsersMethods.getCurrentUserInfo(config: config, requestOptions: requestOptions)
     }
 
     /// Retrieves the organizations that the currently authenticated user belongs to. When called with an organization-
     /// or project-scoped API key (which is not tied to a user), this returns the single organization that owns the key.
     public func getCurrentOrganizations(requestOptions: RequestOptions? = nil) async throws -> OrganizationsResponse {
-        return try await UsersMethods.getCurrentUserOrganizations(config: config, requestOptions: requestOptions)
+        try await UsersMethods.getCurrentUserOrganizations(config: config, requestOptions: requestOptions)
     }
 
     /// Deprecated. Personal accounts have been migrated to organizations, so this operation no longer applies. Removal
@@ -35,7 +35,7 @@ public final class UsersNamespace: Sendable {
         projectIds: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyResponse {
-        return try await UsersMethods.transferUsersProjects(
+        try await UsersMethods.transferUsersProjects(
             config: config,
             destinationOrgId: destinationOrgId,
             projectIds: projectIds,
@@ -46,6 +46,6 @@ public final class UsersNamespace: Sendable {
     /// Returns authentication details for the credentials used in the request, including the credential type (API key,
     /// Bearer token, or OAuth session) and the associated identity.
     public func getAuthDetails(requestOptions: RequestOptions? = nil) async throws -> AuthDetailsResponse {
-        return try await UsersMethods.getAuthDetails(config: config, requestOptions: requestOptions)
+        try await UsersMethods.getAuthDetails(config: config, requestOptions: requestOptions)
     }
 }

@@ -29,7 +29,7 @@ public enum OperationMethods {
                 "/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/operations/",
-                sdkPathParameter("operation_id", operationId)
+                sdkPathParameter("operation_id", operationId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -39,6 +39,7 @@ public enum OperationMethods {
         )
         return responseEnvelope.sdkResource()
     }
+
     /// Retrieves a list of operations for the specified Neon project. The number of operations returned can be large.
     /// To paginate the response, issue an initial request with a `limit` value. Then, add the `cursor` value that was
     /// returned in the response to the next request. Operations older than 6 months may be deleted from our systems. If
@@ -59,7 +60,7 @@ public enum OperationMethods {
     ) async throws -> ListOperationResponse {
         try sdkValidatePattern("project_id", projectId, #"^[a-z0-9-]{1,60}$"#)
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 1000)
         }
 
@@ -74,7 +75,8 @@ public enum OperationMethods {
             decoder: .json,
             operationId: "listOperation",
             options: requestOptions,
-            errors: ["default": GeneralError.self])
+            errors: ["default": GeneralError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

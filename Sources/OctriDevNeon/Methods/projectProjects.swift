@@ -9,7 +9,7 @@ import Foundation
 
 public enum ProjectMethods {}
 
-extension ProjectMethods {
+public extension ProjectMethods {
     /// Analyzes the database for security and performance issues. Returns a list of issues categorized by severity
     /// (ERROR, WARN, INFO). Requires read access to the project and Data API enabled.
     ///
@@ -22,7 +22,7 @@ extension ProjectMethods {
     ///   - category: Filter issues by category
     ///   - minSeverity: Minimum severity level to include. For example, WARN returns
     ///     WARN and ERROR issues, excluding INFO.
-    public static func getProjectAdvisorSecurityIssues(
+    static func getProjectAdvisorSecurityIssues(
         config: ClientConfig,
         projectId: String,
         branchId: String? = nil,
@@ -33,7 +33,7 @@ extension ProjectMethods {
     ) async throws -> GetProjectAdvisorSecurityIssuesResponse {
         try sdkValidatePattern("project_id", projectId, #"^[a-z0-9-]{1,60}$"#)
 
-        if let branchId = branchId {
+        if let branchId {
             try sdkValidatePattern("branch_id", branchId, #"^[a-z0-9-]{1,60}$"#)
         }
 
@@ -50,7 +50,8 @@ extension ProjectMethods {
             decoder: .json,
             operationId: "getProjectAdvisorSecurityIssues",
             options: requestOptions,
-            errors: ["default": GeneralError.self])
+            errors: ["default": GeneralError.self]
+        )
         return responseEnvelope.data
     }
 }

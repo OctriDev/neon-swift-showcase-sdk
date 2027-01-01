@@ -21,11 +21,11 @@ public struct DatabaseCreateRequestDatabase: Codable, Sendable {
     }
 }
 
-extension DatabaseCreateRequestDatabase {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseCreateRequestDatabase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.ownerName = try container.sdkDecodeRequired(.ownerName)
+        name = try container.sdkDecodeRequired(.name)
+        ownerName = try container.sdkDecodeRequired(.ownerName)
     }
 }
 
@@ -42,9 +42,9 @@ public struct DatabaseCreateRequest: Codable, Sendable {
     }
 }
 
-extension DatabaseCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.database = try container.sdkDecodeRequired(.database)
+        database = try container.sdkDecodeRequired(.database)
     }
 }

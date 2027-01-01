@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BucketsMethods {
+public extension BucketsMethods {
     /// Returns a presigned URL that transfers bytes directly to or from the object's bucket on the specified branch,
     /// without the caller ever handling S3 credentials. The `operation` field selects the direction: - `upload` returns
     /// a presigned `PUT` URL (the caller `PUT`s the file bytes straight to `url` with the returned `headers`).
@@ -31,7 +31,7 @@ extension BucketsMethods {
     ///     response `headers`. Ignored for `download`.
     ///   - expiresInSeconds: How long the presigned URL stays valid, in seconds.
     ///     Defaults to 900 (15 minutes); capped at 604800 (7 days).
-    public static func presignBucketsObject(
+    static func presignBucketsObject(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -50,8 +50,8 @@ extension BucketsMethods {
 
         try validateLength("object_key", objectKey, min: 1, max: 1024)
 
-        if let expiresInSeconds = expiresInSeconds {
-            try validateRange("expires_in_seconds", Double(expiresInSeconds), min: 1, max: 604800)
+        if let expiresInSeconds {
+            try validateRange("expires_in_seconds", Double(expiresInSeconds), min: 1, max: 604_800)
         }
 
         let requestBody = PresignBucketsObjectRequestBody(
@@ -71,7 +71,7 @@ extension BucketsMethods {
                 sdkPathParameter("bucket_name", bucketName),
                 "/objects/",
                 sdkPathParameter("object_key", objectKey),
-                "/presign"
+                "/presign",
             ].joined(),
             config: config,
             body: requestBody,
@@ -91,8 +91,8 @@ struct PresignBucketsObjectRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.operation, forKey: SdkCodingKey("operation"))
-        try keyedContainer.encodeIfPresent(self.contentType, forKey: SdkCodingKey("content_type"))
-        try keyedContainer.encodeIfPresent(self.expiresInSeconds, forKey: SdkCodingKey("expires_in_seconds"))
+        try keyedContainer.encode(operation, forKey: SdkCodingKey("operation"))
+        try keyedContainer.encodeIfPresent(contentType, forKey: SdkCodingKey("content_type"))
+        try keyedContainer.encodeIfPresent(expiresInSeconds, forKey: SdkCodingKey("expires_in_seconds"))
     }
 }

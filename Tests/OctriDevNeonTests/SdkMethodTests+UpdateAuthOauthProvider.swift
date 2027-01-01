@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateAuthOauthProvider")
         let actual = try await client.auth.updateOauthProvider(
-                    projectId: "a",
-                    branchId: "a",
-                    oauthProviderId: example.argument("oauthProviderId"),
-                    clientId: "client-1",
-                    clientSecret: "client_secret",
-                    microsoftTenantId: "microsoft_tenant-1"
-                )
+            projectId: "a",
+            branchId: "a",
+            oauthProviderId: example.argument("oauthProviderId"),
+            clientId: "client-1",
+            clientSecret: "client_secret",
+            microsoftTenantId: "microsoft_tenant-1"
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("updateAuthOauthProvider", "418")
         await example.expectError(418) {
-        try await client.auth.updateOauthProvider(
-                    projectId: "a",
-                    branchId: "a",
-                    oauthProviderId: example.argument("oauthProviderId"),
-                    clientId: "client-1",
-                    clientSecret: "client_secret",
-                    microsoftTenantId: "microsoft_tenant-1"
-                )
+            try await client.auth.updateOauthProvider(
+                projectId: "a",
+                branchId: "a",
+                oauthProviderId: example.argument("oauthProviderId"),
+                clientId: "client-1",
+                clientSecret: "client_secret",
+                microsoftTenantId: "microsoft_tenant-1"
+            )
         }
     }
 }

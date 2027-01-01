@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectMethods {
+public extension ProjectMethods {
     /// Lists organization members and their project roles for an organization-owned project. The members shown depend
     /// on the authenticated user's access: VIEWER and EDITOR see members with effective project access, while ADMIN
     /// also sees unassigned organization members. Use `limit` and the response's `pagination.next` cursor to retrieve
@@ -22,7 +22,7 @@ extension ProjectMethods {
     ///     data list. Include `response.pagination.next` in subsequent API calls to
     ///     fetch next page of the list.
     ///   - limit: The maximum number of members to return in the response
-    public static func listProjectMembers(
+    static func listProjectMembers(
         config: ClientConfig,
         projectId: String,
         cursor: String? = nil,
@@ -31,7 +31,7 @@ extension ProjectMethods {
     ) async throws -> ProjectMembers {
         try sdkValidatePattern("project_id", projectId, #"^[a-z0-9-]{1,60}$"#)
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 500)
         }
 
@@ -46,7 +46,8 @@ extension ProjectMethods {
             decoder: .json,
             operationId: "listProjectMembers",
             options: requestOptions,
-            errors: ["default": GeneralError.self])
+            errors: ["default": GeneralError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -60,7 +61,7 @@ extension ProjectMethods {
     /// - Parameters:
     ///   - role: Per-project role. `viewer` maps to `VIEWER`, `editor` maps to
     ///     `EDITOR`, and `admin` maps to `ADMIN`.
-    public static func setProjectMemberRole(
+    static func setProjectMemberRole(
         config: ClientConfig,
         projectId: String,
         memberId: String,
@@ -81,7 +82,7 @@ extension ProjectMethods {
                 sdkPathParameter("project_id", projectId),
                 "/members/",
                 sdkPathParameter("member_id", memberId),
-                "/role"
+                "/role",
             ].joined(),
             config: config,
             query: [
@@ -91,7 +92,8 @@ extension ProjectMethods {
             decoder: .json,
             operationId: "setProjectMemberRole",
             options: requestOptions,
-            errors: ["default": GeneralError.self])
+            errors: ["default": GeneralError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -101,6 +103,6 @@ struct SetProjectMemberRoleRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.role, forKey: SdkCodingKey("role"))
+        try keyedContainer.encode(role, forKey: SdkCodingKey("role"))
     }
 }

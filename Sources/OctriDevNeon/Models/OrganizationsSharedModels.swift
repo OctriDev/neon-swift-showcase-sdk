@@ -17,10 +17,10 @@ public struct SpendingLimitResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension SpendingLimitResponse {
-    public init(from decoder: Decoder) throws {
+public extension SpendingLimitResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.spendingLimitCents = try container.sdkDecodeIfPresent(.spendingLimitCents)
+        spendingLimitCents = try container.sdkDecodeIfPresent(.spendingLimitCents)
     }
 }
 
@@ -54,27 +54,27 @@ public struct Member: Codable, Sendable, SdkResource {
         self.orgId = orgId
         self.role = role
         self.joinedAt = joinedAt
-            try sdkValidateUuid("id", self.id)
-            try sdkValidateUuid("user_id", self.userId)
-            try sdkValidatePattern("org_id", self.orgId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidateUuid("id", self.id)
+        try sdkValidateUuid("user_id", self.userId)
+        try sdkValidatePattern("org_id", self.orgId, #"^[a-z0-9-]{1,60}$"#)
         if let value = self.joinedAt {
             try sdkValidateDateTime("joined_at", sdkWireString(value))
         }
     }
 }
 
-extension Member {
-    public init(from decoder: Decoder) throws {
+public extension Member {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.userId = try container.sdkDecodeRequired(.userId)
-        self.orgId = try container.sdkDecodeRequired(.orgId)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.joinedAt = try container.sdkDecodeIfPresent(.joinedAt)
-            try sdkValidateUuid("id", self.id)
-            try sdkValidateUuid("user_id", self.userId)
-            try sdkValidatePattern("org_id", self.orgId, #"^[a-z0-9-]{1,60}$"#)
-        if let value = self.joinedAt {
+        id = try container.sdkDecodeRequired(.id)
+        userId = try container.sdkDecodeRequired(.userId)
+        orgId = try container.sdkDecodeRequired(.orgId)
+        role = try container.sdkDecodeRequired(.role)
+        joinedAt = try container.sdkDecodeIfPresent(.joinedAt)
+        try sdkValidateUuid("id", id)
+        try sdkValidateUuid("user_id", userId)
+        try sdkValidatePattern("org_id", orgId, #"^[a-z0-9-]{1,60}$"#)
+        if let value = joinedAt {
             try sdkValidateDateTime("joined_at", sdkWireString(value))
         }
     }
@@ -94,10 +94,10 @@ public struct OrganizationInvitationsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension OrganizationInvitationsResponse {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationInvitationsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.invitations = try container.sdkDecodeRequired(.invitations)
+        invitations = try container.sdkDecodeRequired(.invitations)
     }
 }
 
@@ -133,30 +133,30 @@ public struct Invitation: Codable, Sendable {
         self.invitedBy = invitedBy
         self.invitedAt = invitedAt
         self.role = role
-            try sdkValidateUuid("id", self.id)
-            try validateLength("email", self.email, min: 1, max: 256)
-            try sdkValidateEmail("email", self.email)
-            try sdkValidatePattern("org_id", self.orgId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidateUuid("invited_by", self.invitedBy)
-            try sdkValidateDateTime("invited_at", sdkWireString(self.invitedAt))
+        try sdkValidateUuid("id", self.id)
+        try validateLength("email", self.email, min: 1, max: 256)
+        try sdkValidateEmail("email", self.email)
+        try sdkValidatePattern("org_id", self.orgId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidateUuid("invited_by", self.invitedBy)
+        try sdkValidateDateTime("invited_at", sdkWireString(self.invitedAt))
     }
 }
 
-extension Invitation {
-    public init(from decoder: Decoder) throws {
+public extension Invitation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.orgId = try container.sdkDecodeRequired(.orgId)
-        self.invitedBy = try container.sdkDecodeRequired(.invitedBy)
-        self.invitedAt = try container.sdkDecodeRequired(.invitedAt)
-        self.role = try container.sdkDecodeRequired(.role)
-            try sdkValidateUuid("id", self.id)
-            try validateLength("email", self.email, min: 1, max: 256)
-            try sdkValidateEmail("email", self.email)
-            try sdkValidatePattern("org_id", self.orgId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidateUuid("invited_by", self.invitedBy)
-            try sdkValidateDateTime("invited_at", sdkWireString(self.invitedAt))
+        id = try container.sdkDecodeRequired(.id)
+        email = try container.sdkDecodeRequired(.email)
+        orgId = try container.sdkDecodeRequired(.orgId)
+        invitedBy = try container.sdkDecodeRequired(.invitedBy)
+        invitedAt = try container.sdkDecodeRequired(.invitedAt)
+        role = try container.sdkDecodeRequired(.role)
+        try sdkValidateUuid("id", id)
+        try validateLength("email", email, min: 1, max: 256)
+        try sdkValidateEmail("email", email)
+        try sdkValidatePattern("org_id", orgId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidateUuid("invited_by", invitedBy)
+        try sdkValidateDateTime("invited_at", sdkWireString(invitedAt))
     }
 }
 

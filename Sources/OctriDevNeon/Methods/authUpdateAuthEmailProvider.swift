@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthMethods {
+public extension AuthMethods {
     /// Updates the email provider configuration for a branch's Neon Auth integration. Use the `standard` fields to
     /// configure SMTP settings and the sender identity; Better Auth integrations merge omitted fields, while Legacy
     /// Stack Auth integrations require all six standard fields on each update. Returns the updated email provider
@@ -23,7 +23,7 @@ extension AuthMethods {
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
-    public static func updateAuthEmailProvider(
+    static func updateAuthEmailProvider(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -41,10 +41,10 @@ extension AuthMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/auth/email_provider"
+                "/auth/email_provider",
             ].joined(),
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "updateAuthEmailProvider",
             options: requestOptions,

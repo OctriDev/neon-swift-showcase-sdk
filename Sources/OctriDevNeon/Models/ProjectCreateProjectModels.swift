@@ -54,15 +54,15 @@ public struct CreateProjectResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension CreateProjectResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateProjectResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.project = try container.sdkDecodeRequired(.project)
-        self.connectionUris = try container.sdkDecodeRequired(.connectionUris)
-        self.roles = try container.sdkDecodeRequired(.roles)
-        self.databases = try container.sdkDecodeRequired(.databases)
-        self.operations = try container.sdkDecodeRequired(.operations)
-        self.branch = try container.sdkDecodeRequired(.branch)
-        self.endpoints = try container.sdkDecodeRequired(.endpoints)
+        project = try container.sdkDecodeRequired(.project)
+        connectionUris = try container.sdkDecodeRequired(.connectionUris)
+        roles = try container.sdkDecodeRequired(.roles)
+        databases = try container.sdkDecodeRequired(.databases)
+        operations = try container.sdkDecodeRequired(.operations)
+        branch = try container.sdkDecodeRequired(.branch)
+        endpoints = try container.sdkDecodeRequired(.endpoints)
     }
 }

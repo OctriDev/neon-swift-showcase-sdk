@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BucketsMethods {
+public extension BucketsMethods {
     /// Soft-deletes every object on the specified branch whose key starts with `prefix`, in a single call. Intended to
     /// back a "delete folder" action in an object browser: a `prefix` of `app/avatars/` removes every object beneath
     /// that folder. Served by the user's session (no customer S3 credentials required). `prefix` must be non-empty, end
@@ -24,7 +24,7 @@ extension BucketsMethods {
     ///   - prefix: The key prefix (folder) to delete. Must be non-empty and end with
     ///     `/`. Every object on this branch whose key starts with this prefix is
     ///     soft-deleted.
-    public static func deleteBucketsObjectsByPrefix(
+    static func deleteBucketsObjectsByPrefix(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -49,7 +49,7 @@ extension BucketsMethods {
                 sdkPathParameter("branch_id", branchId),
                 "/buckets/",
                 sdkPathParameter("bucket_name", bucketName),
-                "/objects-by-prefix"
+                "/objects-by-prefix",
             ].joined(),
             config: config,
             query: [
@@ -58,7 +58,8 @@ extension BucketsMethods {
             decoder: .json,
             operationId: "deleteBucketsObjectsByPrefix",
             options: requestOptions,
-            errors: ["404": GeneralError.self, "default": GeneralError.self])
+            errors: ["404": GeneralError.self, "default": GeneralError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

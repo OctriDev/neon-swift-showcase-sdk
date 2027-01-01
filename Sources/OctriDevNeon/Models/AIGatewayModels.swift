@@ -20,16 +20,16 @@ public struct BranchAiGateway: Codable, Sendable, SdkResource {
     public init(enabled: Bool, baseUrl: String) throws {
         self.enabled = enabled
         self.baseUrl = baseUrl
-            try sdkValidateUri("base_url", self.baseUrl)
+        try sdkValidateUri("base_url", self.baseUrl)
     }
 }
 
-extension BranchAiGateway {
-    public init(from decoder: Decoder) throws {
+public extension BranchAiGateway {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.baseUrl = try container.sdkDecodeRequired(.baseUrl)
-            try sdkValidateUri("base_url", self.baseUrl)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        baseUrl = try container.sdkDecodeRequired(.baseUrl)
+        try sdkValidateUri("base_url", baseUrl)
     }
 }
 
@@ -55,12 +55,12 @@ public struct BranchAiGatewayNotEnabled: Codable, Sendable {
     }
 }
 
-extension BranchAiGatewayNotEnabled {
-    public init(from decoder: Decoder) throws {
+public extension BranchAiGatewayNotEnabled {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.reason = try container.sdkDecodeRequired(.reason)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        reason = try container.sdkDecodeRequired(.reason)
     }
 }
 

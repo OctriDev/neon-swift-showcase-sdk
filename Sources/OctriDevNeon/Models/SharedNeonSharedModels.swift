@@ -11,18 +11,16 @@ public indirect enum NeonAuthEmailServerConfig: Sendable {
 }
 
 extension NeonAuthEmailServerConfig: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -50,17 +48,21 @@ extension NeonAuthEmailServerConfig: Codable {
 extension NeonAuthEmailServerConfig {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "standard": return .standardEmailServer(try StandardEmailServer(from: decoder))
-        case "shared": return .sharedEmailServer(try SharedEmailServer(from: decoder))
-        default: return nil
+        case "standard": try .standardEmailServer(StandardEmailServer(from: decoder))
+        case "shared": try .sharedEmailServer(SharedEmailServer(from: decoder))
+        default: nil
         }
     }
 }
 
 extension NeonAuthEmailServerConfig {
     static func decodeUntagged(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(StandardEmailServer.self) { return .standardEmailServer(value) }
-        if let value = try? container.decode(SharedEmailServer.self) { return .sharedEmailServer(value) }
+        if let value = try? container.decode(StandardEmailServer.self) {
+            return .standardEmailServer(value)
+        }
+        if let value = try? container.decode(SharedEmailServer.self) {
+            return .sharedEmailServer(value)
+        }
         return nil
     }
 }
@@ -73,18 +75,16 @@ public indirect enum NeonAuthEmailServerConfigResponse: Sendable {
 }
 
 extension NeonAuthEmailServerConfigResponse: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -112,9 +112,9 @@ extension NeonAuthEmailServerConfigResponse: Codable {
 extension NeonAuthEmailServerConfigResponse {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "standard": return .standardEmailServerResponse(try StandardEmailServerResponse(from: decoder))
-        case "shared": return .sharedEmailServer(try SharedEmailServer(from: decoder))
-        default: return nil
+        case "standard": try .standardEmailServerResponse(StandardEmailServerResponse(from: decoder))
+        case "shared": try .sharedEmailServer(SharedEmailServer(from: decoder))
+        default: nil
         }
     }
 }
@@ -124,7 +124,9 @@ extension NeonAuthEmailServerConfigResponse {
         if let value = try? container.decode(StandardEmailServerResponse.self) {
             return .standardEmailServerResponse(value)
         }
-        if let value = try? container.decode(SharedEmailServer.self) { return .sharedEmailServer(value) }
+        if let value = try? container.decode(SharedEmailServer.self) {
+            return .sharedEmailServer(value)
+        }
         return nil
     }
 }
@@ -151,11 +153,11 @@ public struct NeonAuthDeleteDomainFromRedirectURIAllowlistRequest: Codable, Send
     }
 }
 
-extension NeonAuthDeleteDomainFromRedirectURIAllowlistRequest {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthDeleteDomainFromRedirectURIAllowlistRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.authProvider = try container.sdkDecodeRequired(.authProvider)
-        self.domains = try container.sdkDecodeRequired(.domains)
+        authProvider = try container.sdkDecodeRequired(.authProvider)
+        domains = try container.sdkDecodeRequired(.domains)
     }
 }
 
@@ -191,13 +193,13 @@ public struct NeonAuthAddOAuthProviderRequest: Codable, Sendable {
     }
 }
 
-extension NeonAuthAddOAuthProviderRequest {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthAddOAuthProviderRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.clientId = try container.sdkDecodeIfPresent(.clientId)
-        self.clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
-        self.microsoftTenantId = try container.sdkDecodeIfPresent(.microsoftTenantId)
+        id = try container.sdkDecodeRequired(.id)
+        clientId = try container.sdkDecodeIfPresent(.clientId)
+        clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
+        microsoftTenantId = try container.sdkDecodeIfPresent(.microsoftTenantId)
     }
 }
 
@@ -215,10 +217,10 @@ public struct NeonAuthCreateNewUserResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension NeonAuthCreateNewUserResponse {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthCreateNewUserResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
+        id = try container.sdkDecodeRequired(.id)
     }
 }
 
@@ -232,15 +234,15 @@ public struct NeonAuthDeleteDomainFromRedirectURIAllowlistItem: Codable, Sendabl
 
     public init(domain: String) throws {
         self.domain = domain
-            try sdkValidateUri("domain", self.domain)
+        try sdkValidateUri("domain", self.domain)
     }
 }
 
-extension NeonAuthDeleteDomainFromRedirectURIAllowlistItem {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthDeleteDomainFromRedirectURIAllowlistItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domain = try container.sdkDecodeRequired(.domain)
-            try sdkValidateUri("domain", self.domain)
+        domain = try container.sdkDecodeRequired(.domain)
+        try sdkValidateUri("domain", domain)
     }
 }
 
@@ -309,30 +311,30 @@ public struct NeonAuthIntegration: Codable, Sendable, SdkResource {
         self.transferStatus = transferStatus
         self.baseUrl = baseUrl
         self.name = name
-            try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
         if let value = self.name {
             try validateLength("name", value, min: 1, max: 256)
         }
     }
 }
 
-extension NeonAuthIntegration {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthIntegration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.authProvider = try container.sdkDecodeRequired(.authProvider)
-        self.authProviderProjectId = try container.sdkDecodeRequired(.authProviderProjectId)
-        self.branchId = try container.sdkDecodeRequired(.branchId)
-        self.dbName = try container.sdkDecodeRequired(.dbName)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.ownedBy = try container.sdkDecodeRequired(.ownedBy)
-        self.jwksUrl = try container.sdkDecodeRequired(.jwksUrl)
-        self.transferStatus = try container.sdkDecodeIfPresent(.transferStatus)
-        self.baseUrl = try container.sdkDecodeIfPresent(.baseUrl)
-        self.name = try container.sdkDecodeIfPresent(.name)
-            try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-        if let value = self.name {
+        authProvider = try container.sdkDecodeRequired(.authProvider)
+        authProviderProjectId = try container.sdkDecodeRequired(.authProviderProjectId)
+        branchId = try container.sdkDecodeRequired(.branchId)
+        dbName = try container.sdkDecodeRequired(.dbName)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        ownedBy = try container.sdkDecodeRequired(.ownedBy)
+        jwksUrl = try container.sdkDecodeRequired(.jwksUrl)
+        transferStatus = try container.sdkDecodeIfPresent(.transferStatus)
+        baseUrl = try container.sdkDecodeIfPresent(.baseUrl)
+        name = try container.sdkDecodeIfPresent(.name)
+        try sdkValidatePattern("branch_id", branchId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        if let value = name {
             try validateLength("name", value, min: 1, max: 256)
         }
     }
@@ -354,16 +356,16 @@ public struct NeonAuthAddDomainToRedirectURIAllowlistRequest: Codable, Sendable 
     public init(domain: String, authProvider: NeonAuthSupportedAuthProvider) throws {
         self.domain = domain
         self.authProvider = authProvider
-            try sdkValidateUri("domain", self.domain)
+        try sdkValidateUri("domain", self.domain)
     }
 }
 
-extension NeonAuthAddDomainToRedirectURIAllowlistRequest {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthAddDomainToRedirectURIAllowlistRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domain = try container.sdkDecodeRequired(.domain)
-        self.authProvider = try container.sdkDecodeRequired(.authProvider)
-            try sdkValidateUri("domain", self.domain)
+        domain = try container.sdkDecodeRequired(.domain)
+        authProvider = try container.sdkDecodeRequired(.authProvider)
+        try sdkValidateUri("domain", domain)
     }
 }
 
@@ -386,11 +388,11 @@ public struct NeonAuthRedirectURIAllowlistDomain: Codable, Sendable {
     }
 }
 
-extension NeonAuthRedirectURIAllowlistDomain {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthRedirectURIAllowlistDomain {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domain = try container.sdkDecodeRequired(.domain)
-        self.authProvider = try container.sdkDecodeRequired(.authProvider)
+        domain = try container.sdkDecodeRequired(.domain)
+        authProvider = try container.sdkDecodeRequired(.authProvider)
     }
 }
 
@@ -408,10 +410,10 @@ public struct NeonAuthRedirectURIAllowlistResponse: Codable, Sendable, SdkResour
     }
 }
 
-extension NeonAuthRedirectURIAllowlistResponse {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthRedirectURIAllowlistResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domains = try container.sdkDecodeRequired(.domains)
+        domains = try container.sdkDecodeRequired(.domains)
     }
 }
 
@@ -448,13 +450,13 @@ public struct NeonAuthOauthProvider: Codable, Sendable, SdkResource {
     }
 }
 
-extension NeonAuthOauthProvider {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthOauthProvider {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.clientId = try container.sdkDecodeIfPresent(.clientId)
-        self.clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        clientId = try container.sdkDecodeIfPresent(.clientId)
+        clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
     }
 }
 
@@ -480,12 +482,12 @@ public struct NeonAuthUpdateOAuthProviderRequest: Codable, Sendable {
     }
 }
 
-extension NeonAuthUpdateOAuthProviderRequest {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthUpdateOAuthProviderRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.clientId = try container.sdkDecodeIfPresent(.clientId)
-        self.clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
-        self.microsoftTenantId = try container.sdkDecodeIfPresent(.microsoftTenantId)
+        clientId = try container.sdkDecodeIfPresent(.clientId)
+        clientSecret = try container.sdkDecodeIfPresent(.clientSecret)
+        microsoftTenantId = try container.sdkDecodeIfPresent(.microsoftTenantId)
     }
 }
 
@@ -545,17 +547,17 @@ public struct NeonAuthCreateIntegrationResponse: Codable, Sendable, SdkResource 
     }
 }
 
-extension NeonAuthCreateIntegrationResponse {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthCreateIntegrationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.authProvider = try container.sdkDecodeRequired(.authProvider)
-        self.authProviderProjectId = try container.sdkDecodeRequired(.authProviderProjectId)
-        self.pubClientKey = try container.sdkDecodeRequired(.pubClientKey)
-        self.secretServerKey = try container.sdkDecodeRequired(.secretServerKey)
-        self.jwksUrl = try container.sdkDecodeRequired(.jwksUrl)
-        self.schemaName = try container.sdkDecodeRequired(.schemaName)
-        self.tableName = try container.sdkDecodeRequired(.tableName)
-        self.baseUrl = try container.sdkDecodeIfPresent(.baseUrl)
+        authProvider = try container.sdkDecodeRequired(.authProvider)
+        authProviderProjectId = try container.sdkDecodeRequired(.authProviderProjectId)
+        pubClientKey = try container.sdkDecodeRequired(.pubClientKey)
+        secretServerKey = try container.sdkDecodeRequired(.secretServerKey)
+        jwksUrl = try container.sdkDecodeRequired(.jwksUrl)
+        schemaName = try container.sdkDecodeRequired(.schemaName)
+        tableName = try container.sdkDecodeRequired(.tableName)
+        baseUrl = try container.sdkDecodeIfPresent(.baseUrl)
     }
 }
 

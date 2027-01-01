@@ -29,12 +29,12 @@ public struct EndpointSettingsData: Codable, Sendable {
     }
 }
 
-extension EndpointSettingsData {
-    public init(from decoder: Decoder) throws {
+public extension EndpointSettingsData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pgSettings = try container.sdkDecodeIfPresent(.pgSettings)
-        self.pgbouncerSettings = try container.sdkDecodeIfPresent(.pgbouncerSettings)
-        self.preloadLibraries = try container.sdkDecodeIfPresent(.preloadLibraries)
+        pgSettings = try container.sdkDecodeIfPresent(.pgSettings)
+        pgbouncerSettings = try container.sdkDecodeIfPresent(.pgbouncerSettings)
+        preloadLibraries = try container.sdkDecodeIfPresent(.preloadLibraries)
     }
 }
 
@@ -187,80 +187,80 @@ public struct Endpoint: Codable, Sendable {
     }
 }
 
-extension Endpoint {
-    public init(from decoder: Decoder) throws {
+public extension Endpoint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.host = try container.sdkDecodeRequired(.host)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.branchId = try container.sdkDecodeRequired(.branchId)
-        self.autoscalingLimitMinCu = try container.sdkDecodeRequired(.autoscalingLimitMinCu)
-        self.autoscalingLimitMaxCu = try container.sdkDecodeRequired(.autoscalingLimitMaxCu)
-        self.regionId = try container.sdkDecodeRequired(.regionId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.currentState = try container.sdkDecodeRequired(.currentState)
-        self.settings = try container.sdkDecodeRequired(.settings)
-        self.poolerEnabled = try container.sdkDecodeRequired(.poolerEnabled)
-        self.poolerMode = try container.sdkDecodeRequired(.poolerMode)
-        self.disabled = try container.sdkDecodeRequired(.disabled)
-        self.passwordlessAccess = try container.sdkDecodeRequired(.passwordlessAccess)
-        self.creationSource = try container.sdkDecodeRequired(.creationSource)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.proxyHost = try container.sdkDecodeRequired(.proxyHost)
-        self.suspendTimeoutSeconds = try container.sdkDecodeRequired(.suspendTimeoutSeconds)
-        self.provisioner = try container.sdkDecodeRequired(.provisioner)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.pendingState = try container.sdkDecodeIfPresent(.pendingState)
-        self.lastActive = try container.sdkDecodeIfPresent(.lastActive)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.suspendedAt = try container.sdkDecodeIfPresent(.suspendedAt)
-        self.computeReleaseVersion = try container.sdkDecodeIfPresent(.computeReleaseVersion)
+        host = try container.sdkDecodeRequired(.host)
+        id = try container.sdkDecodeRequired(.id)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        branchId = try container.sdkDecodeRequired(.branchId)
+        autoscalingLimitMinCu = try container.sdkDecodeRequired(.autoscalingLimitMinCu)
+        autoscalingLimitMaxCu = try container.sdkDecodeRequired(.autoscalingLimitMaxCu)
+        regionId = try container.sdkDecodeRequired(.regionId)
+        type = try container.sdkDecodeRequired(.type)
+        currentState = try container.sdkDecodeRequired(.currentState)
+        settings = try container.sdkDecodeRequired(.settings)
+        poolerEnabled = try container.sdkDecodeRequired(.poolerEnabled)
+        poolerMode = try container.sdkDecodeRequired(.poolerMode)
+        disabled = try container.sdkDecodeRequired(.disabled)
+        passwordlessAccess = try container.sdkDecodeRequired(.passwordlessAccess)
+        creationSource = try container.sdkDecodeRequired(.creationSource)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        proxyHost = try container.sdkDecodeRequired(.proxyHost)
+        suspendTimeoutSeconds = try container.sdkDecodeRequired(.suspendTimeoutSeconds)
+        provisioner = try container.sdkDecodeRequired(.provisioner)
+        name = try container.sdkDecodeIfPresent(.name)
+        pendingState = try container.sdkDecodeIfPresent(.pendingState)
+        lastActive = try container.sdkDecodeIfPresent(.lastActive)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        suspendedAt = try container.sdkDecodeIfPresent(.suspendedAt)
+        computeReleaseVersion = try container.sdkDecodeIfPresent(.computeReleaseVersion)
         try sdkValidateConstraints()
     }
 }
 
 extension Endpoint {
     func sdkValidateConstraints() throws {
-            try sdkValidatePattern("id", self.id, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
-            try validateRange(
-                "autoscaling_limit_min_cu",
-                Double(self.autoscalingLimitMinCu),
-                min: 0.25,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "autoscaling_limit_max_cu",
-                Double(self.autoscalingLimitMaxCu),
-                min: 0.25,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-            try validateRange(
-                "suspend_timeout_seconds",
-                Double(self.suspendTimeoutSeconds),
-                min: -1,
-                max: 604800,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-        if let value = self.lastActive {
+        try sdkValidatePattern("id", id, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidatePattern("project_id", projectId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidatePattern("branch_id", branchId, #"^[a-z0-9-]{1,60}$"#)
+        try validateRange(
+            "autoscaling_limit_min_cu",
+            Double(autoscalingLimitMinCu),
+            min: 0.25,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "autoscaling_limit_max_cu",
+            Double(autoscalingLimitMaxCu),
+            min: 0.25,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        try validateRange(
+            "suspend_timeout_seconds",
+            Double(suspendTimeoutSeconds),
+            min: -1,
+            max: 604_800,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        if let value = lastActive {
             try sdkValidateDateTime("last_active", sdkWireString(value))
         }
-        if let value = self.startedAt {
+        if let value = startedAt {
             try sdkValidateDateTime("started_at", sdkWireString(value))
         }
-        if let value = self.suspendedAt {
+        if let value = suspendedAt {
             try sdkValidateDateTime("suspended_at", sdkWireString(value))
         }
     }

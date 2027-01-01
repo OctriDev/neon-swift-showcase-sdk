@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CredentialsMethods {
+public extension CredentialsMethods {
     /// Replaces the secret material on an existing scoped credential in place. `token_id` is preserved — it is the
     /// `AWS_ACCESS_KEY_ID` for S3-compatible clients, so the access key id your application already holds keeps working
     /// and only the secret changes. This is the analog of resetting a Postgres password, not of issuing a second
@@ -29,7 +29,7 @@ extension CredentialsMethods {
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
     ///   - tokenId: The opaque credential id (e.g. nak_live_<32hex>).
-    public static func rotateCredential(
+    static func rotateCredential(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -49,7 +49,7 @@ extension CredentialsMethods {
                 sdkPathParameter("branch_id", branchId),
                 "/credentials/",
                 sdkPathParameter("token_id", tokenId),
-                "/rotate"
+                "/rotate",
             ].joined(),
             config: config,
             decoder: .json,

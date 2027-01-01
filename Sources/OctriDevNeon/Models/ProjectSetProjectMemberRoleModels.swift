@@ -16,9 +16,9 @@ public struct SetProjectMemberRoleRequest: Codable, Sendable {
     }
 }
 
-extension SetProjectMemberRoleRequest {
-    public init(from decoder: Decoder) throws {
+public extension SetProjectMemberRoleRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeRequired(.role)
+        role = try container.sdkDecodeRequired(.role)
     }
 }

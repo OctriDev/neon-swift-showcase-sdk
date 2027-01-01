@@ -23,11 +23,11 @@ public struct ListFunctionsCustomDomainsResponse: Codable, Sendable, SdkResource
     }
 }
 
-extension ListFunctionsCustomDomainsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListFunctionsCustomDomainsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.customDomains = try container.sdkDecodeRequired(.customDomains)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        customDomains = try container.sdkDecodeRequired(.customDomains)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }
 
@@ -43,9 +43,9 @@ public struct CustomDomainsListResponse: Codable, Sendable {
     }
 }
 
-extension CustomDomainsListResponse {
-    public init(from decoder: Decoder) throws {
+public extension CustomDomainsListResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.customDomains = try container.sdkDecodeRequired(.customDomains)
+        customDomains = try container.sdkDecodeRequired(.customDomains)
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BranchMethods {
+public extension BranchMethods {
     /// Restores a branch to an earlier state in its own or another branch's history by specifying an LSN or timestamp.
     /// Creates a new branch from the historical state.
     ///
@@ -29,7 +29,7 @@ extension BranchMethods {
     ///     `source_branch_id` equals the branch being restored; in those cases all
     ///     existing child branches are moved to the newly created branch. If omitted
     ///     and not required, the previous state is not preserved.
-    public static func restoreBranch(
+    static func restoreBranch(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -45,7 +45,7 @@ extension BranchMethods {
 
         try sdkValidatePattern("source_branch_id", sourceBranchId, #"^[a-z0-9-]{1,60}$"#)
 
-        if let sourceTimestamp = sourceTimestamp {
+        if let sourceTimestamp {
             try sdkValidateDateTime("source_timestamp", sourceTimestamp)
         }
 
@@ -63,7 +63,7 @@ extension BranchMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/restore"
+                "/restore",
             ].joined(),
             config: config,
             body: requestBody,
@@ -84,9 +84,9 @@ struct RestoreBranchRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.sourceBranchId, forKey: SdkCodingKey("source_branch_id"))
-        try keyedContainer.encodeIfPresent(self.sourceLsn, forKey: SdkCodingKey("source_lsn"))
-        try keyedContainer.encodeIfPresent(self.sourceTimestamp, forKey: SdkCodingKey("source_timestamp"))
-        try keyedContainer.encodeIfPresent(self.preserveUnderName, forKey: SdkCodingKey("preserve_under_name"))
+        try keyedContainer.encode(sourceBranchId, forKey: SdkCodingKey("source_branch_id"))
+        try keyedContainer.encodeIfPresent(sourceLsn, forKey: SdkCodingKey("source_lsn"))
+        try keyedContainer.encodeIfPresent(sourceTimestamp, forKey: SdkCodingKey("source_timestamp"))
+        try keyedContainer.encodeIfPresent(preserveUnderName, forKey: SdkCodingKey("preserve_under_name"))
     }
 }

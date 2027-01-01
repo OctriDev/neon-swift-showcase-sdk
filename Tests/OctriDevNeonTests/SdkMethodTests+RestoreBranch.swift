@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("restoreBranch")
         let actual = try await client.branch.restore(
-                    projectId: "a",
-                    branchId: "a",
-                    sourceBranchId: "a",
-                    sourceLsn: "source_lsn",
-                    sourceTimestamp: example.argument("sourceTimestamp"),
-                    preserveUnderName: "Example Name"
-                )
+            projectId: "a",
+            branchId: "a",
+            sourceBranchId: "a",
+            sourceLsn: "source_lsn",
+            sourceTimestamp: example.argument("sourceTimestamp"),
+            preserveUnderName: "Example Name"
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("restoreBranch", "418")
         await example.expectError(418) {
-        try await client.branch.restore(
-                    projectId: "a",
-                    branchId: "a",
-                    sourceBranchId: "a",
-                    sourceLsn: "source_lsn",
-                    sourceTimestamp: example.argument("sourceTimestamp"),
-                    preserveUnderName: "Example Name"
-                )
+            try await client.branch.restore(
+                projectId: "a",
+                branchId: "a",
+                sourceBranchId: "a",
+                sourceLsn: "source_lsn",
+                sourceTimestamp: example.argument("sourceTimestamp"),
+                preserveUnderName: "Example Name"
+            )
         }
     }
 }

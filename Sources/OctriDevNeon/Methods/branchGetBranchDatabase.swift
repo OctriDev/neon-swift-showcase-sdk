@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BranchMethods {
+public extension BranchMethods {
     /// Retrieves information about the specified database. For related information, see [Manage
     /// databases](https://neon.com/docs/manage/databases/).
     ///
@@ -15,7 +15,7 @@ extension BranchMethods {
     ///   - projectId: The Neon project ID
     ///   - branchId: The branch ID
     ///   - databaseName: The database name
-    public static func getBranchDatabase(
+    static func getBranchDatabase(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -34,7 +34,7 @@ extension BranchMethods {
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
                 "/databases/",
-                sdkPathParameter("database_name", databaseName)
+                sdkPathParameter("database_name", databaseName),
             ].joined(),
             config: config,
             decoder: .json,
@@ -53,7 +53,7 @@ extension BranchMethods {
     ///   - branchId: The branch ID
     ///   - databaseName: The database name
     ///   - database: Properties to update on the database.
-    public static func updateBranchDatabase(
+    static func updateBranchDatabase(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -75,7 +75,7 @@ extension BranchMethods {
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
                 "/databases/",
-                sdkPathParameter("database_name", databaseName)
+                sdkPathParameter("database_name", databaseName),
             ].joined(),
             config: config,
             body: requestBody,
@@ -93,6 +93,6 @@ struct UpdateBranchDatabaseRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.database, forKey: SdkCodingKey("database"))
+        try keyedContainer.encode(database, forKey: SdkCodingKey("database"))
     }
 }

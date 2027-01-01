@@ -81,30 +81,30 @@ public struct CurrentUserInfoResponse: Codable, Sendable, SdkResource {
         self.plan = plan
         self.billingAccount = billingAccount
         self.computeSecondsLimit = computeSecondsLimit
-            try validateLength("email", self.email, min: 1, max: 256)
-            try sdkValidateEmail("email", self.email)
+        try validateLength("email", self.email, min: 1, max: 256)
+        try sdkValidateEmail("email", self.email)
     }
 }
 
-extension CurrentUserInfoResponse {
-    public init(from decoder: Decoder) throws {
+public extension CurrentUserInfoResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.activeSecondsLimit = try container.sdkDecodeRequired(.activeSecondsLimit)
-        self.authAccounts = try container.sdkDecodeRequired(.authAccounts)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.image = try container.sdkDecodeRequired(.image)
-        self.login = try container.sdkDecodeRequired(.login)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.lastName = try container.sdkDecodeRequired(.lastName)
-        self.projectsLimit = try container.sdkDecodeRequired(.projectsLimit)
-        self.branchesLimit = try container.sdkDecodeRequired(.branchesLimit)
-        self.maxAutoscalingLimit = try container.sdkDecodeRequired(.maxAutoscalingLimit)
-        self.plan = try container.sdkDecodeRequired(.plan)
-        self.billingAccount = try container.sdkDecodeIfPresent(.billingAccount)
-        self.computeSecondsLimit = try container.sdkDecodeIfPresent(.computeSecondsLimit)
-            try validateLength("email", self.email, min: 1, max: 256)
-            try sdkValidateEmail("email", self.email)
+        activeSecondsLimit = try container.sdkDecodeRequired(.activeSecondsLimit)
+        authAccounts = try container.sdkDecodeRequired(.authAccounts)
+        email = try container.sdkDecodeRequired(.email)
+        id = try container.sdkDecodeRequired(.id)
+        image = try container.sdkDecodeRequired(.image)
+        login = try container.sdkDecodeRequired(.login)
+        name = try container.sdkDecodeRequired(.name)
+        lastName = try container.sdkDecodeRequired(.lastName)
+        projectsLimit = try container.sdkDecodeRequired(.projectsLimit)
+        branchesLimit = try container.sdkDecodeRequired(.branchesLimit)
+        maxAutoscalingLimit = try container.sdkDecodeRequired(.maxAutoscalingLimit)
+        plan = try container.sdkDecodeRequired(.plan)
+        billingAccount = try container.sdkDecodeIfPresent(.billingAccount)
+        computeSecondsLimit = try container.sdkDecodeIfPresent(.computeSecondsLimit)
+        try validateLength("email", email, min: 1, max: 256)
+        try sdkValidateEmail("email", email)
     }
 }
 
@@ -213,37 +213,37 @@ public struct BillingAccount: Codable, Sendable {
         self.taxIdType = taxIdType
         self.planDetails = planDetails
         self.spendingLimitCents = spendingLimitCents
-            try sdkValidateDateTime("quota_reset_at_last", sdkWireString(self.quotaResetAtLast))
-            try validateLength("email", self.email, min: 1, max: 256)
-            try sdkValidateEmail("email", self.email)
+        try sdkValidateDateTime("quota_reset_at_last", sdkWireString(self.quotaResetAtLast))
+        try validateLength("email", self.email, min: 1, max: 256)
+        try sdkValidateEmail("email", self.email)
     }
 }
 
-extension BillingAccount {
-    public init(from decoder: Decoder) throws {
+public extension BillingAccount {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.paymentSource = try container.sdkDecodeRequired(.paymentSource)
-        self.subscriptionType = try container.sdkDecodeRequired(.subscriptionType)
-        self.paymentMethod = try container.sdkDecodeRequired(.paymentMethod)
-        self.quotaResetAtLast = try container.sdkDecodeRequired(.quotaResetAtLast)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.addressCity = try container.sdkDecodeRequired(.addressCity)
-        self.addressCountry = try container.sdkDecodeRequired(.addressCountry)
-        self.addressLine1 = try container.sdkDecodeRequired(.addressLine1)
-        self.addressLine2 = try container.sdkDecodeRequired(.addressLine2)
-        self.addressPostalCode = try container.sdkDecodeRequired(.addressPostalCode)
-        self.addressState = try container.sdkDecodeRequired(.addressState)
-        self.addressCountryName = try container.sdkDecodeIfPresent(.addressCountryName)
-        self.orbPortalUrl = try container.sdkDecodeIfPresent(.orbPortalUrl)
-        self.taxId = try container.sdkDecodeIfPresent(.taxId)
-        self.taxIdType = try container.sdkDecodeIfPresent(.taxIdType)
-        self.planDetails = try container.sdkDecodeIfPresent(.planDetails)
-        self.spendingLimitCents = try container.sdkDecodeIfPresent(.spendingLimitCents)
-            try sdkValidateDateTime("quota_reset_at_last", sdkWireString(self.quotaResetAtLast))
-            try validateLength("email", self.email, min: 1, max: 256)
-            try sdkValidateEmail("email", self.email)
+        state = try container.sdkDecodeRequired(.state)
+        paymentSource = try container.sdkDecodeRequired(.paymentSource)
+        subscriptionType = try container.sdkDecodeRequired(.subscriptionType)
+        paymentMethod = try container.sdkDecodeRequired(.paymentMethod)
+        quotaResetAtLast = try container.sdkDecodeRequired(.quotaResetAtLast)
+        name = try container.sdkDecodeRequired(.name)
+        email = try container.sdkDecodeRequired(.email)
+        addressCity = try container.sdkDecodeRequired(.addressCity)
+        addressCountry = try container.sdkDecodeRequired(.addressCountry)
+        addressLine1 = try container.sdkDecodeRequired(.addressLine1)
+        addressLine2 = try container.sdkDecodeRequired(.addressLine2)
+        addressPostalCode = try container.sdkDecodeRequired(.addressPostalCode)
+        addressState = try container.sdkDecodeRequired(.addressState)
+        addressCountryName = try container.sdkDecodeIfPresent(.addressCountryName)
+        orbPortalUrl = try container.sdkDecodeIfPresent(.orbPortalUrl)
+        taxId = try container.sdkDecodeIfPresent(.taxId)
+        taxIdType = try container.sdkDecodeIfPresent(.taxIdType)
+        planDetails = try container.sdkDecodeIfPresent(.planDetails)
+        spendingLimitCents = try container.sdkDecodeIfPresent(.spendingLimitCents)
+        try sdkValidateDateTime("quota_reset_at_last", sdkWireString(quotaResetAtLast))
+        try validateLength("email", email, min: 1, max: 256)
+        try sdkValidateEmail("email", email)
     }
 }
 
@@ -270,12 +270,12 @@ public struct AuthDetailsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension AuthDetailsResponse {
-    public init(from decoder: Decoder) throws {
+public extension AuthDetailsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accountId = try container.sdkDecodeRequired(.accountId)
-        self.authMethod = try container.sdkDecodeRequired(.authMethod)
-        self.authData = try container.sdkDecodeIfPresent(.authData)
+        accountId = try container.sdkDecodeRequired(.accountId)
+        authMethod = try container.sdkDecodeRequired(.authMethod)
+        authData = try container.sdkDecodeIfPresent(.authData)
     }
 }
 
@@ -296,11 +296,11 @@ public struct PlanDetails: Codable, Sendable {
     }
 }
 
-extension PlanDetails {
-    public init(from decoder: Decoder) throws {
+public extension PlanDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.version = try container.sdkDecodeIfPresent(.version)
+        name = try container.sdkDecodeRequired(.name)
+        version = try container.sdkDecodeIfPresent(.version)
     }
 }
 
@@ -319,11 +319,11 @@ public struct PlanVersion: Codable, Sendable {
     }
 }
 
-extension PlanVersion {
-    public init(from decoder: Decoder) throws {
+public extension PlanVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.major = try container.sdkDecodeRequired(.major)
-        self.minor = try container.sdkDecodeRequired(.minor)
+        major = try container.sdkDecodeRequired(.major)
+        minor = try container.sdkDecodeRequired(.minor)
     }
 }
 
@@ -352,13 +352,13 @@ public struct PaymentSourceBankCard: Codable, Sendable {
     }
 }
 
-extension PaymentSourceBankCard {
-    public init(from decoder: Decoder) throws {
+public extension PaymentSourceBankCard {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.last4 = try container.sdkDecodeRequired(.last4)
-        self.brand = try container.sdkDecodeIfPresent(.brand)
-        self.expMonth = try container.sdkDecodeIfPresent(.expMonth)
-        self.expYear = try container.sdkDecodeIfPresent(.expYear)
+        last4 = try container.sdkDecodeRequired(.last4)
+        brand = try container.sdkDecodeIfPresent(.brand)
+        expMonth = try container.sdkDecodeIfPresent(.expMonth)
+        expYear = try container.sdkDecodeIfPresent(.expYear)
     }
 }
 
@@ -388,21 +388,21 @@ public struct CurrentUserAuthAccount: Codable, Sendable {
         self.login = login
         self.name = name
         self.provider = provider
-            try validateLength("email", self.email, min: 1, max: 256)
-            try sdkValidateEmail("email", self.email)
+        try validateLength("email", self.email, min: 1, max: 256)
+        try sdkValidateEmail("email", self.email)
     }
 }
 
-extension CurrentUserAuthAccount {
-    public init(from decoder: Decoder) throws {
+public extension CurrentUserAuthAccount {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.image = try container.sdkDecodeRequired(.image)
-        self.login = try container.sdkDecodeRequired(.login)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.provider = try container.sdkDecodeRequired(.provider)
-            try validateLength("email", self.email, min: 1, max: 256)
-            try sdkValidateEmail("email", self.email)
+        email = try container.sdkDecodeRequired(.email)
+        image = try container.sdkDecodeRequired(.image)
+        login = try container.sdkDecodeRequired(.login)
+        name = try container.sdkDecodeRequired(.name)
+        provider = try container.sdkDecodeRequired(.provider)
+        try validateLength("email", email, min: 1, max: 256)
+        try sdkValidateEmail("email", email)
     }
 }
 
@@ -420,10 +420,10 @@ public struct OrganizationsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension OrganizationsResponse {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.organizations = try container.sdkDecodeRequired(.organizations)
+        organizations = try container.sdkDecodeRequired(.organizations)
     }
 }
 
@@ -444,11 +444,11 @@ public struct PaymentSource: Codable, Sendable {
     }
 }
 
-extension PaymentSource {
-    public init(from decoder: Decoder) throws {
+public extension PaymentSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.card = try container.sdkDecodeIfPresent(.card)
+        type = try container.sdkDecodeRequired(.type)
+        card = try container.sdkDecodeIfPresent(.card)
     }
 }
 

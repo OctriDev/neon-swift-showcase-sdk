@@ -17,20 +17,20 @@ public struct OrgApiKeyCreateRequest: Codable, Sendable {
     public init(keyName: String, projectId: String? = nil) throws {
         self.keyName = keyName
         self.projectId = projectId
-            try validateLength("key_name", self.keyName, min: nil, max: 64)
+        try validateLength("key_name", self.keyName, min: nil, max: 64)
         if let value = self.projectId {
             try sdkValidatePattern("project_id", value, #"^[a-z0-9-]{1,60}$"#)
         }
     }
 }
 
-extension OrgApiKeyCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension OrgApiKeyCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.keyName = try container.sdkDecodeRequired(.keyName)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-            try validateLength("key_name", self.keyName, min: nil, max: 64)
-        if let value = self.projectId {
+        keyName = try container.sdkDecodeRequired(.keyName)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        try validateLength("key_name", keyName, min: nil, max: 64)
+        if let value = projectId {
             try sdkValidatePattern("project_id", value, #"^[a-z0-9-]{1,60}$"#)
         }
     }
@@ -74,26 +74,26 @@ public struct OrgApiKeyCreateResponse: Codable, Sendable, SdkResource {
         self.createdAt = createdAt
         self.createdBy = createdBy
         self.projectId = projectId
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateUuid("created_by", self.createdBy)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateUuid("created_by", self.createdBy)
         if let value = self.projectId {
             try sdkValidatePattern("project_id", value, #"^[a-z0-9-]{1,60}$"#)
         }
     }
 }
 
-extension OrgApiKeyCreateResponse {
-    public init(from decoder: Decoder) throws {
+public extension OrgApiKeyCreateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.createdBy = try container.sdkDecodeRequired(.createdBy)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateUuid("created_by", self.createdBy)
-        if let value = self.projectId {
+        id = try container.sdkDecodeRequired(.id)
+        key = try container.sdkDecodeRequired(.key)
+        name = try container.sdkDecodeRequired(.name)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        createdBy = try container.sdkDecodeRequired(.createdBy)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateUuid("created_by", createdBy)
+        if let value = projectId {
             try sdkValidatePattern("project_id", value, #"^[a-z0-9-]{1,60}$"#)
         }
     }

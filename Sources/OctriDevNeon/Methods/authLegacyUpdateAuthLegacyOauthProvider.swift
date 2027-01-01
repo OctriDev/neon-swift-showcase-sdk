@@ -7,7 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthLegacyMethods {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension AuthLegacyMethods {
     /// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers/{oauth_provider_id}` instead.
     /// Removal scheduled for March 1, 2026.
     ///
@@ -23,8 +24,7 @@ extension AuthLegacyMethods {
     ///     other provider types.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func updateAuthLegacyOauthProvider(
+    static func updateAuthLegacyOauthProvider(
         config: ClientConfig,
         projectId: String,
         oauthProviderId: NeonAuthOauthProviderId,
@@ -47,7 +47,7 @@ extension AuthLegacyMethods {
                 "/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/auth/oauth_providers/",
-                sdkPathParameter("oauth_provider_id", oauthProviderId)
+                sdkPathParameter("oauth_provider_id", oauthProviderId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -67,8 +67,8 @@ struct UpdateAuthLegacyOauthProviderRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.clientId, forKey: SdkCodingKey("client_id"))
-        try keyedContainer.encodeIfPresent(self.clientSecret, forKey: SdkCodingKey("client_secret"))
-        try keyedContainer.encodeIfPresent(self.microsoftTenantId, forKey: SdkCodingKey("microsoft_tenant_id"))
+        try keyedContainer.encodeIfPresent(clientId, forKey: SdkCodingKey("client_id"))
+        try keyedContainer.encodeIfPresent(clientSecret, forKey: SdkCodingKey("client_secret"))
+        try keyedContainer.encodeIfPresent(microsoftTenantId, forKey: SdkCodingKey("microsoft_tenant_id"))
     }
 }

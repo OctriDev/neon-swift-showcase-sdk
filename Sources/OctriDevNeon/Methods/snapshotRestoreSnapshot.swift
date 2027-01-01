@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SnapshotMethods {
+public extension SnapshotMethods {
     /// Restores the specified snapshot to a new branch, and optionally finalizes the restore operation to replace the
     /// original branch.
     ///
@@ -26,7 +26,7 @@ extension SnapshotMethods {
     ///     immediately. This will complete the restore and move any associated computes
     ///     to the new branch, similar to the `finalizeRestoreBranch` operation.
     ///     Defaults to `false` to allow previewing the restored snapshot data first.
-    public static func restoreSnapshot(
+    static func restoreSnapshot(
         config: ClientConfig,
         projectId: String,
         snapshotId: String,
@@ -53,7 +53,7 @@ extension SnapshotMethods {
                 sdkPathParameter("project_id", projectId),
                 "/snapshots/",
                 sdkPathParameter("snapshot_id", snapshotId),
-                "/restore"
+                "/restore",
             ].joined(),
             config: config,
             query: [
@@ -63,7 +63,8 @@ extension SnapshotMethods {
             decoder: .json,
             operationId: "restoreSnapshot",
             options: requestOptions,
-            errors: ["default": GeneralError.self])
+            errors: ["default": GeneralError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -75,8 +76,8 @@ struct RestoreSnapshotRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name2, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.targetBranchId, forKey: SdkCodingKey("target_branch_id"))
-        try keyedContainer.encodeIfPresent(self.finalizeRestore, forKey: SdkCodingKey("finalize_restore"))
+        try keyedContainer.encodeIfPresent(name2, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(targetBranchId, forKey: SdkCodingKey("target_branch_id"))
+        try keyedContainer.encodeIfPresent(finalizeRestore, forKey: SdkCodingKey("finalize_restore"))
     }
 }

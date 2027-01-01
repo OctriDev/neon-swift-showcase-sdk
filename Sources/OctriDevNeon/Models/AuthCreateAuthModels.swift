@@ -23,10 +23,10 @@ public struct EnableNeonAuthIntegrationRequest: Codable, Sendable {
     }
 }
 
-extension EnableNeonAuthIntegrationRequest {
-    public init(from decoder: Decoder) throws {
+public extension EnableNeonAuthIntegrationRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.authProvider = try container.sdkDecodeRequired(.authProvider)
-        self.databaseName = try container.sdkDecodeIfPresent(.databaseName)
+        authProvider = try container.sdkDecodeRequired(.authProvider)
+        databaseName = try container.sdkDecodeIfPresent(.databaseName)
     }
 }

@@ -22,23 +22,23 @@ public struct MemberUserInfo: Codable, Sendable {
         self.email = email
         self.hasMfa = hasMfa
         self.deactivatedAt = deactivatedAt
-            try validateLength("email", self.email, min: 1, max: 256)
-            try sdkValidateEmail("email", self.email)
+        try validateLength("email", self.email, min: 1, max: 256)
+        try sdkValidateEmail("email", self.email)
         if let value = self.deactivatedAt {
             try sdkValidateDateTime("deactivated_at", sdkWireString(value))
         }
     }
 }
 
-extension MemberUserInfo {
-    public init(from decoder: Decoder) throws {
+public extension MemberUserInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.hasMfa = try container.sdkDecodeIfPresent(.hasMfa)
-        self.deactivatedAt = try container.sdkDecodeIfPresent(.deactivatedAt)
-            try validateLength("email", self.email, min: 1, max: 256)
-            try sdkValidateEmail("email", self.email)
-        if let value = self.deactivatedAt {
+        email = try container.sdkDecodeRequired(.email)
+        hasMfa = try container.sdkDecodeIfPresent(.hasMfa)
+        deactivatedAt = try container.sdkDecodeIfPresent(.deactivatedAt)
+        try validateLength("email", email, min: 1, max: 256)
+        try sdkValidateEmail("email", email)
+        if let value = deactivatedAt {
             try sdkValidateDateTime("deactivated_at", sdkWireString(value))
         }
     }
@@ -66,11 +66,11 @@ public struct ListOrganizationsMembersResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListOrganizationsMembersResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListOrganizationsMembersResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.members = try container.sdkDecodeRequired(.members)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        members = try container.sdkDecodeRequired(.members)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }
 
@@ -88,10 +88,10 @@ public struct OrganizationMembersResponse: Codable, Sendable {
     }
 }
 
-extension OrganizationMembersResponse {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationMembersResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.members = try container.sdkDecodeRequired(.members)
+        members = try container.sdkDecodeRequired(.members)
     }
 }
 
@@ -112,11 +112,11 @@ public struct MemberWithUser: Codable, Sendable {
     }
 }
 
-extension MemberWithUser {
-    public init(from decoder: Decoder) throws {
+public extension MemberWithUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.member = try container.sdkDecodeRequired(.member)
-        self.user = try container.sdkDecodeRequired(.user)
+        member = try container.sdkDecodeRequired(.member)
+        user = try container.sdkDecodeRequired(.user)
     }
 }
 

@@ -21,7 +21,7 @@ public final class RealtimeNamespace: Sendable {
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Realtime {
-        return try await RealtimeMethods.getRealtime(
+        try await RealtimeMethods.getRealtime(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -38,7 +38,7 @@ public final class RealtimeNamespace: Sendable {
         allowedOrigins: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await RealtimeMethods.enableRealtime(
+        try await RealtimeMethods.enableRealtime(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -54,7 +54,7 @@ public final class RealtimeNamespace: Sendable {
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await RealtimeMethods.disableRealtime(
+        try await RealtimeMethods.disableRealtime(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -70,7 +70,7 @@ public final class RealtimeNamespace: Sendable {
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RealtimeSecret {
-        return try await RealtimeMethods.getRealtimeSecret(
+        try await RealtimeMethods.getRealtimeSecret(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -87,7 +87,7 @@ public final class RealtimeNamespace: Sendable {
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await RealtimeMethods.rotateRealtimeSecret(
+        try await RealtimeMethods.rotateRealtimeSecret(
             config: config,
             projectId: projectId,
             branchId: branchId,

@@ -19,7 +19,7 @@ public final class DataApiNamespace: Sendable {
         options: DataApiMethods.CreateDataApiOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataAPICreateResponse {
-        return try await DataApiMethods.createDataApi(config: config, options: options, requestOptions: requestOptions)
+        try await DataApiMethods.createDataApi(config: config, options: options, requestOptions: requestOptions)
     }
 
     /// Updates the Neon Data API configuration for the specified branch. You can optionally provide settings to update
@@ -31,7 +31,7 @@ public final class DataApiNamespace: Sendable {
         settings: DataAPISettings? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyResponse {
-        return try await DataApiMethods.updateDataApi(
+        try await DataApiMethods.updateDataApi(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -49,7 +49,7 @@ public final class DataApiNamespace: Sendable {
         databaseName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyResponse {
-        return try await DataApiMethods.deleteDataApi(
+        try await DataApiMethods.deleteDataApi(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -66,7 +66,7 @@ public final class DataApiNamespace: Sendable {
         databaseName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataAPIReponse {
-        return try await DataApiMethods.getDataApi(
+        try await DataApiMethods.getDataApi(
             config: config,
             projectId: projectId,
             branchId: branchId,

@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SnapshotMethods {
+public extension SnapshotMethods {
     /// Lists the snapshots for the specified project. Each snapshot represents a point-in-time backup of the project
     /// data.
     ///
     /// - Parameters:
     ///   - projectId: The Neon project ID
-    public static func listSnapshots(
+    static func listSnapshots(
         config: ClientConfig,
         projectId: String,
         requestOptions: RequestOptions? = nil
@@ -40,7 +40,7 @@ extension SnapshotMethods {
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - snapshotId: The snapshot ID
-    public static func deleteSnapshot(
+    static func deleteSnapshot(
         config: ClientConfig,
         projectId: String,
         snapshotId: String,
@@ -56,7 +56,7 @@ extension SnapshotMethods {
                 "/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/snapshots/",
-                sdkPathParameter("snapshot_id", snapshotId)
+                sdkPathParameter("snapshot_id", snapshotId),
             ].joined(),
             config: config,
             decoder: .json,

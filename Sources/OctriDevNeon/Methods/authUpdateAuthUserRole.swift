@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthMethods {
+public extension AuthMethods {
     /// Updates the role of a user in the Neon Auth user directory for the specified branch. The role controls the
     /// user's level of access within the Neon Auth integration.
     ///
@@ -18,7 +18,7 @@ extension AuthMethods {
     ///   - roles: Roles to assign to the user in the Neon Auth (Better Auth)
     ///     directory. `user` and `admin` are the built-in roles; custom role strings
     ///     are also supported.
-    public static func updateAuthUserRole(
+    static func updateAuthUserRole(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -43,7 +43,7 @@ extension AuthMethods {
                 sdkPathParameter("branch_id", branchId),
                 "/auth/users/",
                 sdkPathParameter("auth_user_id", authUserId),
-                "/role"
+                "/role",
             ].joined(),
             config: config,
             body: requestBody,
@@ -61,6 +61,6 @@ struct UpdateAuthUserRoleRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.roles, forKey: SdkCodingKey("roles"))
+        try keyedContainer.encode(roles, forKey: SdkCodingKey("roles"))
     }
 }

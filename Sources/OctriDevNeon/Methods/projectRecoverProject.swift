@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectMethods {
+public extension ProjectMethods {
     /// Recovers a deleted project within the 7-day deletion recovery period. Restores branches, endpoints, settings,
     /// and connection strings. Some integrations require manual reconfiguration after recovery. To list recoverable
     /// projects, use `GET /projects?recoverable=true`.
     ///
     /// - Parameters:
     ///   - projectId: The Neon project ID
-    public static func recoverProject(
+    static func recoverProject(
         config: ClientConfig,
         projectId: String,
         requestOptions: RequestOptions? = nil
@@ -38,7 +38,7 @@ extension ProjectMethods {
     ///
     /// Retrieves details about users who have access to the project, including the permission `id`, the granted-to
     /// email address, and the date project access was granted.
-    public static func listProjectPermissions(
+    static func listProjectPermissions(
         config: ClientConfig,
         projectId: String,
         requestOptions: RequestOptions? = nil
@@ -65,7 +65,7 @@ extension ProjectMethods {
     ///
     /// - Parameters:
     ///   - email: Email address of the user to grant project access to.
-    public static func grantProjectPermission(
+    static func grantProjectPermission(
         config: ClientConfig,
         projectId: String,
         email: String,
@@ -97,6 +97,6 @@ struct GrantProjectPermissionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.email, forKey: SdkCodingKey("email"))
+        try keyedContainer.encode(email, forKey: SdkCodingKey("email"))
     }
 }

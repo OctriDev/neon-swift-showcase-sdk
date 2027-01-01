@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthMethods {
-    public struct SendAuthTestEmailOptions: Codable, Sendable {
+public extension AuthMethods {
+    struct SendAuthTestEmailOptions: Codable, Sendable {
         public var projectId: String
         public var branchId: String
         public var host: String
@@ -64,7 +64,7 @@ extension AuthMethods {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func sendAuthTestEmail(
+    static func sendAuthTestEmail(
         config: ClientConfig,
         options: SendAuthTestEmailOptions,
         requestOptions: RequestOptions? = nil
@@ -85,7 +85,7 @@ extension AuthMethods {
                 sdkPathParameter("project_id", options.projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", options.branchId),
-                "/auth/send_test_email"
+                "/auth/send_test_email",
             ].joined(),
             config: config,
             body: requestBody,
@@ -109,22 +109,22 @@ struct SendAuthTestEmailRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.host, forKey: SdkCodingKey("host"))
-        try keyedContainer.encode(self.port, forKey: SdkCodingKey("port"))
-        try keyedContainer.encode(self.username, forKey: SdkCodingKey("username"))
-        try keyedContainer.encode(self.password, forKey: SdkCodingKey("password"))
-        try keyedContainer.encode(self.senderEmail, forKey: SdkCodingKey("sender_email"))
-        try keyedContainer.encode(self.senderName, forKey: SdkCodingKey("sender_name"))
-        try keyedContainer.encode(self.recipientEmail, forKey: SdkCodingKey("recipient_email"))
+        try keyedContainer.encode(host, forKey: SdkCodingKey("host"))
+        try keyedContainer.encode(port, forKey: SdkCodingKey("port"))
+        try keyedContainer.encode(username, forKey: SdkCodingKey("username"))
+        try keyedContainer.encode(password, forKey: SdkCodingKey("password"))
+        try keyedContainer.encode(senderEmail, forKey: SdkCodingKey("sender_email"))
+        try keyedContainer.encode(senderName, forKey: SdkCodingKey("sender_name"))
+        try keyedContainer.encode(recipientEmail, forKey: SdkCodingKey("recipient_email"))
     }
 
     init(options: AuthMethods.SendAuthTestEmailOptions) {
-        self.host = options.host
-        self.port = options.port
-        self.username = options.username
-        self.password = options.password
-        self.senderEmail = options.senderEmail
-        self.senderName = options.senderName
-        self.recipientEmail = options.recipientEmail
+        host = options.host
+        port = options.port
+        username = options.username
+        password = options.password
+        senderEmail = options.senderEmail
+        senderName = options.senderName
+        recipientEmail = options.recipientEmail
     }
 }

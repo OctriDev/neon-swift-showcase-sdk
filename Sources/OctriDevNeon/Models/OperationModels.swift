@@ -20,10 +20,10 @@ public struct OperationResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension OperationResponse {
-    public init(from decoder: Decoder) throws {
+public extension OperationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.operation = try container.sdkDecodeRequired(.operation)
+        operation = try container.sdkDecodeRequired(.operation)
     }
 }
 
@@ -46,10 +46,10 @@ public struct ListOperationResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListOperationResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListOperationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.operations = try container.sdkDecodeRequired(.operations)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        operations = try container.sdkDecodeRequired(.operations)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }

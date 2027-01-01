@@ -9,7 +9,7 @@ import Foundation
 
 public enum BucketsMethods {}
 
-extension BucketsMethods {
+public extension BucketsMethods {
     /// Creates a new branchable object storage bucket on the specified branch. Buckets are managed by the Neon Platform
     /// branchable object storage service. **Note**: This endpoint is currently in Beta.
     ///
@@ -20,7 +20,7 @@ extension BucketsMethods {
     ///   - accessLevel: Access level for the bucket. Defaults to `private`. Set to
     ///     `public_read` to allow anonymous `GetObject`/`HeadObject` on objects in this
     ///     bucket.
-    public static func createBuckets(
+    static func createBuckets(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -43,7 +43,7 @@ extension BucketsMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/buckets"
+                "/buckets",
             ].joined(),
             config: config,
             body: requestBody,
@@ -61,7 +61,7 @@ extension BucketsMethods {
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
-    public static func listBuckets(
+    static func listBuckets(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -78,7 +78,7 @@ extension BucketsMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/buckets"
+                "/buckets",
             ].joined(),
             config: config,
             decoder: .json,
@@ -96,7 +96,7 @@ struct CreateBucketsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.accessLevel, forKey: SdkCodingKey("access_level"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(accessLevel, forKey: SdkCodingKey("access_level"))
     }
 }

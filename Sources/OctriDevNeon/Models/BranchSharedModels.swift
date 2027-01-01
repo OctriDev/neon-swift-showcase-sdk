@@ -21,10 +21,10 @@ public struct RoleResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension RoleResponse {
-    public init(from decoder: Decoder) throws {
+public extension RoleResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeRequired(.role)
+        role = try container.sdkDecodeRequired(.role)
     }
 }
 
@@ -44,10 +44,10 @@ public struct DatabaseResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension DatabaseResponse {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.database = try container.sdkDecodeRequired(.database)
+        database = try container.sdkDecodeRequired(.database)
     }
 }
 
@@ -94,15 +94,15 @@ public struct CreateBranchResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension CreateBranchResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateBranchResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.branch = try container.sdkDecodeRequired(.branch)
-        self.endpoints = try container.sdkDecodeRequired(.endpoints)
-        self.operations = try container.sdkDecodeRequired(.operations)
-        self.roles = try container.sdkDecodeRequired(.roles)
-        self.databases = try container.sdkDecodeRequired(.databases)
-        self.connectionUris = try container.sdkDecodeIfPresent(.connectionUris)
+        branch = try container.sdkDecodeRequired(.branch)
+        endpoints = try container.sdkDecodeRequired(.endpoints)
+        operations = try container.sdkDecodeRequired(.operations)
+        roles = try container.sdkDecodeRequired(.roles)
+        databases = try container.sdkDecodeRequired(.databases)
+        connectionUris = try container.sdkDecodeIfPresent(.connectionUris)
     }
 }
 
@@ -148,15 +148,15 @@ public struct MaskingRule: Codable, Sendable {
     }
 }
 
-extension MaskingRule {
-    public init(from decoder: Decoder) throws {
+public extension MaskingRule {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.databaseName = try container.sdkDecodeRequired(.databaseName)
-        self.schemaName = try container.sdkDecodeRequired(.schemaName)
-        self.tableName = try container.sdkDecodeRequired(.tableName)
-        self.columnName = try container.sdkDecodeRequired(.columnName)
-        self.maskingFunction = try container.sdkDecodeIfPresent(.maskingFunction)
-        self.maskingValue = try container.sdkDecodeIfPresent(.maskingValue)
+        databaseName = try container.sdkDecodeRequired(.databaseName)
+        schemaName = try container.sdkDecodeRequired(.schemaName)
+        tableName = try container.sdkDecodeRequired(.tableName)
+        columnName = try container.sdkDecodeRequired(.columnName)
+        maskingFunction = try container.sdkDecodeIfPresent(.maskingFunction)
+        maskingValue = try container.sdkDecodeIfPresent(.maskingValue)
     }
 }
 
@@ -173,10 +173,10 @@ public struct ConnectionURIsOptionalResponse: Codable, Sendable {
     }
 }
 
-extension ConnectionURIsOptionalResponse {
-    public init(from decoder: Decoder) throws {
+public extension ConnectionURIsOptionalResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.connectionUris = try container.sdkDecodeIfPresent(.connectionUris)
+        connectionUris = try container.sdkDecodeIfPresent(.connectionUris)
     }
 }
 
@@ -199,11 +199,11 @@ public struct BranchRecoverResponse: Codable, Sendable {
     }
 }
 
-extension BranchRecoverResponse {
-    public init(from decoder: Decoder) throws {
+public extension BranchRecoverResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.branch = try container.sdkDecodeRequired(.branch)
-        self.endpoints = try container.sdkDecodeIfPresent(.endpoints)
+        branch = try container.sdkDecodeRequired(.branch)
+        endpoints = try container.sdkDecodeIfPresent(.endpoints)
     }
 }
 
@@ -252,21 +252,21 @@ public struct AnonymizationRunMetadata: Codable, Sendable {
     }
 }
 
-extension AnonymizationRunMetadata {
-    public init(from decoder: Decoder) throws {
+public extension AnonymizationRunMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.triggeredBy = try container.sdkDecodeIfPresent(.triggeredBy)
-        self.triggeredByUsername = try container.sdkDecodeIfPresent(.triggeredByUsername)
-        self.maskedColumns = try container.sdkDecodeIfPresent(.maskedColumns)
-        if let value = self.startedAt {
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        triggeredBy = try container.sdkDecodeIfPresent(.triggeredBy)
+        triggeredByUsername = try container.sdkDecodeIfPresent(.triggeredByUsername)
+        maskedColumns = try container.sdkDecodeIfPresent(.maskedColumns)
+        if let value = startedAt {
             try sdkValidateDateTime("started_at", sdkWireString(value))
         }
-        if let value = self.completedAt {
+        if let value = completedAt {
             try sdkValidateDateTime("completed_at", sdkWireString(value))
         }
-        if let value = self.triggeredBy {
+        if let value = triggeredBy {
             try sdkValidateUuid("triggered_by", value)
         }
     }
@@ -291,11 +291,11 @@ public struct DatabaseOperations: Codable, Sendable, SdkResource {
     }
 }
 
-extension DatabaseOperations {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseOperations {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.database = try container.sdkDecodeRequired(.database)
-        self.operations = try container.sdkDecodeRequired(.operations)
+        database = try container.sdkDecodeRequired(.database)
+        operations = try container.sdkDecodeRequired(.operations)
     }
 }
 
@@ -318,11 +318,11 @@ public struct BranchOperations: Codable, Sendable, SdkResource {
     }
 }
 
-extension BranchOperations {
-    public init(from decoder: Decoder) throws {
+public extension BranchOperations {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.branch = try container.sdkDecodeRequired(.branch)
-        self.operations = try container.sdkDecodeRequired(.operations)
+        branch = try container.sdkDecodeRequired(.branch)
+        operations = try container.sdkDecodeRequired(.operations)
     }
 }
 
@@ -340,10 +340,10 @@ public struct MaskingRulesResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension MaskingRulesResponse {
-    public init(from decoder: Decoder) throws {
+public extension MaskingRulesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.maskingRules = try container.sdkDecodeRequired(.maskingRules)
+        maskingRules = try container.sdkDecodeRequired(.maskingRules)
     }
 }
 
@@ -417,7 +417,7 @@ public struct BranchCreateRequestEndpointOptions: Codable, Sendable {
                 "suspend_timeout_seconds",
                 Double(value),
                 min: -1,
-                max: 604800,
+                max: 604_800,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
@@ -426,16 +426,16 @@ public struct BranchCreateRequestEndpointOptions: Codable, Sendable {
     }
 }
 
-extension BranchCreateRequestEndpointOptions {
-    public init(from decoder: Decoder) throws {
+public extension BranchCreateRequestEndpointOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.settings = try container.sdkDecodeIfPresent(.settings)
-        self.autoscalingLimitMinCu = try container.sdkDecodeIfPresent(.autoscalingLimitMinCu)
-        self.autoscalingLimitMaxCu = try container.sdkDecodeIfPresent(.autoscalingLimitMaxCu)
-        self.provisioner = try container.sdkDecodeIfPresent(.provisioner)
-        self.suspendTimeoutSeconds = try container.sdkDecodeIfPresent(.suspendTimeoutSeconds)
-        if let value = self.autoscalingLimitMinCu {
+        type = try container.sdkDecodeRequired(.type)
+        settings = try container.sdkDecodeIfPresent(.settings)
+        autoscalingLimitMinCu = try container.sdkDecodeIfPresent(.autoscalingLimitMinCu)
+        autoscalingLimitMaxCu = try container.sdkDecodeIfPresent(.autoscalingLimitMaxCu)
+        provisioner = try container.sdkDecodeIfPresent(.provisioner)
+        suspendTimeoutSeconds = try container.sdkDecodeIfPresent(.suspendTimeoutSeconds)
+        if let value = autoscalingLimitMinCu {
             try validateRange(
                 "autoscaling_limit_min_cu",
                 Double(value),
@@ -446,7 +446,7 @@ extension BranchCreateRequestEndpointOptions {
                 multipleOf: nil
             )
         }
-        if let value = self.autoscalingLimitMaxCu {
+        if let value = autoscalingLimitMaxCu {
             try validateRange(
                 "autoscaling_limit_max_cu",
                 Double(value),
@@ -457,12 +457,12 @@ extension BranchCreateRequestEndpointOptions {
                 multipleOf: nil
             )
         }
-        if let value = self.suspendTimeoutSeconds {
+        if let value = suspendTimeoutSeconds {
             try validateRange(
                 "suspend_timeout_seconds",
                 Double(value),
                 min: -1,
-                max: 604800,
+                max: 604_800,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
@@ -492,10 +492,10 @@ public struct RoleOperations: Codable, Sendable, SdkResource {
     }
 }
 
-extension RoleOperations {
-    public init(from decoder: Decoder) throws {
+public extension RoleOperations {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.operations = try container.sdkDecodeRequired(.operations)
+        role = try container.sdkDecodeRequired(.role)
+        operations = try container.sdkDecodeRequired(.operations)
     }
 }

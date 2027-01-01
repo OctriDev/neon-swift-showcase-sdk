@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationsMethods {
+public extension OrganizationsMethods {
     /// Removes the configured monthly spending limit for the specified organization. Idempotent — removing an
     /// already-unset limit still succeeds. Available to organization admins on Launch and Scale plans only.
     ///
     /// - Parameters:
     ///   - orgId: The Neon organization ID
-    public static func deleteOrganizationSpendingLimit(
+    static func deleteOrganizationSpendingLimit(
         config: ClientConfig,
         orgId: String,
         requestOptions: RequestOptions? = nil

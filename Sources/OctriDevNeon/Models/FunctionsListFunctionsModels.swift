@@ -15,10 +15,10 @@ public struct NeonFunctionsListResponse: Codable, Sendable {
     }
 }
 
-extension NeonFunctionsListResponse {
-    public init(from decoder: Decoder) throws {
+public extension NeonFunctionsListResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.functions = try container.sdkDecodeRequired(.functions)
+        functions = try container.sdkDecodeRequired(.functions)
     }
 }
 
@@ -42,10 +42,10 @@ public struct ListFunctionsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListFunctionsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListFunctionsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.functions = try container.sdkDecodeRequired(.functions)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        functions = try container.sdkDecodeRequired(.functions)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }

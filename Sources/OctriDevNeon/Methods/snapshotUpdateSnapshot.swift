@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SnapshotMethods {
+public extension SnapshotMethods {
     /// Updates the name or expiration time of a project snapshot. Supply the `snapshot` object with the fields to
     /// change; omitting `expires_at` leaves the current expiration unchanged, while sending `null` clears it. A 200
     /// response returns the updated snapshot.
@@ -19,7 +19,7 @@ extension SnapshotMethods {
     ///   - snapshotId: The snapshot ID
     ///   - snapshot: Fields to update on the snapshot. Updatable fields include
     ///     `name` and `expires_at`.
-    public static func updateSnapshot(
+    static func updateSnapshot(
         config: ClientConfig,
         projectId: String,
         snapshotId: String,
@@ -38,7 +38,7 @@ extension SnapshotMethods {
                 "/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/snapshots/",
-                sdkPathParameter("snapshot_id", snapshotId)
+                sdkPathParameter("snapshot_id", snapshotId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -56,6 +56,6 @@ struct UpdateSnapshotRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.snapshot, forKey: SdkCodingKey("snapshot"))
+        try keyedContainer.encode(snapshot, forKey: SdkCodingKey("snapshot"))
     }
 }

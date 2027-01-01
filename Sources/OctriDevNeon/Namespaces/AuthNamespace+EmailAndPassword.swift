@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthNamespace {
+public extension AuthNamespace {
     /// Retrieves the email and password authentication configuration for the specified branch's Neon Auth integration,
     /// including whether it is enabled and the email verification method.
-    public func getEmailAndPasswordConfig(
+    func getEmailAndPasswordConfig(
         projectId: String,
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthEmailAndPasswordConfig {
-        return try await AuthMethods.getAuthEmailAndPasswordConfig(
+        try await AuthMethods.getAuthEmailAndPasswordConfig(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -25,11 +25,11 @@ extension AuthNamespace {
 
     /// Updates the email and password authentication configuration for the specified branch's Neon Auth integration.
     /// Only the fields provided in the request body are updated.
-    public func updateEmailAndPasswordConfig(
+    func updateEmailAndPasswordConfig(
         options: AuthMethods.UpdateAuthEmailAndPasswordConfigOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthEmailAndPasswordConfig {
-        return try await AuthMethods.updateAuthEmailAndPasswordConfig(
+        try await AuthMethods.updateAuthEmailAndPasswordConfig(
             config: config,
             options: options,
             requestOptions: requestOptions

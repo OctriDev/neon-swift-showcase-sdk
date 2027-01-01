@@ -10,17 +10,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("compareBranchSchema")
         let actual = try await client.branch.compareSchema(
-                    options: BranchMethods.CompareBranchSchemaOptions(
-                        projectId: "a",
-                        branchId: "a",
-                        dbName: "Example Name",
-                        baseBranchId: "a",
-                        lsn: "lsn",
-                        timestamp: example.argument("timestamp"),
-                        baseLsn: "base_lsn",
-                        baseTimestamp: example.argument("timestamp")
-                    )
-                )
+            options: BranchMethods.CompareBranchSchemaOptions(
+                projectId: "a",
+                branchId: "a",
+                dbName: "Example Name",
+                baseBranchId: "a",
+                lsn: "lsn",
+                timestamp: example.argument("timestamp"),
+                baseLsn: "base_lsn",
+                baseTimestamp: example.argument("timestamp")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -28,18 +28,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("compareBranchSchema", "418")
         await example.expectError(418) {
-        try await client.branch.compareSchema(
-                    options: BranchMethods.CompareBranchSchemaOptions(
-                        projectId: "a",
-                        branchId: "a",
-                        dbName: "Example Name",
-                        baseBranchId: "a",
-                        lsn: "lsn",
-                        timestamp: example.argument("timestamp"),
-                        baseLsn: "base_lsn",
-                        baseTimestamp: example.argument("timestamp")
-                    )
+            try await client.branch.compareSchema(
+                options: BranchMethods.CompareBranchSchemaOptions(
+                    projectId: "a",
+                    branchId: "a",
+                    dbName: "Example Name",
+                    baseBranchId: "a",
+                    lsn: "lsn",
+                    timestamp: example.argument("timestamp"),
+                    baseLsn: "base_lsn",
+                    baseTimestamp: example.argument("timestamp")
                 )
+            )
         }
     }
 }

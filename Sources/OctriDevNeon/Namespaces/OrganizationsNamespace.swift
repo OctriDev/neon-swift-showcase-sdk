@@ -15,7 +15,7 @@ public final class OrganizationsNamespace: Sendable {
 
     /// Retrieves details for the specified organization, including its name, plan, and configuration.
     public func get(orgId: String, requestOptions: RequestOptions? = nil) async throws -> Organization {
-        return try await OrganizationsMethods.getOrganization(
+        try await OrganizationsMethods.getOrganization(
             config: config,
             orgId: orgId,
             requestOptions: requestOptions
@@ -29,7 +29,7 @@ public final class OrganizationsNamespace: Sendable {
         orgId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [OrgApiKeysListResponseItem] {
-        return try await OrganizationsMethods.listOrganizationsApiKeys(
+        try await OrganizationsMethods.listOrganizationsApiKeys(
             config: config,
             orgId: orgId,
             requestOptions: requestOptions
@@ -45,7 +45,7 @@ public final class OrganizationsNamespace: Sendable {
         body: OrgApiKeyCreateRequest,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrgApiKeyCreateResponse {
-        return try await OrganizationsMethods.createOrganizationsApiKey(
+        try await OrganizationsMethods.createOrganizationsApiKey(
             config: config,
             orgId: orgId,
             body: body,
@@ -61,7 +61,7 @@ public final class OrganizationsNamespace: Sendable {
         keyId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrgApiKeyRevokeResponse {
-        return try await OrganizationsMethods.revokeOrganizationsApiKey(
+        try await OrganizationsMethods.revokeOrganizationsApiKey(
             config: config,
             orgId: orgId,
             keyId: keyId,
@@ -76,7 +76,7 @@ public final class OrganizationsNamespace: Sendable {
         orgId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SpendingLimitResponse {
-        return try await OrganizationsMethods.getOrganizationSpendingLimit(
+        try await OrganizationsMethods.getOrganizationSpendingLimit(
             config: config,
             orgId: orgId,
             requestOptions: requestOptions
@@ -92,7 +92,7 @@ public final class OrganizationsNamespace: Sendable {
         spendingLimitCents: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SpendingLimitResponse {
-        return try await OrganizationsMethods.setOrganizationSpendingLimit(
+        try await OrganizationsMethods.setOrganizationSpendingLimit(
             config: config,
             orgId: orgId,
             spendingLimitCents: spendingLimitCents,
@@ -106,7 +106,7 @@ public final class OrganizationsNamespace: Sendable {
         orgId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyResponse {
-        return try await OrganizationsMethods.deleteOrganizationSpendingLimit(
+        try await OrganizationsMethods.deleteOrganizationSpendingLimit(
             config: config,
             orgId: orgId,
             requestOptions: requestOptions
@@ -122,7 +122,7 @@ public final class OrganizationsNamespace: Sendable {
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListOrganizationsMembersResponse {
-        return try await OrganizationsMethods.listOrganizationsMembers(
+        try await OrganizationsMethods.listOrganizationsMembers(
             config: config,
             orgId: orgId,
             sortBy: sortBy,
@@ -134,14 +134,14 @@ public final class OrganizationsNamespace: Sendable {
     }
 }
 
-extension OrganizationsNamespace {
+public extension OrganizationsNamespace {
     /// Retrieves information about the specified organization member.
-    public func getMember(
+    func getMember(
         orgId: String,
         memberId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Member {
-        return try await OrganizationsMethods.getOrganizationMember(
+        try await OrganizationsMethods.getOrganizationMember(
             config: config,
             orgId: orgId,
             memberId: memberId,
@@ -151,13 +151,13 @@ extension OrganizationsNamespace {
 
     /// Updates the role of an existing member in the specified organization. The requested role must be valid for the
     /// organization. Only organization admins can call this endpoint.
-    public func updateMember(
+    func updateMember(
         orgId: String,
         memberId: String,
         role: MemberRole,
         requestOptions: RequestOptions? = nil
     ) async throws -> Member {
-        return try await OrganizationsMethods.updateOrganizationMember(
+        try await OrganizationsMethods.updateOrganizationMember(
             config: config,
             orgId: orgId,
             memberId: memberId,
@@ -168,12 +168,12 @@ extension OrganizationsNamespace {
 
     /// Removes the specified member from the organization. Only organization admins can perform this action. The last
     /// admin in an organization cannot be removed.
-    public func removeMember(
+    func removeMember(
         orgId: String,
         memberId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyResponse {
-        return try await OrganizationsMethods.removeOrganizationMember(
+        try await OrganizationsMethods.removeOrganizationMember(
             config: config,
             orgId: orgId,
             memberId: memberId,
@@ -182,11 +182,11 @@ extension OrganizationsNamespace {
     }
 
     /// Retrieves pending and accepted invitations for the specified organization.
-    public func listInvitations(
+    func listInvitations(
         orgId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationInvitationsResponse {
-        return try await OrganizationsMethods.listOrganizationsInvitations(
+        try await OrganizationsMethods.listOrganizationsInvitations(
             config: config,
             orgId: orgId,
             requestOptions: requestOptions
@@ -196,12 +196,12 @@ extension OrganizationsNamespace {
     /// Creates invitations for a specific organization. If the invited user has an existing account, they automatically
     /// join as a member. If they don't yet have an account, they are invited to create one, after which they become a
     /// member. Each invited user receives an email notification.
-    public func createInvitations(
+    func createInvitations(
         orgId: String,
         invitations: [OrganizationInviteCreateRequest],
         requestOptions: RequestOptions? = nil
     ) async throws -> OrganizationInvitationsResponse {
-        return try await OrganizationsMethods.createOrganizationInvitations(
+        try await OrganizationsMethods.createOrganizationInvitations(
             config: config,
             orgId: orgId,
             invitations: invitations,
@@ -210,13 +210,13 @@ extension OrganizationsNamespace {
     }
 
     /// Transfers selected projects, identified by their IDs, from your organization to another specified organization.
-    public func transferProjects(
+    func transferProjects(
         sourceOrgId: String,
         destinationOrgId: String,
         projectIds: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyResponse {
-        return try await OrganizationsMethods.transferOrganizationsProjects(
+        try await OrganizationsMethods.transferOrganizationsProjects(
             config: config,
             sourceOrgId: sourceOrgId,
             destinationOrgId: destinationOrgId,
@@ -226,11 +226,11 @@ extension OrganizationsNamespace {
     }
 
     /// Retrieves the list of VPC endpoints for the specified Neon organization across all regions.
-    public func listVpcEndpointsAllRegions(
+    func listVpcEndpointsAllRegions(
         orgId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VPCEndpointsWithRegionResponse {
-        return try await OrganizationsMethods.listOrganizationVpcEndpointsAllRegions(
+        try await OrganizationsMethods.listOrganizationVpcEndpointsAllRegions(
             config: config,
             orgId: orgId,
             requestOptions: requestOptions
@@ -238,12 +238,12 @@ extension OrganizationsNamespace {
     }
 
     /// Retrieves the list of VPC endpoints for the specified Neon organization.
-    public func listVpcEndpoints(
+    func listVpcEndpoints(
         orgId: String,
         regionId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VPCEndpointsResponse {
-        return try await OrganizationsMethods.listOrganizationVpcEndpoints(
+        try await OrganizationsMethods.listOrganizationVpcEndpoints(
             config: config,
             orgId: orgId,
             regionId: regionId,
@@ -252,15 +252,15 @@ extension OrganizationsNamespace {
     }
 }
 
-extension OrganizationsNamespace {
+public extension OrganizationsNamespace {
     /// Retrieves the current state and configuration details of a specified VPC endpoint.
-    public func getVpcEndpoint(
+    func getVpcEndpoint(
         orgId: String,
         regionId: String,
         vpcEndpointId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VPCEndpointDetails {
-        return try await OrganizationsMethods.getOrganizationsVpcEndpoint(
+        try await OrganizationsMethods.getOrganizationsVpcEndpoint(
             config: config,
             orgId: orgId,
             regionId: regionId,
@@ -271,14 +271,14 @@ extension OrganizationsNamespace {
 
     /// Assigns a VPC endpoint to a Neon organization or updates its existing assignment.
     @discardableResult
-    public func assignVpcEndpoint(
+    func assignVpcEndpoint(
         orgId: String,
         regionId: String,
         vpcEndpointId: String,
         label: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrganizationsMethods.assignOrganizationVpcEndpoint(
+        try await OrganizationsMethods.assignOrganizationVpcEndpoint(
             config: config,
             orgId: orgId,
             regionId: regionId,
@@ -291,13 +291,13 @@ extension OrganizationsNamespace {
     /// Deletes the VPC endpoint from the specified Neon organization. If you delete a VPC endpoint from a Neon
     /// organization, that VPC endpoint cannot be added back to the Neon organization.
     @discardableResult
-    public func deleteVpcEndpoint(
+    func deleteVpcEndpoint(
         orgId: String,
         regionId: String,
         vpcEndpointId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await OrganizationsMethods.deleteOrganizationVpcEndpoint(
+        try await OrganizationsMethods.deleteOrganizationVpcEndpoint(
             config: config,
             orgId: orgId,
             regionId: regionId,

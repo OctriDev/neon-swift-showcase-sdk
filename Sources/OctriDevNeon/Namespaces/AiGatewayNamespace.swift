@@ -21,7 +21,7 @@ public final class AiGatewayNamespace: Sendable {
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BranchAiGateway {
-        return try await AiGatewayMethods.getAiGateway(
+        try await AiGatewayMethods.getAiGateway(
             config: config,
             projectId: projectId,
             branchId: branchId,

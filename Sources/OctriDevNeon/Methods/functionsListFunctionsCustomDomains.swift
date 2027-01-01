@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FunctionsMethods {
+public extension FunctionsMethods {
     /// Lists all custom domains registered on the branch, across every target entity. **Note**: This endpoint is
     /// currently in Beta.
     ///
@@ -19,7 +19,7 @@ extension FunctionsMethods {
     ///     fetch next page of the list.
     ///   - limit: Specify a value from 1 to 1000 to limit number of domains in the
     ///     response
-    public static func listFunctionsCustomDomains(
+    static func listFunctionsCustomDomains(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -31,7 +31,7 @@ extension FunctionsMethods {
 
         try sdkValidatePattern("branch_id", branchId, #"^[a-z0-9-]{1,60}$"#)
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 1000)
         }
 
@@ -42,7 +42,7 @@ extension FunctionsMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/custom-domains"
+                "/custom-domains",
             ].joined(),
             config: config,
             query: [
@@ -52,7 +52,8 @@ extension FunctionsMethods {
             decoder: .json,
             operationId: "listFunctionsCustomDomains",
             options: requestOptions,
-            errors: ["default": GeneralError.self])
+            errors: ["default": GeneralError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -63,7 +64,7 @@ extension FunctionsMethods {
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
     ///   - domain: The registered custom domain (case-insensitive).
-    public static func deleteFunctionsCustomDomain(
+    static func deleteFunctionsCustomDomain(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -85,7 +86,7 @@ extension FunctionsMethods {
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
                 "/custom-domains/",
-                sdkPathParameter("domain", domain)
+                sdkPathParameter("domain", domain),
             ].joined(),
             config: config,
             decoder: .empty,

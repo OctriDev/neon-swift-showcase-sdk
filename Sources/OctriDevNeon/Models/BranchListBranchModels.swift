@@ -29,12 +29,12 @@ public struct ListBranchResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListBranchResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListBranchResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.branches = try container.sdkDecodeRequired(.branches)
-        self.annotations = try container.sdkDecodeRequired(.annotations)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        branches = try container.sdkDecodeRequired(.branches)
+        annotations = try container.sdkDecodeRequired(.annotations)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }
 

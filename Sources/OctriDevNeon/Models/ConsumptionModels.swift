@@ -25,11 +25,11 @@ public struct GetConsumptionHistoryPerBranchV2Response: Codable, Sendable, SdkRe
     }
 }
 
-extension GetConsumptionHistoryPerBranchV2Response {
-    public init(from decoder: Decoder) throws {
+public extension GetConsumptionHistoryPerBranchV2Response {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.branches = try container.sdkDecodeRequired(.branches)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        branches = try container.sdkDecodeRequired(.branches)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }
 
@@ -64,16 +64,16 @@ public struct ConsumptionHistoryPerTimeframeV2: Codable, Sendable {
     }
 }
 
-extension ConsumptionHistoryPerTimeframeV2 {
-    public init(from decoder: Decoder) throws {
+public extension ConsumptionHistoryPerTimeframeV2 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.timeframeStart = try container.sdkDecodeIfPresent(.timeframeStart)
-        self.timeframeEnd = try container.sdkDecodeIfPresent(.timeframeEnd)
-        self.metrics = try container.sdkDecodeIfPresent(.metrics)
-        if let value = self.timeframeStart {
+        timeframeStart = try container.sdkDecodeIfPresent(.timeframeStart)
+        timeframeEnd = try container.sdkDecodeIfPresent(.timeframeEnd)
+        metrics = try container.sdkDecodeIfPresent(.metrics)
+        if let value = timeframeStart {
             try sdkValidateDateTime("timeframe_start", sdkWireString(value))
         }
-        if let value = self.timeframeEnd {
+        if let value = timeframeEnd {
             try sdkValidateDateTime("timeframe_end", sdkWireString(value))
         }
     }
@@ -93,16 +93,16 @@ public struct ConsumptionHistoryPerProject: Codable, Sendable {
     public init(projectId: String, periods: [ConsumptionHistoryPerPeriod]) throws {
         self.projectId = projectId
         self.periods = periods
-            try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
     }
 }
 
-extension ConsumptionHistoryPerProject {
-    public init(from decoder: Decoder) throws {
+public extension ConsumptionHistoryPerProject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.periods = try container.sdkDecodeRequired(.periods)
-            try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        periods = try container.sdkDecodeRequired(.periods)
+        try sdkValidatePattern("project_id", projectId, #"^[a-z0-9-]{1,60}$"#)
     }
 }
 
@@ -126,11 +126,11 @@ public struct GetConsumptionHistoryPerProjectResponse: Codable, Sendable, SdkRes
     }
 }
 
-extension GetConsumptionHistoryPerProjectResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetConsumptionHistoryPerProjectResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projects = try container.sdkDecodeRequired(.projects)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        projects = try container.sdkDecodeRequired(.projects)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }
 
@@ -151,11 +151,11 @@ public struct ConsumptionMetricValue: Codable, Sendable {
     }
 }
 
-extension ConsumptionMetricValue {
-    public init(from decoder: Decoder) throws {
+public extension ConsumptionMetricValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metricName = try container.sdkDecodeRequired(.metricName)
-        self.value = try container.sdkDecodeRequired(.value)
+        metricName = try container.sdkDecodeRequired(.metricName)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -172,10 +172,10 @@ public struct ConsumptionHistoryPerProjectV2Response: Codable, Sendable {
     }
 }
 
-extension ConsumptionHistoryPerProjectV2Response {
-    public init(from decoder: Decoder) throws {
+public extension ConsumptionHistoryPerProjectV2Response {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projects = try container.sdkDecodeRequired(.projects)
+        projects = try container.sdkDecodeRequired(.projects)
     }
 }
 
@@ -198,19 +198,19 @@ public struct ConsumptionHistoryPerBranchV2: Codable, Sendable {
         self.projectId = projectId
         self.branchId = branchId
         self.periods = periods
-            try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
     }
 }
 
-extension ConsumptionHistoryPerBranchV2 {
-    public init(from decoder: Decoder) throws {
+public extension ConsumptionHistoryPerBranchV2 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.branchId = try container.sdkDecodeRequired(.branchId)
-        self.periods = try container.sdkDecodeRequired(.periods)
-            try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        branchId = try container.sdkDecodeRequired(.branchId)
+        periods = try container.sdkDecodeRequired(.periods)
+        try sdkValidatePattern("project_id", projectId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidatePattern("branch_id", branchId, #"^[a-z0-9-]{1,60}$"#)
     }
 }
 
@@ -228,16 +228,16 @@ public struct ConsumptionHistoryPerProjectV2: Codable, Sendable {
     public init(projectId: String, periods: [ConsumptionHistoryPerPeriodV2]) throws {
         self.projectId = projectId
         self.periods = periods
-            try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
     }
 }
 
-extension ConsumptionHistoryPerProjectV2 {
-    public init(from decoder: Decoder) throws {
+public extension ConsumptionHistoryPerProjectV2 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.periods = try container.sdkDecodeRequired(.periods)
-            try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        periods = try container.sdkDecodeRequired(.periods)
+        try sdkValidatePattern("project_id", projectId, #"^[a-z0-9-]{1,60}$"#)
     }
 }
 
@@ -273,25 +273,25 @@ public struct ConsumptionHistoryPerPeriod: Codable, Sendable {
         self.periodStart = periodStart
         self.consumption = consumption
         self.periodEnd = periodEnd
-            try sdkValidateUuid("period_id", self.periodId)
-            try sdkValidateDateTime("period_start", sdkWireString(self.periodStart))
+        try sdkValidateUuid("period_id", self.periodId)
+        try sdkValidateDateTime("period_start", sdkWireString(self.periodStart))
         if let value = self.periodEnd {
             try sdkValidateDateTime("period_end", sdkWireString(value))
         }
     }
 }
 
-extension ConsumptionHistoryPerPeriod {
-    public init(from decoder: Decoder) throws {
+public extension ConsumptionHistoryPerPeriod {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.periodId = try container.sdkDecodeRequired(.periodId)
-        self.periodPlan = try container.sdkDecodeRequired(.periodPlan)
-        self.periodStart = try container.sdkDecodeRequired(.periodStart)
-        self.consumption = try container.sdkDecodeRequired(.consumption)
-        self.periodEnd = try container.sdkDecodeIfPresent(.periodEnd)
-            try sdkValidateUuid("period_id", self.periodId)
-            try sdkValidateDateTime("period_start", sdkWireString(self.periodStart))
-        if let value = self.periodEnd {
+        periodId = try container.sdkDecodeRequired(.periodId)
+        periodPlan = try container.sdkDecodeRequired(.periodPlan)
+        periodStart = try container.sdkDecodeRequired(.periodStart)
+        consumption = try container.sdkDecodeRequired(.consumption)
+        periodEnd = try container.sdkDecodeIfPresent(.periodEnd)
+        try sdkValidateUuid("period_id", periodId)
+        try sdkValidateDateTime("period_start", sdkWireString(periodStart))
+        if let value = periodEnd {
             try sdkValidateDateTime("period_end", sdkWireString(value))
         }
     }
@@ -310,10 +310,10 @@ public struct ConsumptionHistoryPerBranchV2Response: Codable, Sendable {
     }
 }
 
-extension ConsumptionHistoryPerBranchV2Response {
-    public init(from decoder: Decoder) throws {
+public extension ConsumptionHistoryPerBranchV2Response {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.branches = try container.sdkDecodeRequired(.branches)
+        branches = try container.sdkDecodeRequired(.branches)
     }
 }
 
@@ -373,25 +373,25 @@ public struct ConsumptionHistoryPerTimeframe: Codable, Sendable {
         self.dataStorageBytesHour = dataStorageBytesHour
         self.logicalSizeBytes = logicalSizeBytes
         self.logicalSizeBytesHour = logicalSizeBytesHour
-            try sdkValidateDateTime("timeframe_start", sdkWireString(self.timeframeStart))
-            try sdkValidateDateTime("timeframe_end", sdkWireString(self.timeframeEnd))
+        try sdkValidateDateTime("timeframe_start", sdkWireString(self.timeframeStart))
+        try sdkValidateDateTime("timeframe_end", sdkWireString(self.timeframeEnd))
     }
 }
 
-extension ConsumptionHistoryPerTimeframe {
-    public init(from decoder: Decoder) throws {
+public extension ConsumptionHistoryPerTimeframe {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.timeframeStart = try container.sdkDecodeRequired(.timeframeStart)
-        self.timeframeEnd = try container.sdkDecodeRequired(.timeframeEnd)
-        self.activeTimeSeconds = try container.sdkDecodeRequired(.activeTimeSeconds)
-        self.computeTimeSeconds = try container.sdkDecodeRequired(.computeTimeSeconds)
-        self.writtenDataBytes = try container.sdkDecodeRequired(.writtenDataBytes)
-        self.syntheticStorageSizeBytes = try container.sdkDecodeRequired(.syntheticStorageSizeBytes)
-        self.dataStorageBytesHour = try container.sdkDecodeRequired(.dataStorageBytesHour)
-        self.logicalSizeBytes = try container.sdkDecodeIfPresent(.logicalSizeBytes)
-        self.logicalSizeBytesHour = try container.sdkDecodeIfPresent(.logicalSizeBytesHour)
-            try sdkValidateDateTime("timeframe_start", sdkWireString(self.timeframeStart))
-            try sdkValidateDateTime("timeframe_end", sdkWireString(self.timeframeEnd))
+        timeframeStart = try container.sdkDecodeRequired(.timeframeStart)
+        timeframeEnd = try container.sdkDecodeRequired(.timeframeEnd)
+        activeTimeSeconds = try container.sdkDecodeRequired(.activeTimeSeconds)
+        computeTimeSeconds = try container.sdkDecodeRequired(.computeTimeSeconds)
+        writtenDataBytes = try container.sdkDecodeRequired(.writtenDataBytes)
+        syntheticStorageSizeBytes = try container.sdkDecodeRequired(.syntheticStorageSizeBytes)
+        dataStorageBytesHour = try container.sdkDecodeRequired(.dataStorageBytesHour)
+        logicalSizeBytes = try container.sdkDecodeIfPresent(.logicalSizeBytes)
+        logicalSizeBytesHour = try container.sdkDecodeIfPresent(.logicalSizeBytesHour)
+        try sdkValidateDateTime("timeframe_start", sdkWireString(timeframeStart))
+        try sdkValidateDateTime("timeframe_end", sdkWireString(timeframeEnd))
     }
 }
 
@@ -427,25 +427,25 @@ public struct ConsumptionHistoryPerPeriodV2: Codable, Sendable {
         self.periodStart = periodStart
         self.consumption = consumption
         self.periodEnd = periodEnd
-            try sdkValidateUuid("period_id", self.periodId)
-            try sdkValidateDateTime("period_start", sdkWireString(self.periodStart))
+        try sdkValidateUuid("period_id", self.periodId)
+        try sdkValidateDateTime("period_start", sdkWireString(self.periodStart))
         if let value = self.periodEnd {
             try sdkValidateDateTime("period_end", sdkWireString(value))
         }
     }
 }
 
-extension ConsumptionHistoryPerPeriodV2 {
-    public init(from decoder: Decoder) throws {
+public extension ConsumptionHistoryPerPeriodV2 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.periodId = try container.sdkDecodeRequired(.periodId)
-        self.periodPlan = try container.sdkDecodeRequired(.periodPlan)
-        self.periodStart = try container.sdkDecodeRequired(.periodStart)
-        self.consumption = try container.sdkDecodeRequired(.consumption)
-        self.periodEnd = try container.sdkDecodeIfPresent(.periodEnd)
-            try sdkValidateUuid("period_id", self.periodId)
-            try sdkValidateDateTime("period_start", sdkWireString(self.periodStart))
-        if let value = self.periodEnd {
+        periodId = try container.sdkDecodeRequired(.periodId)
+        periodPlan = try container.sdkDecodeRequired(.periodPlan)
+        periodStart = try container.sdkDecodeRequired(.periodStart)
+        consumption = try container.sdkDecodeRequired(.consumption)
+        periodEnd = try container.sdkDecodeIfPresent(.periodEnd)
+        try sdkValidateUuid("period_id", periodId)
+        try sdkValidateDateTime("period_start", sdkWireString(periodStart))
+        if let value = periodEnd {
             try sdkValidateDateTime("period_end", sdkWireString(value))
         }
     }
@@ -471,11 +471,11 @@ public struct GetConsumptionHistoryPerProjectV2Response: Codable, Sendable, SdkR
     }
 }
 
-extension GetConsumptionHistoryPerProjectV2Response {
-    public init(from decoder: Decoder) throws {
+public extension GetConsumptionHistoryPerProjectV2Response {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projects = try container.sdkDecodeRequired(.projects)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        projects = try container.sdkDecodeRequired(.projects)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }
 
@@ -492,10 +492,10 @@ public struct ConsumptionHistoryPerProjectResponse: Codable, Sendable {
     }
 }
 
-extension ConsumptionHistoryPerProjectResponse {
-    public init(from decoder: Decoder) throws {
+public extension ConsumptionHistoryPerProjectResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projects = try container.sdkDecodeRequired(.projects)
+        projects = try container.sdkDecodeRequired(.projects)
     }
 }
 

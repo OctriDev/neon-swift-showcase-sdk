@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectMethods {
+public extension ProjectMethods {
     /// Retrieves information about the specified project. Returned details include the project settings, compute
     /// configuration, history retention, owner information, and current usage metrics.
     ///
     /// - Parameters:
     ///   - projectId: The Neon project ID
-    public static func getProject(
+    static func getProject(
         config: ClientConfig,
         projectId: String,
         requestOptions: RequestOptions? = nil
@@ -41,7 +41,7 @@ extension ProjectMethods {
     ///
     /// - Parameters:
     ///   - projectId: The Neon project ID
-    public static func updateProject(
+    static func updateProject(
         config: ClientConfig,
         projectId: String,
         project: ProjectUpdateRequestProject,
@@ -70,7 +70,7 @@ extension ProjectMethods {
     ///
     /// - Parameters:
     ///   - projectId: The Neon project ID
-    public static func deleteProject(
+    static func deleteProject(
         config: ClientConfig,
         projectId: String,
         requestOptions: RequestOptions? = nil
@@ -95,6 +95,6 @@ struct UpdateProjectRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.project, forKey: SdkCodingKey("project"))
+        try keyedContainer.encode(project, forKey: SdkCodingKey("project"))
     }
 }

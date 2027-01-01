@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthMethods {
+public extension AuthMethods {
     /// Updates the organization plugin configuration for Neon Auth. The organization plugin enables multi-tenant
     /// organization support.
     ///
@@ -24,7 +24,7 @@ extension AuthMethods {
     ///     members and settings only.
     ///   - sendInvitationEmail: When true, invited users receive an email containing
     ///     an accept link. Requires that the invited user has a verified email address.
-    public static func updateAuthOrganizationPlugin(
+    static func updateAuthOrganizationPlugin(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -39,11 +39,11 @@ extension AuthMethods {
 
         try sdkValidatePattern("branch_id", branchId, #"^[a-z0-9-]{1,60}$"#)
 
-        if let organizationLimit = organizationLimit {
+        if let organizationLimit {
             try validateRange("organization_limit", Double(organizationLimit), min: 1)
         }
 
-        if let membershipLimit = membershipLimit {
+        if let membershipLimit {
             try validateRange("membership_limit", Double(membershipLimit), min: 1)
         }
 
@@ -62,7 +62,7 @@ extension AuthMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/auth/plugins/organization"
+                "/auth/plugins/organization",
             ].joined(),
             config: config,
             body: requestBody,
@@ -84,10 +84,10 @@ struct UpdateAuthOrganizationPluginRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.enabled, forKey: SdkCodingKey("enabled"))
-        try keyedContainer.encodeIfPresent(self.organizationLimit, forKey: SdkCodingKey("organization_limit"))
-        try keyedContainer.encodeIfPresent(self.membershipLimit, forKey: SdkCodingKey("membership_limit"))
-        try keyedContainer.encodeIfPresent(self.creatorRole, forKey: SdkCodingKey("creator_role"))
-        try keyedContainer.encodeIfPresent(self.sendInvitationEmail, forKey: SdkCodingKey("send_invitation_email"))
+        try keyedContainer.encodeIfPresent(enabled, forKey: SdkCodingKey("enabled"))
+        try keyedContainer.encodeIfPresent(organizationLimit, forKey: SdkCodingKey("organization_limit"))
+        try keyedContainer.encodeIfPresent(membershipLimit, forKey: SdkCodingKey("membership_limit"))
+        try keyedContainer.encodeIfPresent(creatorRole, forKey: SdkCodingKey("creator_role"))
+        try keyedContainer.encodeIfPresent(sendInvitationEmail, forKey: SdkCodingKey("send_invitation_email"))
     }
 }

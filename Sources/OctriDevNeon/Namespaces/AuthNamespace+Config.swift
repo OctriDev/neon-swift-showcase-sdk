@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthNamespace {
+public extension AuthNamespace {
     /// Updates the auth configuration for the branch. Currently supports updating the application name used in auth
     /// emails.
-    public func updateConfig(
+    func updateConfig(
         projectId: String,
         branchId: String,
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthConfigResponse {
-        return try await AuthMethods.updateAuthConfig(
+        try await AuthMethods.updateAuthConfig(
             config: config,
             projectId: projectId,
             branchId: branchId,

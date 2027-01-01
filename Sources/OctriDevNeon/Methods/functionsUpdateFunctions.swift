@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FunctionsMethods {
+public extension FunctionsMethods {
     /// Updates the function's mutable metadata — currently only the display `name`. A string sets the display name;
     /// `null` clears it, after which the function's `name` falls back to its slug. Leading and trailing whitespace is
     /// trimmed; a whitespace-only name is rejected. Acts only on a function owned by the branch: a slug that is only
@@ -22,7 +22,7 @@ extension FunctionsMethods {
     ///   - name: New display name for the function. `null` clears the display name;
     ///     the function's `name` then falls back to its slug. Leading and trailing
     ///     whitespace is trimmed; a whitespace-only name is rejected.
-    public static func updateFunctions(
+    static func updateFunctions(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -36,7 +36,7 @@ extension FunctionsMethods {
 
         try sdkValidatePattern("slug", slug, #"^[a-z0-9]{1,20}$"#)
 
-        if let name = name {
+        if let name {
             try validateLength("name", name, min: 1, max: 256)
         }
 
@@ -50,7 +50,7 @@ extension FunctionsMethods {
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
                 "/functions/",
-                sdkPathParameter("slug", slug)
+                sdkPathParameter("slug", slug),
             ].joined(),
             config: config,
             body: requestBody,
@@ -68,7 +68,7 @@ extension FunctionsMethods {
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
     ///   - slug: The function slug
-    public static func deleteFunctions(
+    static func deleteFunctions(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -89,7 +89,7 @@ extension FunctionsMethods {
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
                 "/functions/",
-                sdkPathParameter("slug", slug)
+                sdkPathParameter("slug", slug),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -106,6 +106,6 @@ struct UpdateFunctionsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
     }
 }

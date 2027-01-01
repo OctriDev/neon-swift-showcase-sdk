@@ -25,6 +25,7 @@ public enum UsersMethods {
         )
         return responseEnvelope.sdkResource()
     }
+
     /// Retrieves the organizations that the currently authenticated user belongs to. When called with an organization-
     /// or project-scoped API key (which is not tied to a user), this returns the single organization that owns the key.
     public static func getCurrentUserOrganizations(
@@ -42,6 +43,7 @@ public enum UsersMethods {
         )
         return responseEnvelope.sdkResource()
     }
+
     /// Deprecated. Personal accounts have been migrated to organizations, so this operation no longer applies. Removal
     /// scheduled for July 1, 2026.
     ///
@@ -75,11 +77,12 @@ public enum UsersMethods {
             errors: [
                 "406": LimitsUnsatisfiedResponse.self,
                 "422": ProjectsWithIntegrationResponse.self,
-                "default": GeneralError.self
+                "default": GeneralError.self,
             ]
         )
         return responseEnvelope.data
     }
+
     /// Returns authentication details for the credentials used in the request, including the credential type (API key,
     /// Bearer token, or OAuth session) and the associated identity.
     public static func getAuthDetails(
@@ -105,7 +108,7 @@ struct TransferUsersProjectsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.destinationOrgId, forKey: SdkCodingKey("destination_org_id"))
-        try keyedContainer.encode(self.projectIds, forKey: SdkCodingKey("project_ids"))
+        try keyedContainer.encode(destinationOrgId, forKey: SdkCodingKey("destination_org_id"))
+        try keyedContainer.encode(projectIds, forKey: SdkCodingKey("project_ids"))
     }
 }

@@ -15,16 +15,16 @@ public struct SendNeonAuthEmailProviderTestRequest: Codable, Sendable {
 
     public init(recipientEmail: String) throws {
         self.recipientEmail = recipientEmail
-            try validateLength("recipient_email", self.recipientEmail, min: 1, max: 256)
-            try sdkValidateEmail("recipient_email", self.recipientEmail)
+        try validateLength("recipient_email", self.recipientEmail, min: 1, max: 256)
+        try sdkValidateEmail("recipient_email", self.recipientEmail)
     }
 }
 
-extension SendNeonAuthEmailProviderTestRequest {
-    public init(from decoder: Decoder) throws {
+public extension SendNeonAuthEmailProviderTestRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.recipientEmail = try container.sdkDecodeRequired(.recipientEmail)
-            try validateLength("recipient_email", self.recipientEmail, min: 1, max: 256)
-            try sdkValidateEmail("recipient_email", self.recipientEmail)
+        recipientEmail = try container.sdkDecodeRequired(.recipientEmail)
+        try validateLength("recipient_email", recipientEmail, min: 1, max: 256)
+        try sdkValidateEmail("recipient_email", recipientEmail)
     }
 }

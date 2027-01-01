@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthMethods {
+public extension AuthMethods {
     /// Retrieves the email and password authentication configuration for the specified branch's Neon Auth integration,
     /// including whether it is enabled and the email verification method.
     ///
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
-    public static func getAuthEmailAndPasswordConfig(
+    static func getAuthEmailAndPasswordConfig(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -31,7 +31,7 @@ extension AuthMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/auth/email_and_password"
+                "/auth/email_and_password",
             ].joined(),
             config: config,
             decoder: .json,

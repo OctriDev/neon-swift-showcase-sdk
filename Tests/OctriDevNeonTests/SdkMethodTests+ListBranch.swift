@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listBranch")
         let actual = try await client.branch.list(
-                    projectId: "a",
-                    search: "search",
-                    sortBy: example.argument("sortBy"),
-                    cursor: "cursor",
-                    sortOrder: example.argument("sortOrder"),
-                    limit: 1,
-                    includeDeleted: false
-                )
+            projectId: "a",
+            search: "search",
+            sortBy: example.argument("sortBy"),
+            cursor: "cursor",
+            sortOrder: example.argument("sortOrder"),
+            limit: 1,
+            includeDeleted: false
+        )
         try example.expect(actual)
     }
 
@@ -25,15 +25,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("listBranch", "418")
         await example.expectError(418) {
-        try await client.branch.list(
-                    projectId: "a",
-                    search: "search",
-                    sortBy: example.argument("sortBy"),
-                    cursor: "cursor",
-                    sortOrder: example.argument("sortOrder"),
-                    limit: 1,
-                    includeDeleted: false
-                )
+            try await client.branch.list(
+                projectId: "a",
+                search: "search",
+                sortBy: example.argument("sortBy"),
+                cursor: "cursor",
+                sortOrder: example.argument("sortOrder"),
+                limit: 1,
+                includeDeleted: false
+            )
         }
     }
 }

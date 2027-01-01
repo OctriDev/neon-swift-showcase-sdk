@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthMethods {
+public extension AuthMethods {
     /// Updates the phone number plugin configuration for Neon Auth. Only the fields provided in the request body are
     /// updated; omitted fields retain their current values. The phone number plugin enables phone-based OTP
     /// authentication. OTP codes are delivered via the `send.otp` webhook event with `delivery_preference: "sms"`. A
@@ -18,7 +18,7 @@ extension AuthMethods {
     ///   - branchId: The Neon branch ID
     ///   - enabled: Whether the phone number plugin is enabled.
     ///   - otpExpiresIn: Time in seconds before the OTP expires
-    public static func updateAuthPhoneNumberPlugin(
+    static func updateAuthPhoneNumberPlugin(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -30,7 +30,7 @@ extension AuthMethods {
 
         try sdkValidatePattern("branch_id", branchId, #"^[a-z0-9-]{1,60}$"#)
 
-        if let otpExpiresIn = otpExpiresIn {
+        if let otpExpiresIn {
             try validateRange("otp_expires_in", Double(otpExpiresIn), min: 60, max: 600)
         }
 
@@ -43,7 +43,7 @@ extension AuthMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/auth/plugins/phone-number"
+                "/auth/plugins/phone-number",
             ].joined(),
             config: config,
             body: requestBody,
@@ -61,7 +61,7 @@ extension AuthMethods {
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
-    public static func getAuthOAuthProviderPlugin(
+    static func getAuthOAuthProviderPlugin(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -78,7 +78,7 @@ extension AuthMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/auth/plugins/oauth-provider"
+                "/auth/plugins/oauth-provider",
             ].joined(),
             config: config,
             decoder: .json,
@@ -96,7 +96,7 @@ struct UpdateAuthPhoneNumberPluginRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.enabled, forKey: SdkCodingKey("enabled"))
-        try keyedContainer.encodeIfPresent(self.otpExpiresIn, forKey: SdkCodingKey("otp_expires_in"))
+        try keyedContainer.encodeIfPresent(enabled, forKey: SdkCodingKey("enabled"))
+        try keyedContainer.encodeIfPresent(otpExpiresIn, forKey: SdkCodingKey("otp_expires_in"))
     }
 }

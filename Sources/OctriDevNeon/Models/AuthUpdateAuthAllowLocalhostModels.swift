@@ -16,9 +16,9 @@ public struct UpdateNeonAuthAllowLocalhostRequest: Codable, Sendable {
     }
 }
 
-extension UpdateNeonAuthAllowLocalhostRequest {
-    public init(from decoder: Decoder) throws {
+public extension UpdateNeonAuthAllowLocalhostRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.allowLocalhost = try container.sdkDecodeRequired(.allowLocalhost)
+        allowLocalhost = try container.sdkDecodeRequired(.allowLocalhost)
     }
 }

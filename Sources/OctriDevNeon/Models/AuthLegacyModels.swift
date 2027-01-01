@@ -17,10 +17,10 @@ public struct ListNeonAuthIntegrationsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListNeonAuthIntegrationsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListNeonAuthIntegrationsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
+        data = try container.sdkDecodeRequired(.data)
     }
 }
 
@@ -40,16 +40,16 @@ public struct NeonAuthTransferAuthProviderProjectRequest: Codable, Sendable {
     public init(projectId: String, authProvider: NeonAuthSupportedAuthProvider) throws {
         self.projectId = projectId
         self.authProvider = authProvider
-            try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
     }
 }
 
-extension NeonAuthTransferAuthProviderProjectRequest {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthTransferAuthProviderProjectRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.authProvider = try container.sdkDecodeRequired(.authProvider)
-            try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        authProvider = try container.sdkDecodeRequired(.authProvider)
+        try sdkValidatePattern("project_id", projectId, #"^[a-z0-9-]{1,60}$"#)
     }
 }
 
@@ -70,16 +70,16 @@ public struct NeonAuthCreateAuthProviderSDKKeysRequest: Codable, Sendable {
     public init(projectId: String, authProvider: NeonAuthSupportedAuthProvider) throws {
         self.projectId = projectId
         self.authProvider = authProvider
-            try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
     }
 }
 
-extension NeonAuthCreateAuthProviderSDKKeysRequest {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthCreateAuthProviderSDKKeysRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.authProvider = try container.sdkDecodeRequired(.authProvider)
-            try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        authProvider = try container.sdkDecodeRequired(.authProvider)
+        try sdkValidatePattern("project_id", projectId, #"^[a-z0-9-]{1,60}$"#)
     }
 }
 
@@ -120,21 +120,21 @@ public struct NeonAuthCreateIntegrationRequest: Codable, Sendable {
         self.branchId = branchId
         self.databaseName = databaseName
         self.roleName = roleName
-            try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
     }
 }
 
-extension NeonAuthCreateIntegrationRequest {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthCreateIntegrationRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.authProvider = try container.sdkDecodeRequired(.authProvider)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.branchId = try container.sdkDecodeRequired(.branchId)
-        self.databaseName = try container.sdkDecodeIfPresent(.databaseName)
-        self.roleName = try container.sdkDecodeIfPresent(.roleName)
-            try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
-            try sdkValidatePattern("branch_id", self.branchId, #"^[a-z0-9-]{1,60}$"#)
+        authProvider = try container.sdkDecodeRequired(.authProvider)
+        projectId = try container.sdkDecodeRequired(.projectId)
+        branchId = try container.sdkDecodeRequired(.branchId)
+        databaseName = try container.sdkDecodeIfPresent(.databaseName)
+        roleName = try container.sdkDecodeIfPresent(.roleName)
+        try sdkValidatePattern("project_id", projectId, #"^[a-z0-9-]{1,60}$"#)
+        try sdkValidatePattern("branch_id", branchId, #"^[a-z0-9-]{1,60}$"#)
     }
 }
 
@@ -152,10 +152,10 @@ public struct NeonAuthTransferAuthProviderProjectResponse: Codable, Sendable, Sd
     }
 }
 
-extension NeonAuthTransferAuthProviderProjectResponse {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthTransferAuthProviderProjectResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
+        url = try container.sdkDecodeRequired(.url)
     }
 }
 
@@ -188,26 +188,26 @@ public struct NeonAuthCreateNewUserRequest: Codable, Sendable {
         self.authProvider = authProvider
         self.email = email
         self.name = name
-            try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
-            try validateLength("email", self.email, min: 1, max: 256)
-            try sdkValidateEmail("email", self.email)
+        try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
+        try validateLength("email", self.email, min: 1, max: 256)
+        try sdkValidateEmail("email", self.email)
         if let value = self.name {
             try validateLength("name", value, min: 1, max: 255)
         }
     }
 }
 
-extension NeonAuthCreateNewUserRequest {
-    public init(from decoder: Decoder) throws {
+public extension NeonAuthCreateNewUserRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectId = try container.sdkDecodeRequired(.projectId)
-        self.authProvider = try container.sdkDecodeRequired(.authProvider)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.name = try container.sdkDecodeIfPresent(.name)
-            try sdkValidatePattern("project_id", self.projectId, #"^[a-z0-9-]{1,60}$"#)
-            try validateLength("email", self.email, min: 1, max: 256)
-            try sdkValidateEmail("email", self.email)
-        if let value = self.name {
+        projectId = try container.sdkDecodeRequired(.projectId)
+        authProvider = try container.sdkDecodeRequired(.authProvider)
+        email = try container.sdkDecodeRequired(.email)
+        name = try container.sdkDecodeIfPresent(.name)
+        try sdkValidatePattern("project_id", projectId, #"^[a-z0-9-]{1,60}$"#)
+        try validateLength("email", email, min: 1, max: 256)
+        try sdkValidateEmail("email", email)
+        if let value = name {
             try validateLength("name", value, min: 1, max: 255)
         }
     }

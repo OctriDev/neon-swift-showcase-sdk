@@ -46,7 +46,7 @@ public struct OrgApiKeysListResponseItem: Codable, Sendable, SdkResource {
         self.lastUsedFromAddr = lastUsedFromAddr
         self.lastUsedAt = lastUsedAt
         self.projectId = projectId
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
         if let value = self.lastUsedAt {
             try sdkValidateDateTime("last_used_at", sdkWireString(value))
         }
@@ -56,21 +56,21 @@ public struct OrgApiKeysListResponseItem: Codable, Sendable, SdkResource {
     }
 }
 
-extension OrgApiKeysListResponseItem {
-    public init(from decoder: Decoder) throws {
+public extension OrgApiKeysListResponseItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.createdBy = try container.sdkDecodeRequired(.createdBy)
-        self.lastUsedFromAddr = try container.sdkDecodeRequired(.lastUsedFromAddr)
-        self.lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-        if let value = self.lastUsedAt {
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        createdBy = try container.sdkDecodeRequired(.createdBy)
+        lastUsedFromAddr = try container.sdkDecodeRequired(.lastUsedFromAddr)
+        lastUsedAt = try container.sdkDecodeIfPresent(.lastUsedAt)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        if let value = lastUsedAt {
             try sdkValidateDateTime("last_used_at", sdkWireString(value))
         }
-        if let value = self.projectId {
+        if let value = projectId {
             try sdkValidatePattern("project_id", value, #"^[a-z0-9-]{1,60}$"#)
         }
     }

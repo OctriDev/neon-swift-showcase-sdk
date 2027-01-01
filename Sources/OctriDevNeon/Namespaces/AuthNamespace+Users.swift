@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthNamespace {
+public extension AuthNamespace {
     /// Creates a new user in the Neon Auth user directory for the specified branch. The user is created in the
     /// `neon_auth.users_sync` table and can immediately authenticate using the branch's configured auth providers.
-    public func createUser(
+    func createUser(
         projectId: String,
         branchId: String,
         email: String,
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthCreateNewUserResponse {
-        return try await AuthMethods.createAuthUser(
+        try await AuthMethods.createAuthUser(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -30,13 +30,13 @@ extension AuthNamespace {
     /// Deletes the specified user from the Neon Auth user directory for the specified branch. Removes the user record
     /// from `neon_auth.users_sync`. This action cannot be undone.
     @discardableResult
-    public func deleteUser(
+    func deleteUser(
         projectId: String,
         branchId: String,
         authUserId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AuthMethods.deleteAuthUser(
+        try await AuthMethods.deleteAuthUser(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -47,14 +47,14 @@ extension AuthNamespace {
 
     /// Updates the role of a user in the Neon Auth user directory for the specified branch. The role controls the
     /// user's level of access within the Neon Auth integration.
-    public func updateUserRole(
+    func updateUserRole(
         projectId: String,
         branchId: String,
         authUserId: String,
         roles: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateNeonAuthUserRoleResponse {
-        return try await AuthMethods.updateAuthUserRole(
+        try await AuthMethods.updateAuthUserRole(
             config: config,
             projectId: projectId,
             branchId: branchId,

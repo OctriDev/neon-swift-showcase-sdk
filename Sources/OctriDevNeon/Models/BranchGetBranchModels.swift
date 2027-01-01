@@ -23,10 +23,10 @@ public struct GetBranchResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension GetBranchResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetBranchResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.branch = try container.sdkDecodeRequired(.branch)
-        self.annotation = try container.sdkDecodeRequired(.annotation)
+        branch = try container.sdkDecodeRequired(.branch)
+        annotation = try container.sdkDecodeRequired(.annotation)
     }
 }

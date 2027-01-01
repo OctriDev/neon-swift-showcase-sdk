@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthMethods {
+public extension AuthMethods {
     /// Sends a test email using the branch's already-saved custom SMTP configuration. Only the `recipient_email` is
     /// provided — the stored SMTP settings and password are used server-side, so the caller does not need to re-supply
     /// (or be able to read) the password. This avoids the GET response's masked password being sent back, which would
@@ -18,7 +18,7 @@ extension AuthMethods {
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
     ///   - recipientEmail: The email address to send the test email to.
-    public static func sendAuthEmailProviderTest(
+    static func sendAuthEmailProviderTest(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -41,7 +41,7 @@ extension AuthMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/auth/email_provider/test"
+                "/auth/email_provider/test",
             ].joined(),
             config: config,
             body: requestBody,
@@ -59,7 +59,7 @@ extension AuthMethods {
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
-    public static func getAuthEmailProvider(
+    static func getAuthEmailProvider(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -76,7 +76,7 @@ extension AuthMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/auth/email_provider"
+                "/auth/email_provider",
             ].joined(),
             config: config,
             decoder: .json,
@@ -93,6 +93,6 @@ struct SendAuthEmailProviderTestRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.recipientEmail, forKey: SdkCodingKey("recipient_email"))
+        try keyedContainer.encode(recipientEmail, forKey: SdkCodingKey("recipient_email"))
     }
 }

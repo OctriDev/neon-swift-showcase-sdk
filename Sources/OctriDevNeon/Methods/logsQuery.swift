@@ -9,8 +9,8 @@ import Foundation
 
 public enum LogsMethods {}
 
-extension LogsMethods {
-    public struct QueryLogsOptions: Codable, Sendable {
+public extension LogsMethods {
+    struct QueryLogsOptions: Codable, Sendable {
         public var projectId: String
         public var branchId: String
         public var since: ProjectBranchLogDuration?
@@ -122,7 +122,7 @@ extension LogsMethods {
     ///     the underlying query language through to the caller, so unlike the rest of
     ///     this contract it may change as that backend changes. Prefer the structured
     ///     filters where they suffice.
-    public static func queryLogs(
+    static func queryLogs(
         config: ClientConfig,
         options: QueryLogsOptions,
         requestOptions: RequestOptions? = nil
@@ -176,7 +176,7 @@ extension LogsMethods {
                 sdkPathParameter("project_id", options.projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", options.branchId),
-                "/logs/query"
+                "/logs/query",
             ].joined(),
             config: config,
             body: requestBody,
@@ -186,7 +186,7 @@ extension LogsMethods {
             errors: [
                 "400": ProjectBranchLogsInvalidQuery.self,
                 "404": ProjectBranchLogsNotAvailable.self,
-                "default": GeneralError.self
+                "default": GeneralError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -211,36 +211,36 @@ struct QueryLogsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.since, forKey: SdkCodingKey("since"))
-        try keyedContainer.encodeIfPresent(self.startTime, forKey: SdkCodingKey("start_time"))
-        try keyedContainer.encodeIfPresent(self.endTime, forKey: SdkCodingKey("end_time"))
-        try keyedContainer.encodeIfPresent(self.limit, forKey: SdkCodingKey("limit"))
-        try keyedContainer.encodeIfPresent(self.cursor, forKey: SdkCodingKey("cursor"))
-        try keyedContainer.encodeIfPresent(self.sortOrder, forKey: SdkCodingKey("sort_order"))
-        try keyedContainer.encodeIfPresent(self.source, forKey: SdkCodingKey("source"))
-        try keyedContainer.encodeIfPresent(self.serviceName, forKey: SdkCodingKey("service_name"))
-        try keyedContainer.encodeIfPresent(self.scopeName, forKey: SdkCodingKey("scope_name"))
-        try keyedContainer.encodeIfPresent(self.minimumSeverity, forKey: SdkCodingKey("minimum_severity"))
-        try keyedContainer.encodeIfPresent(self.severityText, forKey: SdkCodingKey("severity_text"))
-        try keyedContainer.encodeIfPresent(self.bodyContains, forKey: SdkCodingKey("body_contains"))
-        try keyedContainer.encodeIfPresent(self.traceId, forKey: SdkCodingKey("trace_id"))
-        try keyedContainer.encodeIfPresent(self.logql, forKey: SdkCodingKey("logql"))
+        try keyedContainer.encodeIfPresent(since, forKey: SdkCodingKey("since"))
+        try keyedContainer.encodeIfPresent(startTime, forKey: SdkCodingKey("start_time"))
+        try keyedContainer.encodeIfPresent(endTime, forKey: SdkCodingKey("end_time"))
+        try keyedContainer.encodeIfPresent(limit, forKey: SdkCodingKey("limit"))
+        try keyedContainer.encodeIfPresent(cursor, forKey: SdkCodingKey("cursor"))
+        try keyedContainer.encodeIfPresent(sortOrder, forKey: SdkCodingKey("sort_order"))
+        try keyedContainer.encodeIfPresent(source, forKey: SdkCodingKey("source"))
+        try keyedContainer.encodeIfPresent(serviceName, forKey: SdkCodingKey("service_name"))
+        try keyedContainer.encodeIfPresent(scopeName, forKey: SdkCodingKey("scope_name"))
+        try keyedContainer.encodeIfPresent(minimumSeverity, forKey: SdkCodingKey("minimum_severity"))
+        try keyedContainer.encodeIfPresent(severityText, forKey: SdkCodingKey("severity_text"))
+        try keyedContainer.encodeIfPresent(bodyContains, forKey: SdkCodingKey("body_contains"))
+        try keyedContainer.encodeIfPresent(traceId, forKey: SdkCodingKey("trace_id"))
+        try keyedContainer.encodeIfPresent(logql, forKey: SdkCodingKey("logql"))
     }
 
     init(options: LogsMethods.QueryLogsOptions) {
-        self.since = options.since
-        self.startTime = options.startTime
-        self.endTime = options.endTime
-        self.limit = options.limit
-        self.cursor = options.cursor
-        self.sortOrder = options.sortOrder
-        self.source = options.source
-        self.serviceName = options.serviceName
-        self.scopeName = options.scopeName
-        self.minimumSeverity = options.minimumSeverity
-        self.severityText = options.severityText
-        self.bodyContains = options.bodyContains
-        self.traceId = options.traceId
-        self.logql = options.logql
+        since = options.since
+        startTime = options.startTime
+        endTime = options.endTime
+        limit = options.limit
+        cursor = options.cursor
+        sortOrder = options.sortOrder
+        source = options.source
+        serviceName = options.serviceName
+        scopeName = options.scopeName
+        minimumSeverity = options.minimumSeverity
+        severityText = options.severityText
+        bodyContains = options.bodyContains
+        traceId = options.traceId
+        logql = options.logql
     }
 }

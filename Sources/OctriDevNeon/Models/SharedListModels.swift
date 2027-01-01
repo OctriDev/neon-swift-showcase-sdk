@@ -17,10 +17,10 @@ public struct ListNeonAuthOauthProvidersResponse: Codable, Sendable, SdkResource
     }
 }
 
-extension ListNeonAuthOauthProvidersResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListNeonAuthOauthProvidersResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.providers = try container.sdkDecodeRequired(.providers)
+        providers = try container.sdkDecodeRequired(.providers)
     }
 }
 

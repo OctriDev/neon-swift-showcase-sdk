@@ -17,7 +17,7 @@ public final class ApiKeyNamespace: Sendable {
     /// provided when creating an API key. API keys can also be managed in the Neon Console. For more information, see
     /// [Manage API keys](https://neon.com/docs/manage/api-keys/).
     public func list(requestOptions: RequestOptions? = nil) async throws -> [ApiKeysListResponseItem] {
-        return try await ApiKeyMethods.listApiKey(config: config, requestOptions: requestOptions)
+        try await ApiKeyMethods.listApiKey(config: config, requestOptions: requestOptions)
     }
 
     /// Creates an API key. The `key_name` is a user-specified name for the key. Returns an `id` and `key`; the `key` is
@@ -25,13 +25,13 @@ public final class ApiKeyNamespace: Sendable {
     /// once. API keys can also be managed in the Neon Console. See [Manage API
     /// keys](https://neon.com/docs/manage/api-keys/).
     public func create(keyName: String, requestOptions: RequestOptions? = nil) async throws -> ApiKeyCreateResponse {
-        return try await ApiKeyMethods.createApiKey(config: config, keyName: keyName, requestOptions: requestOptions)
+        try await ApiKeyMethods.createApiKey(config: config, keyName: keyName, requestOptions: requestOptions)
     }
 
     /// Revokes the specified API key. An API key that is no longer needed can be revoked. This action cannot be
     /// reversed. API keys can also be managed in the Neon Console. See [Manage API
     /// keys](https://neon.com/docs/manage/api-keys/).
     public func revoke(keyId: Int, requestOptions: RequestOptions? = nil) async throws -> ApiKeyRevokeResponse {
-        return try await ApiKeyMethods.revokeApiKey(config: config, keyId: keyId, requestOptions: requestOptions)
+        try await ApiKeyMethods.revokeApiKey(config: config, keyId: keyId, requestOptions: requestOptions)
     }
 }

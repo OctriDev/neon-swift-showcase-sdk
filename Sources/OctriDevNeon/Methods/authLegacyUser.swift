@@ -7,8 +7,10 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthLegacyMethods {
-    /// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/users` instead. Removal scheduled for March 1, 2026.
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension AuthLegacyMethods {
+    /// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/users` instead. Removal scheduled for March 1,
+    /// 2026.
     /// The user will be created in your neon_auth.users_sync table and automatically propagated to your auth project,
     /// whether Neon-managed or provider-owned.
     ///
@@ -23,8 +25,7 @@ extension AuthLegacyMethods {
     ///     display name.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func createAuthLegacyUser(
+    static func createAuthLegacyUser(
         config: ClientConfig,
         projectId: String,
         authProvider: NeonAuthSupportedAuthProvider,
@@ -37,7 +38,7 @@ extension AuthLegacyMethods {
         try validateLength("email", email, min: 1, max: 256)
         try sdkValidateEmail("email", email)
 
-        if let name = name {
+        if let name {
             try validateLength("name", name, min: 1, max: 255)
         }
 
@@ -70,9 +71,9 @@ struct CreateAuthLegacyUserRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.projectId, forKey: SdkCodingKey("project_id"))
-        try keyedContainer.encode(self.authProvider, forKey: SdkCodingKey("auth_provider"))
-        try keyedContainer.encode(self.email, forKey: SdkCodingKey("email"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(projectId, forKey: SdkCodingKey("project_id"))
+        try keyedContainer.encode(authProvider, forKey: SdkCodingKey("auth_provider"))
+        try keyedContainer.encode(email, forKey: SdkCodingKey("email"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 }

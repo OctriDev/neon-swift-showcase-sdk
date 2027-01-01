@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getActiveRegions")
         let actual = try await client.region.getActive(
-                    orgId: "a"
-                )
+            orgId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("getActiveRegions", "418")
         await example.expectError(418) {
-        try await client.region.getActive(
-                    orgId: "a"
-                )
+            try await client.region.getActive(
+                orgId: "a"
+            )
         }
     }
 }

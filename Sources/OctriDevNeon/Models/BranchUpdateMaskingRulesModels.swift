@@ -16,9 +16,9 @@ public struct MaskingRulesUpdateRequest: Codable, Sendable {
     }
 }
 
-extension MaskingRulesUpdateRequest {
-    public init(from decoder: Decoder) throws {
+public extension MaskingRulesUpdateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.maskingRules = try container.sdkDecodeRequired(.maskingRules)
+        maskingRules = try container.sdkDecodeRequired(.maskingRules)
     }
 }

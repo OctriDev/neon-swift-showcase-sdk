@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("rotateAuthOAuthClientSecret")
         let actual = try await client.auth.rotateOAuthClientSecret(
-                    projectId: "a",
-                    branchId: "a",
-                    clientId: "a"
-                )
+            projectId: "a",
+            branchId: "a",
+            clientId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("rotateAuthOAuthClientSecret", "418")
         await example.expectError(418) {
-        try await client.auth.rotateOAuthClientSecret(
-                    projectId: "a",
-                    branchId: "a",
-                    clientId: "a"
-                )
+            try await client.auth.rotateOAuthClientSecret(
+                projectId: "a",
+                branchId: "a",
+                clientId: "a"
+            )
         }
     }
 }

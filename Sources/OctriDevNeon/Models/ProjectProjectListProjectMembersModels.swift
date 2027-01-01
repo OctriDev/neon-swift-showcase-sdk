@@ -66,8 +66,8 @@ public struct ProjectMember: Codable, Sendable {
         self.explicitProjectPermission = explicitProjectPermission
         self.effectiveProjectPermission = effectiveProjectPermission
         self.grantSource = grantSource
-            try sdkValidateUuid("member_id", self.memberId)
-            try sdkValidateUuid("user_id", self.userId)
+        try sdkValidateUuid("member_id", self.memberId)
+        try sdkValidateUuid("user_id", self.userId)
         if let value = self.email {
             try validateLength("email", value, min: 1, max: 256)
             try sdkValidateEmail("email", value)
@@ -75,22 +75,22 @@ public struct ProjectMember: Codable, Sendable {
     }
 }
 
-extension ProjectMember {
-    public init(from decoder: Decoder) throws {
+public extension ProjectMember {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.memberId = try container.sdkDecodeRequired(.memberId)
-        self.userId = try container.sdkDecodeRequired(.userId)
-        self.orgRole = try container.sdkDecodeRequired(.orgRole)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.projectRole = try container.sdkDecodeIfPresent(.projectRole)
-        self.orgDefaultProjectPermission = try container.sdkDecodeIfPresent(.orgDefaultProjectPermission)
-        self.explicitProjectPermission = try container.sdkDecodeIfPresent(.explicitProjectPermission)
-        self.effectiveProjectPermission = try container.sdkDecodeIfPresent(.effectiveProjectPermission)
-        self.grantSource = try container.sdkDecodeIfPresent(.grantSource)
-            try sdkValidateUuid("member_id", self.memberId)
-            try sdkValidateUuid("user_id", self.userId)
-        if let value = self.email {
+        memberId = try container.sdkDecodeRequired(.memberId)
+        userId = try container.sdkDecodeRequired(.userId)
+        orgRole = try container.sdkDecodeRequired(.orgRole)
+        email = try container.sdkDecodeIfPresent(.email)
+        name = try container.sdkDecodeIfPresent(.name)
+        projectRole = try container.sdkDecodeIfPresent(.projectRole)
+        orgDefaultProjectPermission = try container.sdkDecodeIfPresent(.orgDefaultProjectPermission)
+        explicitProjectPermission = try container.sdkDecodeIfPresent(.explicitProjectPermission)
+        effectiveProjectPermission = try container.sdkDecodeIfPresent(.effectiveProjectPermission)
+        grantSource = try container.sdkDecodeIfPresent(.grantSource)
+        try sdkValidateUuid("member_id", memberId)
+        try sdkValidateUuid("user_id", userId)
+        if let value = email {
             try validateLength("email", value, min: 1, max: 256)
             try sdkValidateEmail("email", value)
         }
@@ -117,11 +117,11 @@ public struct ProjectMembers: Codable, Sendable, SdkResource {
     }
 }
 
-extension ProjectMembers {
-    public init(from decoder: Decoder) throws {
+public extension ProjectMembers {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.projectMembers = try container.sdkDecodeRequired(.projectMembers)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        projectMembers = try container.sdkDecodeRequired(.projectMembers)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }
 

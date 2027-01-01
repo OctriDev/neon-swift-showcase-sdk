@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectMethods {
+public extension ProjectMethods {
     /// Creates a transfer request for the specified project. The request expires after a set period. To accept the
     /// request, the recipient calls `PUT /projects/{project_id}/transfer_requests/{request_id}` or uses the Neon
     /// Console claim link. The optional `ru` parameter redirects the recipient after acceptance.
@@ -16,7 +16,7 @@ extension ProjectMethods {
     ///   - projectId: The Neon project ID
     ///   - ttlSeconds: Number of seconds the transfer request stays valid before it
     ///     expires. Defaults to 86400 (24 hours).
-    public static func createProjectTransferRequest(
+    static func createProjectTransferRequest(
         config: ClientConfig,
         projectId: String,
         ttlSeconds: Int? = nil,
@@ -48,7 +48,7 @@ extension ProjectMethods {
     ///   - orgId: The Neon organization ID to transfer the project to. If not
     ///     provided, the project will be transferred to the current user or
     ///     organization account.
-    public static func acceptProjectTransferRequest(
+    static func acceptProjectTransferRequest(
         config: ClientConfig,
         projectId: String,
         requestId: String,
@@ -59,7 +59,7 @@ extension ProjectMethods {
 
         try sdkValidatePattern("request_id", requestId, #"^[a-z0-9-]{1,60}$"#)
 
-        if let orgId = orgId {
+        if let orgId {
             try sdkValidatePattern("org_id", orgId, #"^[a-z0-9-]{1,60}$"#)
         }
 
@@ -71,7 +71,7 @@ extension ProjectMethods {
                 "/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/transfer_requests/",
-                sdkPathParameter("request_id", requestId)
+                sdkPathParameter("request_id", requestId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -89,7 +89,7 @@ struct CreateProjectTransferRequestRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.ttlSeconds, forKey: SdkCodingKey("ttl_seconds"))
+        try keyedContainer.encodeIfPresent(ttlSeconds, forKey: SdkCodingKey("ttl_seconds"))
     }
 }
 
@@ -98,6 +98,6 @@ struct AcceptProjectTransferRequestRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.orgId, forKey: SdkCodingKey("org_id"))
+        try keyedContainer.encodeIfPresent(orgId, forKey: SdkCodingKey("org_id"))
     }
 }

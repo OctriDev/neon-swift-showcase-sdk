@@ -9,21 +9,21 @@ extension SdkMethodTests {
     func testDisableAuth() async throws {
         let client = try mockClient()
         _ = try await client.auth.disable(
-                    projectId: "a",
-                    branchId: "a",
-                    deleteData: false
-                )
+            projectId: "a",
+            branchId: "a",
+            deleteData: false
+        )
     }
 
     func testDisableAuth418() async throws {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("disableAuth", "418")
         await example.expectError(418) {
-        try await client.auth.disable(
-                    projectId: "a",
-                    branchId: "a",
-                    deleteData: false
-                )
+            try await client.auth.disable(
+                projectId: "a",
+                branchId: "a",
+                deleteData: false
+            )
         }
     }
 }

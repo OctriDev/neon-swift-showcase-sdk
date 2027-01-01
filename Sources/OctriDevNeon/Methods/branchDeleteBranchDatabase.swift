@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BranchMethods {
+public extension BranchMethods {
     /// Deletes the specified database from the branch. For related information, see [Manage
     /// databases](https://neon.com/docs/manage/databases/).
     ///
@@ -15,7 +15,7 @@ extension BranchMethods {
     ///   - projectId: The Neon project ID
     ///   - branchId: The branch ID
     ///   - databaseName: The database name
-    public static func deleteBranchDatabase(
+    static func deleteBranchDatabase(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -34,7 +34,7 @@ extension BranchMethods {
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
                 "/databases/",
-                sdkPathParameter("database_name", databaseName)
+                sdkPathParameter("database_name", databaseName),
             ].joined(),
             config: config,
             decoder: .json,
@@ -51,7 +51,7 @@ extension BranchMethods {
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The branch ID
-    public static func listBranchRoles(
+    static func listBranchRoles(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -68,7 +68,7 @@ extension BranchMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/roles"
+                "/roles",
             ].joined(),
             config: config,
             decoder: .json,

@@ -22,7 +22,7 @@ public final class EndpointNamespace: Sendable {
         endpoint: EndpointCreateRequestEndpoint,
         requestOptions: RequestOptions? = nil
     ) async throws -> EndpointOperations {
-        return try await EndpointMethods.createEndpoint(
+        try await EndpointMethods.createEndpoint(
             config: config,
             projectId: projectId,
             endpoint: endpoint,
@@ -33,7 +33,7 @@ public final class EndpointNamespace: Sendable {
     /// Retrieves a list of compute endpoints for the specified project. A compute endpoint is a Neon compute instance.
     /// For information about compute endpoints, see [Manage computes](https://neon.com/docs/manage/endpoints/).
     public func list(projectId: String, requestOptions: RequestOptions? = nil) async throws -> EndpointsResponse {
-        return try await EndpointMethods.listEndpoint(
+        try await EndpointMethods.listEndpoint(
             config: config,
             projectId: projectId,
             requestOptions: requestOptions
@@ -48,7 +48,7 @@ public final class EndpointNamespace: Sendable {
         endpointId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> EndpointResponse {
-        return try await EndpointMethods.getEndpoint(
+        try await EndpointMethods.getEndpoint(
             config: config,
             projectId: projectId,
             endpointId: endpointId,
@@ -65,7 +65,7 @@ public final class EndpointNamespace: Sendable {
         endpointId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> EndpointOperations {
-        return try await EndpointMethods.deleteEndpoint(
+        try await EndpointMethods.deleteEndpoint(
             config: config,
             projectId: projectId,
             endpointId: endpointId,
@@ -84,7 +84,7 @@ public final class EndpointNamespace: Sendable {
         endpoint: EndpointUpdateRequestEndpoint,
         requestOptions: RequestOptions? = nil
     ) async throws -> EndpointOperations {
-        return try await EndpointMethods.updateEndpoint(
+        try await EndpointMethods.updateEndpoint(
             config: config,
             projectId: projectId,
             endpointId: endpointId,
@@ -101,7 +101,7 @@ public final class EndpointNamespace: Sendable {
         endpointId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> EndpointOperations {
-        return try await EndpointMethods.startEndpoint(
+        try await EndpointMethods.startEndpoint(
             config: config,
             projectId: projectId,
             endpointId: endpointId,
@@ -116,7 +116,7 @@ public final class EndpointNamespace: Sendable {
         endpointId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> EndpointOperations {
-        return try await EndpointMethods.suspendEndpoint(
+        try await EndpointMethods.suspendEndpoint(
             config: config,
             projectId: projectId,
             endpointId: endpointId,
@@ -132,7 +132,7 @@ public final class EndpointNamespace: Sendable {
         endpointId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> EndpointOperations {
-        return try await EndpointMethods.restartEndpoint(
+        try await EndpointMethods.restartEndpoint(
             config: config,
             projectId: projectId,
             endpointId: endpointId,

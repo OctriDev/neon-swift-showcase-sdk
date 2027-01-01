@@ -27,12 +27,12 @@ public struct BranchStorageNotEnabled: Codable, Sendable {
     }
 }
 
-extension BranchStorageNotEnabled {
-    public init(from decoder: Decoder) throws {
+public extension BranchStorageNotEnabled {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.reason = try container.sdkDecodeRequired(.reason)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
+        reason = try container.sdkDecodeRequired(.reason)
     }
 }
 
@@ -68,18 +68,18 @@ public struct BranchStorage: Codable, Sendable, SdkResource {
         self.s3Endpoint = s3Endpoint
         self.region = region
         self.forcePathStyle = forcePathStyle
-            try sdkValidateUri("s3_endpoint", self.s3Endpoint)
+        try sdkValidateUri("s3_endpoint", self.s3Endpoint)
     }
 }
 
-extension BranchStorage {
-    public init(from decoder: Decoder) throws {
+public extension BranchStorage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.s3Endpoint = try container.sdkDecodeRequired(.s3Endpoint)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.forcePathStyle = try container.sdkDecodeRequired(.forcePathStyle)
-            try sdkValidateUri("s3_endpoint", self.s3Endpoint)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        s3Endpoint = try container.sdkDecodeRequired(.s3Endpoint)
+        region = try container.sdkDecodeRequired(.region)
+        forcePathStyle = try container.sdkDecodeRequired(.forcePathStyle)
+        try sdkValidateUri("s3_endpoint", s3Endpoint)
     }
 }
 

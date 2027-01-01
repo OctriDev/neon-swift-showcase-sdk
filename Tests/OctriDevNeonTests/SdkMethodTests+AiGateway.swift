@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("getAiGateway")
         let actual = try await client.aiGateway.get(
-                    projectId: "a",
-                    branchId: "a"
-                )
+            projectId: "a",
+            branchId: "a"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 404)
         let example = try MethodExample("getAiGateway", "404")
         await example.expectError(404) {
-        try await client.aiGateway.get(
-                    projectId: "a",
-                    branchId: "a"
-                )
+            try await client.aiGateway.get(
+                projectId: "a",
+                branchId: "a"
+            )
         }
     }
 }

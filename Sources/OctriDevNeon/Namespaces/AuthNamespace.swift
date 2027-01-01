@@ -20,7 +20,7 @@ public final class AuthNamespace: Sendable {
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthIntegration {
-        return try await AuthMethods.getAuth(
+        try await AuthMethods.getAuth(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -38,7 +38,7 @@ public final class AuthNamespace: Sendable {
         databaseName: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeonAuthCreateIntegrationResponse {
-        return try await AuthMethods.createAuth(
+        try await AuthMethods.createAuth(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -59,7 +59,7 @@ public final class AuthNamespace: Sendable {
         deleteData: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await AuthMethods.disableAuth(
+        try await AuthMethods.disableAuth(
             config: config,
             projectId: projectId,
             branchId: branchId,

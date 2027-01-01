@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension OrganizationsMethods {
+public extension OrganizationsMethods {
     /// Retrieves the list of VPC endpoints for the specified Neon organization across all regions.
     ///
     /// - Parameters:
     ///   - orgId: The Neon organization ID
-    public static func listOrganizationVpcEndpointsAllRegions(
+    static func listOrganizationVpcEndpointsAllRegions(
         config: ClientConfig,
         orgId: String,
         requestOptions: RequestOptions? = nil
@@ -36,7 +36,7 @@ extension OrganizationsMethods {
     /// - Parameters:
     ///   - orgId: The Neon organization ID
     ///   - regionId: The Neon region ID
-    public static func listOrganizationVpcEndpoints(
+    static func listOrganizationVpcEndpoints(
         config: ClientConfig,
         orgId: String,
         regionId: String,
@@ -51,7 +51,7 @@ extension OrganizationsMethods {
                 sdkPathParameter("org_id", orgId),
                 "/vpc/region/",
                 sdkPathParameter("region_id", regionId),
-                "/vpc_endpoints"
+                "/vpc_endpoints",
             ].joined(),
             config: config,
             decoder: .json,
@@ -68,7 +68,7 @@ extension OrganizationsMethods {
     ///   - orgId: The Neon organization ID
     ///   - regionId: The Neon region ID. Azure regions are currently not supported.
     ///   - vpcEndpointId: The VPC endpoint ID
-    public static func getOrganizationsVpcEndpoint(
+    static func getOrganizationsVpcEndpoint(
         config: ClientConfig,
         orgId: String,
         regionId: String,
@@ -85,7 +85,7 @@ extension OrganizationsMethods {
                 "/vpc/region/",
                 sdkPathParameter("region_id", regionId),
                 "/vpc_endpoints/",
-                sdkPathParameter("vpc_endpoint_id", vpcEndpointId)
+                sdkPathParameter("vpc_endpoint_id", vpcEndpointId),
             ].joined(),
             config: config,
             decoder: .json,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FunctionsMethods {
+public extension FunctionsMethods {
     /// Lists the complete project-bounded set of triggers visible on the branch, ordered by `trigger_id`. An inherited
     /// trigger keeps its project-wide ID and configuration, and is disabled on the child until explicitly enabled
     /// there. The supported trigger types are `schedule` and `storage_object_created`. A storage-object-created trigger
@@ -17,7 +17,7 @@ extension FunctionsMethods {
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
-    public static func listFunctionsTriggers(
+    static func listFunctionsTriggers(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -34,7 +34,7 @@ extension FunctionsMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/triggers"
+                "/triggers",
             ].joined(),
             config: config,
             decoder: .json,
@@ -59,7 +59,7 @@ extension FunctionsMethods {
     /// - Parameters:
     ///   - projectId: The Neon project ID
     ///   - branchId: The Neon branch ID
-    public static func createFunctionsTrigger(
+    static func createFunctionsTrigger(
         config: ClientConfig,
         projectId: String,
         branchId: String,
@@ -77,10 +77,10 @@ extension FunctionsMethods {
                 sdkPathParameter("project_id", projectId),
                 "/branches/",
                 sdkPathParameter("branch_id", branchId),
-                "/triggers"
+                "/triggers",
             ].joined(),
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "createFunctionsTrigger",
             options: requestOptions,

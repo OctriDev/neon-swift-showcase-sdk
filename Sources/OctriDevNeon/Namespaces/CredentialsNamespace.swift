@@ -28,7 +28,7 @@ public final class CredentialsNamespace: Sendable {
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateCredentialResponse {
-        return try await CredentialsMethods.createCredential(
+        try await CredentialsMethods.createCredential(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -46,7 +46,7 @@ public final class CredentialsNamespace: Sendable {
         branchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListCredentialsResponse {
-        return try await CredentialsMethods.listCredentials(
+        try await CredentialsMethods.listCredentials(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -62,7 +62,7 @@ public final class CredentialsNamespace: Sendable {
         tokenId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CredentialsMethods.revokeCredential(
+        try await CredentialsMethods.revokeCredential(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -83,7 +83,7 @@ public final class CredentialsNamespace: Sendable {
         tokenId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CredentialSecret {
-        return try await CredentialsMethods.revealCredential(
+        try await CredentialsMethods.revealCredential(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -114,7 +114,7 @@ public final class CredentialsNamespace: Sendable {
         tokenId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RotateCredentialResponse {
-        return try await CredentialsMethods.rotateCredential(
+        try await CredentialsMethods.rotateCredential(
             config: config,
             projectId: projectId,
             branchId: branchId,

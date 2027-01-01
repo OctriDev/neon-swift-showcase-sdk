@@ -7,7 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AuthLegacyMethods {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension AuthLegacyMethods {
     /// Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/users/{auth_user_id}` instead. Removal
     /// scheduled for March 1, 2026.
     ///
@@ -16,8 +17,7 @@ extension AuthLegacyMethods {
     ///   - authUserId: The Neon user ID
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func deleteAuthLegacyUser(
+    static func deleteAuthLegacyUser(
         config: ClientConfig,
         projectId: String,
         authUserId: String,
@@ -31,7 +31,7 @@ extension AuthLegacyMethods {
                 "/projects/",
                 sdkPathParameter("project_id", projectId),
                 "/auth/users/",
-                sdkPathParameter("auth_user_id", authUserId)
+                sdkPathParameter("auth_user_id", authUserId),
             ].joined(),
             config: config,
             decoder: .empty,

@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("updateMaskingRules")
         let actual = try await client.branch.updateMaskingRules(
-                    projectId: "a",
-                    branchId: "a",
-                    maskingRules: example.argument("maskingRules")
-                )
+            projectId: "a",
+            branchId: "a",
+            maskingRules: example.argument("maskingRules")
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 418)
         let example = try MethodExample("updateMaskingRules", "418")
         await example.expectError(418) {
-        try await client.branch.updateMaskingRules(
-                    projectId: "a",
-                    branchId: "a",
-                    maskingRules: example.argument("maskingRules")
-                )
+            try await client.branch.updateMaskingRules(
+                projectId: "a",
+                branchId: "a",
+                maskingRules: example.argument("maskingRules")
+            )
         }
     }
 }

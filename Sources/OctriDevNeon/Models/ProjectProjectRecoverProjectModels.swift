@@ -24,10 +24,10 @@ public struct ProjectRecoverResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ProjectRecoverResponse {
-    public init(from decoder: Decoder) throws {
+public extension ProjectRecoverResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.project = try container.sdkDecodeRequired(.project)
-        self.branches = try container.sdkDecodeRequired(.branches)
+        project = try container.sdkDecodeRequired(.project)
+        branches = try container.sdkDecodeRequired(.branches)
     }
 }

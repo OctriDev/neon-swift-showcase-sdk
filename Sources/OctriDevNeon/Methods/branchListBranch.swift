@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BranchMethods {
+public extension BranchMethods {
     /// Retrieves a list of branches for the specified project. Each Neon project has a root branch named `main`. A
     /// `branch_id` value has a `br-` prefix. A project may contain child branches that were branched from `main` or
     /// from another branch. A parent branch is identified by the `parent_id` value, which is the `id` of the parent
@@ -28,7 +28,7 @@ extension BranchMethods {
     ///     (soft-deleted within the recovery window). If false or not provided, return
     ///     only active (non-deleted) branches. This parameter is part of the Branch
     ///     Recovery feature, which is in preview and not available to all users.
-    public static func listBranch(
+    static func listBranch(
         config: ClientConfig,
         projectId: String,
         search: String? = nil,
@@ -41,7 +41,7 @@ extension BranchMethods {
     ) async throws -> ListBranchResponse {
         try sdkValidatePattern("project_id", projectId, #"^[a-z0-9-]{1,60}$"#)
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 10000)
         }
 
@@ -60,7 +60,8 @@ extension BranchMethods {
             decoder: .json,
             operationId: "listBranch",
             options: requestOptions,
-            errors: ["default": GeneralError.self])
+            errors: ["default": GeneralError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

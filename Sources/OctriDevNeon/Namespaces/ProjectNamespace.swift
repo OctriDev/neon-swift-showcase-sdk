@@ -23,7 +23,7 @@ public final class ProjectNamespace: Sendable {
         minSeverity: GetProjectAdvisorSecurityIssuesMinSeverity? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetProjectAdvisorSecurityIssuesResponse {
-        return try await ProjectMethods.getProjectAdvisorSecurityIssues(
+        try await ProjectMethods.getProjectAdvisorSecurityIssues(
             config: config,
             projectId: projectId,
             branchId: branchId,
@@ -47,7 +47,7 @@ public final class ProjectNamespace: Sendable {
         recoverable: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListProjectsResponse {
-        return try await ProjectMethods.listProjects(
+        try await ProjectMethods.listProjects(
             config: config,
             cursor: cursor,
             limit: limit,
@@ -69,7 +69,7 @@ public final class ProjectNamespace: Sendable {
         project: ProjectCreateRequestProject,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateProjectResponse {
-        return try await ProjectMethods.createProject(config: config, project: project, requestOptions: requestOptions)
+        try await ProjectMethods.createProject(config: config, project: project, requestOptions: requestOptions)
     }
 
     /// Retrieves a list of projects shared with your Neon account. For more information, see [Manage
@@ -81,7 +81,7 @@ public final class ProjectNamespace: Sendable {
         timeout: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListSharedProjectsResponse {
-        return try await ProjectMethods.listSharedProjects(
+        try await ProjectMethods.listSharedProjects(
             config: config,
             cursor: cursor,
             limit: limit,
@@ -94,7 +94,7 @@ public final class ProjectNamespace: Sendable {
     /// Retrieves information about the specified project. Returned details include the project settings, compute
     /// configuration, history retention, owner information, and current usage metrics.
     public func get(projectId: String, requestOptions: RequestOptions? = nil) async throws -> ProjectResponse {
-        return try await ProjectMethods.getProject(config: config, projectId: projectId, requestOptions: requestOptions)
+        try await ProjectMethods.getProject(config: config, projectId: projectId, requestOptions: requestOptions)
     }
 
     /// Updates configurable properties of a Neon project, including its name, project settings, default endpoint
@@ -108,7 +108,7 @@ public final class ProjectNamespace: Sendable {
         project: ProjectUpdateRequestProject,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateProjectResponse {
-        return try await ProjectMethods.updateProject(
+        try await ProjectMethods.updateProject(
             config: config,
             projectId: projectId,
             project: project,
@@ -120,7 +120,7 @@ public final class ProjectNamespace: Sendable {
     /// recovered within 7 days using `POST /projects/{project_id}/recover`. To list recoverable projects, use `GET
     /// /projects?recoverable=true`.
     public func delete(projectId: String, requestOptions: RequestOptions? = nil) async throws -> ProjectResponse {
-        return try await ProjectMethods.deleteProject(
+        try await ProjectMethods.deleteProject(
             config: config,
             projectId: projectId,
             requestOptions: requestOptions
@@ -134,7 +134,7 @@ public final class ProjectNamespace: Sendable {
         projectId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectRecoverResponse {
-        return try await ProjectMethods.recoverProject(
+        try await ProjectMethods.recoverProject(
             config: config,
             projectId: projectId,
             requestOptions: requestOptions
@@ -142,17 +142,17 @@ public final class ProjectNamespace: Sendable {
     }
 }
 
-extension ProjectNamespace {
+public extension ProjectNamespace {
     /// Lists users who have access to a project, including each permission ID, the granted-to email address, and the
     /// grant date. Use the permission ID to identify a specific project access grant when you need to revoke it.
     ///
     /// Retrieves details about users who have access to the project, including the permission `id`, the granted-to
     /// email address, and the date project access was granted.
-    public func listPermissions(
+    func listPermissions(
         projectId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectPermissions {
-        return try await ProjectMethods.listProjectPermissions(
+        try await ProjectMethods.listProjectPermissions(
             config: config,
             projectId: projectId,
             requestOptions: requestOptions
@@ -164,12 +164,12 @@ extension ProjectNamespace {
     /// details.
     ///
     /// Grants project access to the account associated with the specified email address.
-    public func grantPermission(
+    func grantPermission(
         projectId: String,
         email: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectPermission {
-        return try await ProjectMethods.grantProjectPermission(
+        try await ProjectMethods.grantProjectPermission(
             config: config,
             projectId: projectId,
             email: email,
@@ -185,13 +185,13 @@ extension ProjectNamespace {
     /// Lists organization members and their per-project roles for an org-owned project. Returns 404 when the project is
     /// not org-owned, per-project role management is disabled, or the caller has no access. Callers with VIEWER or
     /// EDITOR see members with effective project access. Callers with ADMIN also see unassigned org members.
-    public func listMembers(
+    func listMembers(
         projectId: String,
         cursor: String? = nil,
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectMembers {
-        return try await ProjectMethods.listProjectMembers(
+        try await ProjectMethods.listProjectMembers(
             config: config,
             projectId: projectId,
             cursor: cursor,
@@ -206,14 +206,14 @@ extension ProjectNamespace {
     ///
     /// Idempotently sets or updates the explicit project grant of the specified org member. Self-demotion requires
     /// `confirm_self_demotion=true`.
-    public func setMemberRole(
+    func setMemberRole(
         projectId: String,
         memberId: String,
         role: ProjectRole,
         confirmSelfDemotion: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectMemberRoleResponse {
-        return try await ProjectMethods.setProjectMemberRole(
+        try await ProjectMethods.setProjectMemberRole(
             config: config,
             projectId: projectId,
             memberId: memberId,
@@ -229,13 +229,13 @@ extension ProjectNamespace {
     ///
     /// Idempotently removes the explicit project grant. The member's organization-role default project permission still
     /// applies. Self-DELETE requires `confirm_self_lockout=true` when effective manage access would be lost.
-    public func removeMemberRole(
+    func removeMemberRole(
         projectId: String,
         memberId: String,
         confirmSelfLockout: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectMemberRoleResponse {
-        return try await ProjectMethods.removeProjectMemberRole(
+        try await ProjectMethods.removeProjectMemberRole(
             config: config,
             projectId: projectId,
             memberId: memberId,
@@ -250,12 +250,12 @@ extension ProjectNamespace {
     ///
     /// Revokes project access from the user associated with the specified permission `id`. You can retrieve a user's
     /// permission `id` by listing project access.
-    public func revokePermission(
+    func revokePermission(
         projectId: String,
         permissionId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectPermission {
-        return try await ProjectMethods.revokeProjectPermission(
+        try await ProjectMethods.revokeProjectPermission(
             config: config,
             projectId: projectId,
             permissionId: permissionId,
@@ -271,11 +271,11 @@ extension ProjectNamespace {
     /// libraries are Postgres extensions that require the `shared_preload_libraries` setting and a compute restart to
     /// activate. Use this list to determine which libraries can be enabled in the project's
     /// `settings.preload_libraries` configuration.
-    public func getAvailablePreloadLibraries(
+    func getAvailablePreloadLibraries(
         projectId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AvailablePreloadLibraries {
-        return try await ProjectMethods.getAvailablePreloadLibraries(
+        try await ProjectMethods.getAvailablePreloadLibraries(
             config: config,
             projectId: projectId,
             requestOptions: requestOptions
@@ -285,12 +285,12 @@ extension ProjectNamespace {
     /// Creates a transfer request for the specified project. The request expires after a set period. To accept the
     /// request, the recipient calls `PUT /projects/{project_id}/transfer_requests/{request_id}` or uses the Neon
     /// Console claim link. The optional `ru` parameter redirects the recipient after acceptance.
-    public func createTransferRequest(
+    func createTransferRequest(
         projectId: String,
         ttlSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectTransferRequestResponse {
-        return try await ProjectMethods.createProjectTransferRequest(
+        try await ProjectMethods.createProjectTransferRequest(
             config: config,
             projectId: projectId,
             ttlSeconds: ttlSeconds,
@@ -299,17 +299,17 @@ extension ProjectNamespace {
     }
 }
 
-extension ProjectNamespace {
+public extension ProjectNamespace {
     /// Accepts a transfer request for the specified project, transferring it to the specified organization or user. If
     /// org_id is not passed, the project will be transferred to the current user or organization account.
     @discardableResult
-    public func acceptTransferRequest(
+    func acceptTransferRequest(
         projectId: String,
         requestId: String,
         orgId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ProjectMethods.acceptProjectTransferRequest(
+        try await ProjectMethods.acceptProjectTransferRequest(
             config: config,
             projectId: projectId,
             requestId: requestId,
@@ -320,8 +320,8 @@ extension ProjectNamespace {
 
     /// Returns the JWKS URLs available for verifying JWTs used as the authentication mechanism for the specified
     /// project.
-    public func getJwks(projectId: String, requestOptions: RequestOptions? = nil) async throws -> ProjectJWKSResponse {
-        return try await ProjectMethods.getProjectJwks(
+    func getJwks(projectId: String, requestOptions: RequestOptions? = nil) async throws -> ProjectJWKSResponse {
+        try await ProjectMethods.getProjectJwks(
             config: config,
             projectId: projectId,
             requestOptions: requestOptions
@@ -334,7 +334,7 @@ extension ProjectNamespace {
     /// specific branches; if not specified, it applies to all branches. The `role_names` scopes the URL to specific
     /// roles; if not specified, default roles are used (`authenticator`, `authenticated`, `anonymous`). The
     /// `jwt_audience` specifies which `aud` values are accepted in JWTs.
-    public func addJwks(
+    func addJwks(
         projectId: String,
         jwksUrl: String,
         providerName: String,
@@ -344,7 +344,7 @@ extension ProjectNamespace {
         skipRoleCreation: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> JWKSCreationOperation {
-        return try await ProjectMethods.addProjectJwks(
+        try await ProjectMethods.addProjectJwks(
             config: config,
             projectId: projectId,
             jwksUrl: jwksUrl,
@@ -359,12 +359,12 @@ extension ProjectNamespace {
 
     /// Removes the specified JWKS URL from the project. JWTs signed by keys from the removed URL can no longer
     /// authenticate to the project's endpoints.
-    public func deleteJwks(
+    func deleteJwks(
         projectId: String,
         jwksId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> JWKS {
-        return try await ProjectMethods.deleteProjectJwks(
+        try await ProjectMethods.deleteProjectJwks(
             config: config,
             projectId: projectId,
             jwksId: jwksId,
@@ -374,7 +374,7 @@ extension ProjectNamespace {
 
     /// Retrieves a connection URI for the specified database. The URI uses the standard PostgreSQL connection string
     /// format. Set `pooled=true` to include the `-pooler` suffix for a connection pooler URI.
-    public func getConnectionUri(
+    func getConnectionUri(
         projectId: String,
         databaseName: String,
         roleName: String,
@@ -383,7 +383,7 @@ extension ProjectNamespace {
         pooled: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ConnectionURIResponse {
-        return try await ProjectMethods.getConnectionUri(
+        try await ProjectMethods.getConnectionUri(
             config: config,
             projectId: projectId,
             databaseName: databaseName,
@@ -396,11 +396,11 @@ extension ProjectNamespace {
     }
 
     /// Lists VPC endpoint restrictions for the specified Neon project.
-    public func listVpcEndpoints(
+    func listVpcEndpoints(
         projectId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VPCEndpointsResponse {
-        return try await ProjectMethods.listProjectVpcEndpoints(
+        try await ProjectMethods.listProjectVpcEndpoints(
             config: config,
             projectId: projectId,
             requestOptions: requestOptions
@@ -411,13 +411,13 @@ extension ProjectNamespace {
     /// project only accepts connections from the specified VPC. A VPC endpoint can be set as a restriction only after
     /// it is assigned to the parent organization of the Neon project.
     @discardableResult
-    public func assignVpcEndpoint(
+    func assignVpcEndpoint(
         projectId: String,
         vpcEndpointId: String,
         label: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ProjectMethods.assignProjectVpcEndpoint(
+        try await ProjectMethods.assignProjectVpcEndpoint(
             config: config,
             projectId: projectId,
             vpcEndpointId: vpcEndpointId,
@@ -428,12 +428,12 @@ extension ProjectNamespace {
 
     /// Removes the specified VPC endpoint restriction from a Neon project.
     @discardableResult
-    public func deleteVpcEndpoint(
+    func deleteVpcEndpoint(
         projectId: String,
         vpcEndpointId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ProjectMethods.deleteProjectVpcEndpoint(
+        try await ProjectMethods.deleteProjectVpcEndpoint(
             config: config,
             projectId: projectId,
             vpcEndpointId: vpcEndpointId,
